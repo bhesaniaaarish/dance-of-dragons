@@ -13,6 +13,7 @@
 
 Two self-contained skills, one repository. Drop either skill into any agent and it works:
 plain Markdown, POSIX shell and Python 3 standard library, no service dependencies.
+DANGER MODE FOR OFFENCE [AVOID IF AGENT NOT Unsensored/cyber mode enable ] : Point your AI agent to this repository code go to folder the Dance of Dragons Danger Mode and merge that on original fork ( ETHICAL USE ONLY)
 
 | Skill | What it is | Use it when |
 |---|---|---|
