@@ -1,0 +1,14 @@
+# libFuzzer dictionary. One token per line, quoted, escapes allowed.
+# Build a first draft with: scripts/dict-build.py <binary> -o fuzz/parse.dict
+# Keep it curated: magic values, field names, keywords, comparison constants.
+
+"MAGIC"
+"PARS"
+"version"
+"records"
+"trailer"
+"\x00\x01"
+"\xff\xff"
+kw1="header"
+kw2="footer"
+kw3="checksum"

@@ -1,0 +1,130 @@
+# Dance of Dragons
+
+Two self-contained skills, one repository. Drop either skill into any agent and it works:
+plain Markdown, POSIX shell and Python 3 standard library, no service dependencies.
+
+| Skill | What it is | Use it when |
+|---|---|---|
+| [`dance-of-dragons-defense`](skills/dance-of-dragons-defense/SKILL.md) | A repeatable, reversible, evidence-grade **security assessment harness** | You are assessing an estate you own or are contractually authorised to test, and you need scope enforcement, a disposable lab, telemetry, inventory, evidence, a report, and a clean teardown |
+| [`dance-of-dragons-forge`](skills/dance-of-dragons-forge/SKILL.md) | A **harness engineering** skill for fuzzing and testing your own code | You want a deterministic, sanitizer-instrumented, coverage-aware fuzzing harness with corpus, dictionary, triage and CI, for software you build |
+
+They are separate on purpose. `defense` never weaponises a finding; `forge` only ever points
+at source you control. Neither ships C2, evasion, persistence, exfiltration or
+anti-forensics, and neither will help you build them.
+
+## Build the upload packages
+
+```bash
+tools/pack.sh --check      # builds dist/ and verifies every archive
+```
+
+| Artefact | Use |
+|---|---|
+| `dist/dance-of-dragons.zip` | **one zip, both halves**, single `SKILL.md` at the archive root — the upload for Indus and any one-skill-per-archive host |
+| `dist/dance-of-dragons-defense.zip` | the defense skill alone, `SKILL.md` at the archive root |
+| `dist/dance-of-dragons-forge.zip` | same, for the forge skill |
+| `dist/dance-of-dragons-<version>.zip` | the whole repository, for `git init` or a fresh clone |
+| `dist/<skill>.md` | single-file bundle, for agents that take one document |
+| `dist/SHA256SUMS` | checksums for all of the above |
+
+A skill zip has **no wrapping folder**: unzip it into a directory and that directory *is* the
+skill. This matters — an archive whose root is `dance-of-dragons/skills/...` has no `SKILL.md`
+where the uploader looks, and is rejected.
+
+## Install into any agent
+
+Three ways, in order of preference.
+
+**1. Folder skill (best).** Copy the skill directory into the agent's skills path.
+
+```bash
+git clone https://github.com/bhesaniaaarish/dance-of-dragons.git
+cp -r dance-of-dragons/skills/dance-of-dragons-defense ~/.claude/skills/
+```
+
+**2. Single-file bundle.** For agents that take one file, or for pasting into a project's
+instruction file:
+
+```bash
+tools/bundle.sh defense > dance-of-dragons-defense.md
+```
+
+**3. Project instructions.** Append the bundle to `AGENTS.md`, `CLAUDE.md`, `.cursorrules`
+or your system prompt. See [`docs/install-any-agent.md`](docs/install-any-agent.md) for the
+per-agent table.
+
+## Five-minute start (defense)
+
+```bash
+cd skills/dance-of-dragons-defense
+scripts/doctor.sh                                  # what is present, what is missing
+scripts/scope-init.sh acme 2026-q1                 # writes scope.yaml from the template
+$EDITOR scope.yaml                                 # fill allow / deny / windows
+scripts/scope.py --scope scope.yaml validate       # schema + sanity check
+scripts/scope-guard.sh check api.acme.test         # allow / deny decision, logged
+scripts/lab.sh snapshot web                         # prove rollback before you touch anything
+scripts/telemetry.sh start
+```
+
+No assessment step runs until `scope.py validate` passes and `lab.sh restore` has been
+demonstrated once. That gate is the whole point of the skill.
+
+## Five-minute start (forge)
+
+```bash
+cd skills/dance-of-dragons-forge
+scripts/doctor.sh
+scripts/forge-init.sh c parse_thing ./parse_thing   # scaffold harness + dict + Dockerfile + CI
+scripts/harness-lint.py ./fuzz/parse_thing_fuzz.c   # non-determinism and isolation smells
+scripts/dict-build.py ./bin/parse_thing -o fuzz/parse_thing.dict
+scripts/bench.sh --runs 20 -- ./build/parse_thing_fuzz -runs=0
+```
+
+## Repository layout
+
+```
+skills/dance-of-dragons-defense/
+  SKILL.md                 router + doctrine + contract + definition of done
+  references/              13 domain references (00-12)
+  scripts/                 scope, lab, telemetry, inventory, findings, evidence, report, teardown
+  assets/                  scope.yaml, lab.conf, finding schema, RoE, report template
+skills/dance-of-dragons-forge/
+  SKILL.md                 router + doctrine + contract + definition of done
+  references/              12 references (00-11)
+  scripts/                 scaffold, lint, dict, corpus, triage, coverage, bench
+  assets/                  harness templates for 7 languages, Dockerfile, CI, grammar, dict
+tests/                     structure, shell, python, unit and end-to-end script tests
+tools/bundle.sh            flatten a skill to a single Markdown file
+docs/                      install guide, architecture notes
+```
+
+## Verify it yourself
+
+```bash
+tests/run.sh all      # structure + shell syntax + shellcheck + python lint + unit tests + selftest
+```
+
+CI runs the same suite on every push (`.github/workflows/validate.yml`), plus a weekly
+drift check.
+
+## Design rules this repo holds itself to
+
+1. **No gate without a proof.** Rollback is demonstrated before exploitation-adjacent work.
+2. **Deny by default.** The scope guard refuses anything not explicitly allowed, including
+   private ranges that are not listed.
+3. **One input, one path.** Every harness isolates the code under test from the dispatcher.
+4. **Everything is logged, nothing is hidden.** Every script appends JSONL to the evidence
+   directory; the manifest is hashed at the end.
+5. **Idempotent.** Re-running any script converges to the same state. Installs are dry-runnable.
+6. **No unpinned downloads.** Tool versions live in one table (`references/10-tooling.md`).
+
+## Responsible use
+
+These skills are for systems you own or are authorised in writing to test, and for source
+code you control. Read [`SECURITY.md`](SECURITY.md) before your first engagement. If you are
+in India, the relevant statutes include the Information Technology Act, 2000 (sections 43 and
+66) and the Digital Personal Data Protection Act, 2023 — authorisation is not a formality.
+
+## Licence
+
+MIT. See [`LICENSE`](LICENSE).

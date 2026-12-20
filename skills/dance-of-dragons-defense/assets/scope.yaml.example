@@ -1,0 +1,55 @@
+# Scope file for dance-of-dragons-defense.
+# This file is the only source of truth for what may be touched. Deny wins.
+# Validate with: scripts/scope.py --scope scope.yaml validate
+# Gate G1: no assessment command runs until this validates.
+
+engagement: ENGAGEMENT_NAME
+client: CLIENT_NAME
+authorised_by: "name, role, date of signature"
+# internal: true is required before private ranges in `allow` stop warning
+internal: false
+
+allow:
+  - host: api.example.test
+    ports: [443]
+  - host: "*.staging.example.test"
+    ports: [80, 443]
+  - cidr: 192.0.2.0/28
+    ports: [22, 443, 8000-8100]
+    note: "lab range, reserved for documentation"
+  - url: https://app.example.test
+    note: "origin only; redirects are out of scope unless listed"
+
+deny:
+  - cidr: 192.0.2.0/30
+    note: "shared database subnet, explicitly excluded"
+  - host: payments.example.test
+    note: "PCI cardholder environment, out of scope for this engagement"
+
+windows:
+  - days: [mon, tue, wed, thu, fri]
+    hours: "09:00-19:00"
+    tz: Asia/Kolkata
+  - days: [sat]
+    hours: "10:00-14:00"
+    tz: Asia/Kolkata
+
+limits:
+  max_rps: 5
+  max_concurrency: 4
+  no_load_testing: true
+  no_destructive_requests: true
+
+data:
+  retention_days: 30
+  personal_data: false
+  classification: confidential
+
+contacts:
+  primary: "soc@example.test"
+  emergency: "+91-0000000000"
+  escalation: "ciso@example.test"
+
+notes: |
+  Any asset not listed above is out of scope.
+  Changes to this file require written approval from the client signatory.

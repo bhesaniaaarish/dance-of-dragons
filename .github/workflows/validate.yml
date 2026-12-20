@@ -1,0 +1,95 @@
+name: validate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    name: structure + doc drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Structural tests
+        run: tests/run.sh structure
+
+  shell:
+    name: shell lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+      - name: bash -n every script
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            bash -n "$f" || { echo "::error file=$f::syntax error"; fail=1; }
+          done < <(find . -name '*.sh' -not -path './.git/*')
+          exit $fail
+      - name: shellcheck
+        run: shellcheck --severity=warning --format=gcc $(find . -name '*.sh' -not -path './.git/*')
+
+  python:
+    name: python lint and compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff pyyaml
+      - run: ruff check .
+      - name: py_compile
+        run: |
+          while IFS= read -r f; do python3 -m py_compile "$f"; done \
+            < <(find . -name '*.py' -not -path './.git/*')
+
+  tests:
+    name: unit and end-to-end
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: tests/run.sh unit
+      - name: Skill self-tests
+        run: |
+          skills/dance-of-dragons-defense/scripts/selftest.sh
+          skills/dance-of-dragons-forge/scripts/selftest.sh
+      - name: Bundle builds
+        run: |
+          tools/bundle.sh defense > /tmp/d.md
+          tools/bundle.sh forge > /tmp/f.md
+          test -s /tmp/d.md && test -s /tmp/f.md
+
+  markdown:
+    name: markdown links and frontmatter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run doc checks
+        run: tests/run.sh docs

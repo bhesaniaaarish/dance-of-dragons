@@ -1,0 +1,6 @@
+# kind	name	version	note
+apt	nmap	dist	port inventory
+apt	tcpdump	dist	packet capture
+apt	dnsutils	dist	dig for DNS review
+apt	whois	dist	registration data
+apt	netcat-openbsd	dist	connectivity checks

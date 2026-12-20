@@ -1,0 +1,6 @@
+# kind	name	version	note
+manual	docker-cli	https://docs.docker.com/engine/install/	lab containers
+manual	trivy	https://github.com/aquasecurity/trivy/releases	image CVEs
+manual	syft	https://github.com/anchore/syft/releases	SBOM
+manual	grype	https://github.com/anchore/grype/releases	vulnerability matching
+manual	cosign	https://github.com/sigstore/cosign/releases	signature verification

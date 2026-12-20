@@ -1,0 +1,119 @@
+# Changelog
+
+All notable changes to this repository. Format follows Keep a Changelog;
+versions follow Semantic Versioning. Each skill carries the same version as its
+`SKILL.md` frontmatter and this file.
+
+## [1.3.0] - 2026-12-20
+
+### Added
+
+- **Rules-of-engagement pre-flight checklist** in `assets/roe-template.md`: signatory verified
+  per asset, blackouts, third-party consent, declared source IPs, tested SOC escalation path,
+  stop-work conditions, NDA, insurance and safe harbour.
+- **Detection coverage matrix.** `assets/purple-coverage.csv` holds one row per test
+  (`technique,host,executed,detected,time_to_detect,rule,gap_owner`), and the new
+  `scripts/coverage.sh record|summary|gaps` writes rows, prints detection rate with its
+  denominator, median MTTD and the untested count, and lists every gap with its owner.
+- **`assets/mitre-map.csv`**: the ATT&CK techniques this skill may test safely, mapped to a
+  permitted test class and a reference file. A technique absent from the map is not testable
+  under the skill's rules and is reported as "not tested, by design".
+- **`assets/advisory-template.md`**: vendor advisory with CWE, CVSS vector, root cause at
+  `file:line`, minimal reproduction and a 90-day coordination timeline. No working payload.
+- **`assets/debrief-template.md`**: client debrief agenda, including the blind-spot table with
+  an owner and a target date per gap, and a cleanup sign-off block.
+
+### Changed
+
+- `scripts/report.sh build` reads `evidence/coverage.csv` and renders the detection section
+  itself: tests recorded and executed, detection rate, median MTTD, and the gap table. With no
+  coverage file the section says detection was not assessed rather than printing an empty table.
+- `assets/report-template.md` gains correlated paths (individually medium, jointly critical), the
+  `{{DETECTION_METRICS}}` and `{{DETECTION_GAPS}}` placeholders, and remediation horizons
+  (immediate / 30 days / 90 days / backlog).
+- `references/07-detection-validation.md` documents the matrix and the three rules that keep it
+  honest; `references/08-evidence-report.md` adds the companion documents and a check for
+  unfilled report placeholders.
+- The combined `tools/single-skill/SKILL.md` routes the new assets and command, and both halves
+  carry version 1.3.0.
+
+## [1.2.1] - 2026-12-20
+
+### Fixed
+
+- **The combined `SKILL.md` had invalid frontmatter.** Its `description` contained a colon
+  followed by a space (`... to test: executable scope ...`), which a plain YAML scalar cannot
+  hold. Every uploader parses frontmatter with a real YAML parser, so the archive was rejected
+  as "not a valid skill". The description is rewritten without it.
+
+### Added
+
+- `tests/structure.py` parses frontmatter with PyYAML when available and fails on invalid
+  YAML; without PyYAML it rejects an unquoted value containing `: `.
+- `tools/pack.sh` gates every packaged `SKILL.md` on the same rule, so an archive with broken
+  frontmatter cannot be built, let alone shipped.
+- A combined single-file bundle, `dist/dance-of-dragons.md`, for hosts that accept a document
+  rather than an archive. `tools/bundle.sh --dir PATH` builds a bundle from any tree.
+- `check_combined()` asserts the combined manifest names both halves and routes both halves'
+  references and scripts.
+
+## [1.2.0] - 2026-12-20
+
+### Added
+
+- **One combined skill package**: `dist/dance-of-dragons.zip` carries a single `SKILL.md` at
+  the archive root with both halves inside it, for uploaders that accept one skill per
+  archive. References are namespaced `defense-NN-*.md` and `forge-NN-*.md`; scripts and assets
+  live under `scripts/defense/`, `scripts/forge/`, `assets/defense/`, `assets/forge/`, so
+  same-named files (`lib.sh`, `doctor.sh`, `selftest.sh`) cannot collide.
+- `tools/single-skill/SKILL.md`: the combined router, with both command tables and both
+  definitions of done.
+- `tools/pack.sh` builds the combined package and, in `--check`, runs both halves' self-tests
+  from inside the extracted archive and verifies every path the router names.
+
+### Changed
+
+- Both `scripts/lib.sh` now find the skill root by walking up to the nearest `SKILL.md` and
+  take the scripts directory from their own location. Every script therefore works unchanged
+  when unpacked standalone, nested under `skills/<name>/`, or merged under `scripts/<half>/`.
+  No script needs editing to move between layouts.
+
+## [1.1.0] - 2026-12-20
+
+### Added
+
+- `tools/pack.sh`: builds the upload packages. Each skill zip carries `SKILL.md`,
+  `references/`, `scripts/` and `assets/` at the archive root with no wrapping folder, which
+  is what a skill uploader expects; the repository zip is built separately.
+- `--check` mode extracts every package and runs that skill's own self-test plus the
+  repository's structural checks, so a broken archive cannot be shipped.
+- `dist/SHA256SUMS` covering every artefact.
+- A packaging section in `README.md` and a per-target table in `docs/install-any-agent.md`.
+
+### Fixed
+
+- The 1.0.0 archive wrapped everything in a `dance-of-dragons/` folder, so an uploader saw no
+  `SKILL.md` at the root and rejected it. The per-skill zips now have no wrapper.
+
+## [1.0.0] - 2026-12-20
+
+### Added
+
+- `dance-of-dragons-defense` 1.0.0: scope enforcement (`scope.py`, `scope-guard.sh`),
+  disposable lab with real container recreation on restore (`lab.sh`), telemetry capture,
+  asset and identity inventory, finding lifecycle with schema validation, duplicate
+  collapsing, CVSS v3.1 base scoring with business-impact adjustment, evidence manifests,
+  report build, phase checkpoints with time burn-down, teardown, environment doctor,
+  self-test, and a grouped installer with pinned versions.
+- `dance-of-dragons-forge` 1.0.0: project scaffold for seven languages, harness lint for
+  non-determinism and isolation smells, dictionary builder, corpus minimiser, crash triage
+  with stack normalisation and grouping, coverage gate, execution-rate and flake benchmark,
+  structured seed generator, doctor and self-test.
+- 25 domain references, 15 asset templates, 6 test suites, one CI workflow, one bundle tool.
+- `tools/bundle.sh` to flatten either skill into a single Markdown file for agents that
+  accept only one document.
+
+### Notes
+
+- Deliberate non-goals, stated in both skills: no exploit weaponisation, no command and
+  control, no evasion, no persistence, no exfiltration tooling, no anti-forensics.

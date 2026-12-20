@@ -1,0 +1,5 @@
+technique,host,executed,detected,time_to_detect,rule,gap_owner
+T1110.003,idp-test-account,yes,no,,,identity-team
+T1595,edge-firewall,yes,yes,184,fw-deny-rule,network-team
+T1530,canary-bucket,yes,yes,40,,data-team
+T1078,idp-test-account,no,no,,,identity-team

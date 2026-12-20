@@ -1,0 +1,34 @@
+# Evidence and loot directories produced by the defense skill
+evidence/
+loot/
+findings/
+*.pcap
+*.pcapng
+scope.yaml
+lab.conf
+install.log
+manual.txt
+teardown-report.md
+
+# Build and fuzz artifacts
+build/
+corpus-out/
+crashes/
+*.profraw
+*.profdata
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.venv/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+dist/
