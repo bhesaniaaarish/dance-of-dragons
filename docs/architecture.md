@@ -1,3 +1,5 @@
+<p align="right"><img src="../assets/brand/logo-128.png" width="56" alt="Dance of Dragons"></p>
+
 # Architecture
 
 ## Two skills, one shape

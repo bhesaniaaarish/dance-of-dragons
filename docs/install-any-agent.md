@@ -1,3 +1,5 @@
+<p align="right"><img src="../assets/brand/logo-128.png" width="56" alt="Dance of Dragons"></p>
+
 # Installing either skill in any agent
 
 A skill here is a directory with a `SKILL.md` at its root. `SKILL.md` carries YAML

@@ -8,6 +8,9 @@ versions follow Semantic Versioning. Each skill carries the same version as its
 
 ### Added
 
+- **Brand and whitepaper.** Two-dragon emblem in `assets/brand/` (logo at 1024, 512, 256 and
+  128 px, README banner, social preview), `docs/brand.md`, and the whitepaper in
+  `docs/whitepaper.md` with a branded PDF edition.
 - **Rules-of-engagement pre-flight checklist** in `assets/roe-template.md`: signatory verified
   per asset, blackouts, third-party consent, declared source IPs, tested SOC escalation path,
   stop-work conditions, NDA, insurance and safe harbour.
@@ -25,6 +28,8 @@ versions follow Semantic Versioning. Each skill carries the same version as its
 
 ### Changed
 
+- CI: the Python 3.9 test leg runs on `ubuntu-22.04`, since current `ubuntu-latest` images no
+  longer provide 3.9; actions bumped to `checkout@v5` and `setup-python@v6`.
 - `scripts/report.sh build` reads `evidence/coverage.csv` and renders the detection section
   itself: tests recorded and executed, detection rate, median MTTD, and the gap table. With no
   coverage file the section says detection was not assessed rather than printing an empty table.

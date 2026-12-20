@@ -1,4 +1,15 @@
+<p align="center"><img src="assets/brand/banner.png" alt="Dance of Dragons" width="100%"></p>
+
+<p align="center">
+<a href="https://github.com/bhesaniaaarish/dance-of-dragons/actions/workflows/validate.yml"><img src="https://github.com/bhesaniaaarish/dance-of-dragons/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
+<img src="https://img.shields.io/badge/version-1.3.0-E8B436" alt="version 1.3.0">
+<img src="https://img.shields.io/badge/licence-MIT-0F1B3D" alt="MIT licence">
+<img src="https://img.shields.io/badge/scope-defensive%20only-C99319" alt="defensive only">
+</p>
+
 # Dance of Dragons
+
+**Author:** Aarish Bhesania · **Whitepaper:** [Markdown](docs/whitepaper.md) · [PDF](docs/whitepaper.pdf)
 
 Two self-contained skills, one repository. Drop either skill into any agent and it works:
 plain Markdown, POSIX shell and Python 3 standard library, no service dependencies.
@@ -128,3 +139,18 @@ in India, the relevant statutes include the Information Technology Act, 2000 (se
 ## Licence
 
 MIT. See [`LICENSE`](LICENSE).
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Whitepaper](docs/whitepaper.md) ([PDF](docs/whitepaper.pdf)) | the problem, the harness contract, both skills, safety model, verification |
+| [Architecture](docs/architecture.md) | the shared skill shape, data flows, failure modes the design assumes |
+| [Install in any agent](docs/install-any-agent.md) | per-agent table, upload packages, single-file bundles |
+| [Brand](docs/brand.md) | logo files, colours, type and usage |
+| [Security policy](SECURITY.md) | responsible use, the boundary, legal note |
+| [Contributing](CONTRIBUTING.md) | how to propose changes |
+| [Changelog](CHANGELOG.md) | release history |
+
+<p align="center"><img src="assets/brand/logo-128.png" width="72" alt=""><br><sub>Built by <a href="https://github.com/bhesaniaaarish">Aarish Bhesania</a> · MIT licence</sub></p>
+
