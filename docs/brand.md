@@ -1,4 +1,4 @@
-<p align="center"><img src="../assets/brand/logo-512.png" width="260" alt="Dance of Dragons emblem"></p>
+<p align="center"><img src="../assets/brand-v2/logo-512.png" width="260" alt="Dance of Dragons emblem"></p>
 
 # Brand
 
@@ -8,12 +8,12 @@ Two winged gold dragons face each other inside a gold ring, both breathing fire 
 
 | File | Size | Use |
 |---|---|---|
-| `assets/brand/logo-1024.png` | 1024 px, transparent corners | print, large display |
-| `assets/brand/logo-512.png` | 512 px | documents, slides |
-| `assets/brand/logo-256.png` | 256 px | README, avatars |
-| `assets/brand/logo-128.png` | 128 px | favicons, footers |
-| `assets/brand/banner.png` | 1600 x 420 | README header |
-| `assets/brand/social.png` | 1280 x 640 | GitHub social preview, link cards |
+| `assets/brand-v2/logo-1024.png` | 1024 px, transparent corners | print, large display |
+| `assets/brand-v2/logo-512.png` | 512 px | documents, slides |
+| `assets/brand-v2/logo-256.png` | 256 px | README, avatars |
+| `assets/brand-v2/logo-128.png` | 128 px | favicons, footers |
+| `assets/brand-v2/banner.png` | 1600 x 420 | README header |
+| `assets/brand-v2/social.png` | 1280 x 640 | GitHub social preview, link cards |
 
 ## Colours
 

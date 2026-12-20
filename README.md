@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/brand/banner.png" alt="Dance of Dragons" width="100%"></p>
+<p align="center"><img src="assets/brand-v2/banner.png" alt="Dance of Dragons" width="100%"></p>
 
 <p align="center">
 <a href="https://github.com/bhesaniaaarish/dance-of-dragons/actions/workflows/validate.yml"><img src="https://github.com/bhesaniaaarish/dance-of-dragons/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
@@ -152,5 +152,5 @@ MIT. See [`LICENSE`](LICENSE).
 | [Contributing](CONTRIBUTING.md) | how to propose changes |
 | [Changelog](CHANGELOG.md) | release history |
 
-<p align="center"><img src="assets/brand/logo-128.png" width="72" alt=""><br><sub>Built by <a href="https://github.com/bhesaniaaarish">Aarish Bhesania</a> · MIT licence</sub></p>
+<p align="center"><img src="assets/brand-v2/logo-128.png" width="72" alt=""><br><sub>Built by <a href="https://github.com/bhesaniaaarish">Aarish Bhesania</a> · MIT licence</sub></p>
 

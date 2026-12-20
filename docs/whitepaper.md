@@ -1,4 +1,4 @@
-<p align="center"><img src="../assets/brand/logo-256.png" width="160" alt="Dance of Dragons"></p>
+<p align="center"><img src="../assets/brand-v2/logo-256.png" width="160" alt="Dance of Dragons"></p>
 
 # Dance of Dragons: Harness Engineering for Autonomous Security Agents
 
