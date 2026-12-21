@@ -240,7 +240,11 @@ def check_versions() -> None:
 def check_forbidden() -> None:
     global checked
     for path in walk():
-        if os.path.splitext(path)[1] in (".pyc", ".png", ".pdf", ".gz"):
+                # Binaries and archives are not text: scanning a zip for words finds noise, not
+        # placeholders. Keep this list in step with what the repo actually ships.
+        if os.path.splitext(path)[1].lower() in (
+                ".pyc", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".svg",
+                ".pdf", ".gz", ".tgz", ".zip", ".whl", ".jar", ".mp4"):
             continue
         try:
             text = read(path)
