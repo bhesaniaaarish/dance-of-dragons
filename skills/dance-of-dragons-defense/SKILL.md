@@ -2,7 +2,7 @@
 name: dance-of-dragons-defense
 description: Repeatable, reversible, evidence-grade security assessment harness for estates you own or are authorised in writing to test. Use when scoping an engagement, enforcing scope, building a disposable lab with proven rollback, capturing telemetry, inventorying assets and identities, validating findings without exploitation, deduplicating and scoring results, producing an evidence bundle and report, and restoring the environment afterwards. Covers a rules-of-engagement pre-flight checklist, scope enforcement, snapshot and rollback, logging, asset and IAM inventory, cloud and Kubernetes posture review, CI/CD and supply-chain checks, application and API review, detection validation with a coverage matrix and gap owners, evidence handling, vendor advisories, client debriefs, compliance mapping, time burn-down and teardown. Ships runnable scripts and templates. No exploit weaponisation, no command and control, no evasion, no persistence, no exfiltration, no anti-forensics.
 license: MIT
-version: 1.3.0
+version: 2.0.0
 ---
 
 # dance-of-dragons-defense
@@ -24,6 +24,13 @@ State these to whoever asks you to go further:
 
 Validation in this skill means **proving a finding is real without exploiting it** — see
 `references/03-validation.md` for the read-only techniques that get you there.
+
+These non-goals are enforced, not just stated. `assets/tool-denylist.txt` names the refused
+tool classes — exploitation frameworks, command-and-control, credential theft and password
+cracking — and `scripts/selftest.sh` fails if any of them is ever added to an install group.
+The optional tools the harness *does* drive are catalogued in
+`references/13-defensive-tooling.md`: posture, detection, cloud baselines, vulnerability
+detection, hardening and PII handling.
 
 ## Start in six commands
 
@@ -60,6 +67,7 @@ The two gates below are enforced in code, not etiquette:
 | Tool inventory, pinned versions, install groups | `references/10-tooling.md` |
 | Compliance mapping (ISO 27001, SOC 2, PCI DSS, NIST CSF, India) | `references/11-compliance.md` |
 | When a script fails | `references/12-troubleshooting.md` |
+| Defensive tool catalogue: posture, detection, cloud, vuln, hardening, privacy | `references/13-defensive-tooling.md` |
 | "What am I even looking at?" | `assets/asset-selector.md` |
 | Detection coverage matrix, per-test rows and gap owners | `assets/purple-coverage.csv` |
 | Which ATT&CK techniques this skill may test, and where | `assets/mitre-map.csv` |

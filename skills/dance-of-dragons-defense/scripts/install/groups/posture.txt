@@ -1,0 +1,6 @@
+# kind	name	version	note
+# External email, DNS and certificate posture. All read-only lookups.
+manual	checkdmarc	https://github.com/domainaware/checkdmarc	SPF/DKIM/DMARC posture
+manual	dnstwist	https://github.com/elceef/dnstwist	lookalike / phishing domain discovery
+manual	zlint	https://github.com/zmap/zlint	X.509 certificate lint
+manual	zonemaster	https://github.com/zonemaster/zonemaster	DNS delegation and zone health

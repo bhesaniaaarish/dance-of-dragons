@@ -1,0 +1,3 @@
+# kind	name	version	note
+# Data-protection tooling for the data-handling terms in the doctrine.
+manual	presidio	https://github.com/microsoft/presidio	PII detection and anonymisation

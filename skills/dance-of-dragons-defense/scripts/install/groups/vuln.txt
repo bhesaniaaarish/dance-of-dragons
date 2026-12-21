@@ -1,0 +1,3 @@
+# kind	name	version	note
+# Agentless vulnerability detection against inventoried hosts.
+manual	vuls	https://vuls.io	agentless vulnerability scanner

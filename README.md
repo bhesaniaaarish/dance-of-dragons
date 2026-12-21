@@ -99,9 +99,9 @@ scripts/bench.sh --runs 20 -- ./build/parse_thing_fuzz -runs=0
 ```
 skills/dance-of-dragons-defense/
   SKILL.md                 router + doctrine + contract + definition of done
-  references/              13 domain references (00-12)
+  references/              14 domain references (00-13), incl. the defensive tool catalogue
   scripts/                 scope, lab, telemetry, inventory, findings, evidence, report, teardown
-  assets/                  scope.yaml, lab.conf, finding schema, RoE, report template
+  assets/                  scope.yaml, lab.conf, finding schema, RoE, report template, tool denylist
 skills/dance-of-dragons-forge/
   SKILL.md                 router + doctrine + contract + definition of done
   references/              12 references (00-11)
@@ -131,6 +131,10 @@ drift check.
    directory; the manifest is hashed at the end.
 5. **Idempotent.** Re-running any script converges to the same state. Installs are dry-runnable.
 6. **No unpinned downloads.** Tool versions live in one table (`references/10-tooling.md`).
+7. **Offensive tooling is refused by name.** `assets/tool-denylist.txt` lists exploitation,
+   command-and-control, credential-theft and cracking tools; the self-test fails if any of
+   them enters an install group. The optional tools the harness drives are defensive only and
+   catalogued in `references/13-defensive-tooling.md`.
 
 ## Responsible use
 

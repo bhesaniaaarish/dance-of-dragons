@@ -15,13 +15,20 @@ usage() {
 usage: install.sh --list
        install.sh --profile GROUP[,GROUP...] [--dry-run]
 
-Groups: base, network, http, cloud, container, docs
-  base       python3, jq, curl, git, openssl, ca-certificates
-  network    nmap, tcpdump, dnsutils, whois, netcat-openbsd
-  http       httpie, mitmproxy, ffuf
-  cloud      awscli, azure-cli, gcloud (via vendor installers, documented)
-  container  docker cli, trivy, syft, grype, cosign
-  docs       pandoc, graphviz
+Groups: base, network, http, cloud, container, docs,
+        posture, detection, cloud-posture, vuln, hardening, privacy
+  base          python3, jq, curl, git, openssl, ca-certificates
+  network       nmap, tcpdump, dnsutils, whois, netcat-openbsd
+  http          httpie, mitmproxy, ffuf
+  cloud         awscli, azure-cli, gcloud (via vendor installers, documented)
+  container     docker cli, trivy, syft, grype, cosign
+  docs          pandoc, graphviz
+  posture       checkdmarc, dnstwist, zlint, zonemaster
+  detection     suricata, yara, yargen, loki, detection-rules, loldrivers, guardduty-tester
+  cloud-posture scubagoggles, maester
+  vuln          vuls
+  hardening     ansible-hardening
+  privacy       presidio
 
 Every group is idempotent. DRY_RUN=1 prints what would happen.
 Versions are pinned in scripts/install/groups/<group>.txt and mirrored in

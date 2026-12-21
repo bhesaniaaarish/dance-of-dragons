@@ -2,7 +2,7 @@
 name: dance-of-dragons
 description: Two harness skills in one package. dance-of-dragons-defense is a repeatable, reversible, evidence-grade security assessment harness for estates you own or are authorised in writing to test, covering executable scope, a rules-of-engagement pre-flight checklist, proven rollback, telemetry, asset and identity inventory, finding validation without exploitation, deduplication, CVSS scoring, a detection coverage matrix with gap owners, evidence manifests, vendor advisories, client debriefs, report build and teardown. dance-of-dragons-forge builds deterministic, sanitizer-instrumented fuzzing harnesses for source you control, covering scaffolding for seven languages, harness lint, dictionaries, corpus minimisation, crash triage, coverage gates and CI. Use either half on its own. No exploit weaponisation, no command and control, no evasion, no persistence, no exfiltration, no anti-forensics.
 license: MIT
-version: 1.3.0
+version: 2.0.0
 ---
 
 # Dance of Dragons

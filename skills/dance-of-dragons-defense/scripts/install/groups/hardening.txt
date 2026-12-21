@@ -1,0 +1,3 @@
+# kind	name	version	note
+# Host hardening remediation, applied only in a lab or with written change approval.
+manual	ansible-hardening	https://github.com/openstack/ansible-hardening	CIS / STIG OS hardening roles

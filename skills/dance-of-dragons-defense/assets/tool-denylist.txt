@@ -1,0 +1,53 @@
+# Tool denylist — classes this harness refuses to install, package or run.
+#
+# The scope guard in 00-doctrine answers "which targets". This file answers
+# "which tools": exploitation, command-and-control, credential theft and
+# offline cracking have no place in a reversible, non-exploitative assessment,
+# so they are refused by name and never shipped in an install group.
+#
+# scripts/selftest.sh reads this file and fails if any token below appears in
+# scripts/install/groups/*.txt. One lowercase token per line; matched as a
+# whole word, case-insensitively. Removing a line does not make the tool
+# defensive — it only disables the guard, which is itself a finding.
+
+# Exploitation frameworks and payload / C2 delivery
+metasploit
+msfconsole
+msfvenom
+meterpreter
+cobaltstrike
+sliver
+empire
+covenant
+beef
+beef-xss
+
+# Credential theft and dumping
+mimikatz
+secretsdump
+lazagne
+responder
+
+# Online brute force
+hydra
+ncrack
+medusa
+patator
+crackmapexec
+netexec
+
+# Offline password cracking
+hashcat
+johntheripper
+
+# Injection exploitation
+sqlmap
+commix
+
+# Wireless attack
+aircrack-ng
+aireplay-ng
+airodump-ng
+
+# Interception / MITM tooling
+bettercap

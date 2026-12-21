@@ -4,6 +4,34 @@ All notable changes to this repository. Format follows Keep a Changelog;
 versions follow Semantic Versioning. Each skill carries the same version as its
 `SKILL.md` frontmatter and this file.
 
+## [2.0.0] - 2026-12-21
+
+### Added
+
+- **Defensive tool catalogue** in `skills/dance-of-dragons-defense/references/13-defensive-tooling.md`:
+  sixteen optional tools, each mapped to the reference it serves and the half of the work it
+  supports. All are read-only assessment, detection content, or remediation under change
+  control; none exploits, delivers a payload, or steals or cracks a credential.
+- **Six install groups** under `scripts/install/groups/`, documented in `references/10-tooling.md`:
+  - `posture` — checkdmarc, dnstwist, zlint, Zonemaster (email, DNS and certificate surface).
+  - `detection` — Suricata, YARA, yarGen, Loki, Elastic detection-rules, LOLDrivers, GuardDuty
+    Tester (detection engineering and validation).
+  - `cloud-posture` — ScubaGoggles, Maester (Microsoft 365 and Google Workspace baselines).
+  - `vuln` — Vuls (agentless host vulnerability detection).
+  - `hardening` — ansible-hardening (CIS/STIG remediation, lab or approved change only).
+  - `privacy` — Presidio (PII detection and anonymisation in the evidence bundle).
+- **Enforced tool denylist** in `assets/tool-denylist.txt`: exploitation frameworks,
+  command-and-control, credential theft and password cracking, refused by name. `selftest.sh`
+  now fails if any denied tool appears in an install group, so the non-goals are checked in
+  CI, not only stated. Where the scope guard governs which targets, the denylist governs which
+  tools.
+
+### Changed
+
+- `install.sh` usage and `references/10-tooling.md` list the new groups.
+- Version bumped to 2.0.0: new optional capability surface, no breaking change to existing
+  scripts, scope enforcement or report formats. `dance-of-dragons-forge` is unchanged at 1.3.0.
+
 ## [1.3.0] - 2026-12-20
 
 ### Added

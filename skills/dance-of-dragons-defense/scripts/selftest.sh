@@ -141,6 +141,23 @@ step "9. teardown"
 "$SCRIPTS_DIR/cleanup.sh" --check >/dev/null 2>&1
 expect_rc 0 $? "cleanup check passes on a clean tree"
 
+step "10. tool policy (denylist)"
+DENY_FILE="$SKILL_DIR/assets/tool-denylist.txt"
+GROUPS_DIR="$SCRIPTS_DIR/install/groups"
+if [ -f "$DENY_FILE" ] && [ -d "$GROUPS_DIR" ]; then
+  deny_hits=0
+  while IFS= read -r term; do
+    case "$term" in '' | \#*) continue ;; esac
+    if grep -iwq -- "$term" "$GROUPS_DIR"/*.txt 2>/dev/null; then
+      bad "denied tool present in an install group: $term"
+      deny_hits=$((deny_hits + 1))
+    fi
+  done <"$DENY_FILE"
+  [ "$deny_hits" -eq 0 ] && ok "no denied tools in any install group"
+else
+  bad "tool denylist or groups directory missing"
+fi
+
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$VERBOSE" = "1" ] && printf 'workdir was %s\n' "$TMP"
 [ "$FAIL" -eq 0 ]

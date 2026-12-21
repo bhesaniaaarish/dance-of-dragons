@@ -1,0 +1,9 @@
+# kind	name	version	note
+# Detection engineering and validation content. Signatures and IOC scanners only.
+apt	suricata	dist	network IDS, rule evaluation only
+apt	yara	dist	signature matching engine
+manual	yargen	https://github.com/Neo23x0/yarGen	generate YARA rules from a corpus
+manual	loki	https://github.com/Neo23x0/Loki	IOC and YARA scanner
+manual	detection-rules	https://github.com/elastic/detection-rules	SIEM detection content
+manual	loldrivers	https://github.com/magicsword-io/LOLDrivers	vulnerable-driver IOC feed
+manual	guardduty-tester	https://github.com/awslabs/amazon-guardduty-tester	benign GuardDuty detection test

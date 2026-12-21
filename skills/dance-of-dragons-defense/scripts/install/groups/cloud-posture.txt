@@ -1,0 +1,4 @@
+# kind	name	version	note
+# Cloud and SaaS secure-configuration assessment. Read-only baselines.
+manual	scubagoggles	https://github.com/cisagov/ScubaGoggles	CISA M365 / Google Workspace baseline
+manual	maester	https://maester.dev	Microsoft 365 security config tests

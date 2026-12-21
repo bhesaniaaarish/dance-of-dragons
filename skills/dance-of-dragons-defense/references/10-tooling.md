@@ -35,6 +35,20 @@ Purpose: one table of what the scripts expect, how it is pinned, and how it is i
 | `container` | docker cli, trivy, syft, grype, cosign |
 | `docs` | pandoc, graphviz |
 
+Defensive assessment groups (catalogued in `references/13-defensive-tooling.md`):
+
+| Group | Contents | Serves |
+|---|---|---|
+| `posture` | checkdmarc, dnstwist, zlint, Zonemaster | external email/DNS/cert surface |
+| `detection` | Suricata, YARA, yarGen, Loki, Elastic detection-rules, LOLDrivers, GuardDuty Tester | detection validation |
+| `cloud-posture` | ScubaGoggles, Maester | cloud and SaaS config baselines |
+| `vuln` | Vuls | host vulnerability detection |
+| `hardening` | ansible-hardening | remediation under change control |
+| `privacy` | Presidio | PII detection in evidence |
+
+Each tool is read-only assessment, detection content, or remediation applied under change
+control. None exploits, delivers a payload, steals or cracks a credential.
+
 Pinned versions live in the group files under `scripts/install/groups/`. A floating version is
 a reproducibility bug: the engagement must be repeatable in six months.
 
@@ -57,6 +71,11 @@ appendix cites it, so a reader knows exactly what produced the evidence.
    `scripts/install/groups/` marks licence class per tool.
 5. **No auto-update during an engagement.** Version drift mid-engagement invalidates
    reproducibility. Update between engagements, then re-run `selftest.sh`.
+6. **The denylist is enforced.** `assets/tool-denylist.txt` names the tool classes this
+   harness refuses: exploitation frameworks, command-and-control, credential theft and
+   password cracking. `selftest.sh` fails if any of them appears in an install group, so an
+   offensive tool cannot be shipped by editing a group file alone. Where the scope guard
+   decides *which targets*, the denylist decides *which tools*.
 
 ## 6. Anti-patterns
 
