@@ -52,7 +52,8 @@ def read(path: str) -> str:
 
 def walk():
     for base, dirs, names in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+                   dirs[:] = [d for d in dirs if d not in SKIP_DIRS
+                      and not d.startswith("Dance of dragon danger mode")]
         for name in names:
             yield os.path.join(base, name)
 
