@@ -4,7 +4,7 @@
 
 ## Emblem
 
-Two winged gold dragons face each other inside a gold ring, both breathing fire into a flaming pearl. The pair stands for the two skills, defense and forge, working on one target; the pearl is the asset both protect. Circuit traces mark the digital estate.
+Two winged dragons, one black and one green, face each other inside a gold ring on black. The pair stands for the two skills, defense and forge, working on one target; the golden spark between them is the asset both protect.
 
 | File | Size | Use |
 |---|---|---|
