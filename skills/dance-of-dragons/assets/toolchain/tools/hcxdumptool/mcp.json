@@ -1,0 +1,11 @@
+{
+  "_tool": "hcxdumptool",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "distro",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh hcxdumptool -- <command>.",
+  "_install_hint": "See assets/tools/hcxdumptool/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. Active request/association disruption; one capture on an authorised AP"
+}

@@ -1,0 +1,11 @@
+{
+  "_tool": "mcp-scanner",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "Apache-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh mcp-scanner -- <command>.",
+  "_install_hint": "See assets/tools/mcp-scanner/REFERENCE.md and the upstream README.",
+  "_forbidden": "No scanning of MCP servers you have not been authorised to test."
+}

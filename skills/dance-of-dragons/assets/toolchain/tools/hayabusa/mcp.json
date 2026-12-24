@@ -1,0 +1,11 @@
+{
+  "_tool": "hayabusa",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "NOASSERTION",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh hayabusa -- <command>.",
+  "_install_hint": "See assets/tools/hayabusa/REFERENCE.md and the upstream README.",
+  "_forbidden": "No log deletion or tampering; analysis is read-only."
+}

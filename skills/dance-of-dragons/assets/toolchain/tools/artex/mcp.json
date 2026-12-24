@@ -1,0 +1,11 @@
+{
+  "_tool": "artex",
+  "_transport": "cli",
+  "_gate": "G3",
+  "_tier": "core",
+  "_licence": "AGPL-3.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh artex -- <command>.",
+  "_install_hint": "See assets/tools/artex/REFERENCE.md and the upstream README.",
+  "_forbidden": "No engagement run without scope.yaml, no unscheduled autonomous action, no exploitation past PoC, no C2, no evasion, no exfiltration, no anti-forensics."
+}

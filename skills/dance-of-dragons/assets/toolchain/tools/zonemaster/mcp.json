@@ -1,0 +1,11 @@
+{
+  "_tool": "zonemaster",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "NOASSERTION",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh zonemaster -- <command>.",
+  "_install_hint": "See assets/tools/zonemaster/REFERENCE.md and the upstream README.",
+  "_forbidden": "No zone changes, no AXFR against servers outside scope."
+}

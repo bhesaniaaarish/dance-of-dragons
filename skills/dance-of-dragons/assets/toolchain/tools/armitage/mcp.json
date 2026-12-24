@@ -1,0 +1,11 @@
+{
+  "_tool": "armitage",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "distro",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh armitage -- <command>.",
+  "_install_hint": "See assets/tools/armitage/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. Drives the same exploitation engine; single validated PoC"
+}

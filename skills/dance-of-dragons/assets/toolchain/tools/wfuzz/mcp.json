@@ -1,0 +1,11 @@
+{
+  "_tool": "wfuzz",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "distro",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh wfuzz -- <command>.",
+  "_install_hint": "See assets/tools/wfuzz/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. High request volume can degrade or down a service; throttle and cap"
+}

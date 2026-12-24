@@ -1,0 +1,11 @@
+{
+  "_tool": "checkdmarc",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "Apache-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh checkdmarc -- <command>.",
+  "_install_hint": "See assets/tools/checkdmarc/REFERENCE.md and the upstream README.",
+  "_forbidden": "No sending of mail and no spoofing test; this reads DNS records only."
+}

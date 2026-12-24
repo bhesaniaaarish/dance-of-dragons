@@ -1,0 +1,7 @@
+db_status
+workspace -a FINDING
+use auxiliary/scanner/ssh/ssh_version
+set RHOSTS 127.0.0.1
+set RPORT 2222
+run
+exit

@@ -1,0 +1,11 @@
+{
+  "_tool": "capa",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "Apache-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh capa -- <command>.",
+  "_install_hint": "See assets/tools/capa/REFERENCE.md and the upstream README.",
+  "_forbidden": "No unpacking of protected third-party code, no capability claims without the matched rules cited."
+}

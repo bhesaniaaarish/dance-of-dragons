@@ -1,0 +1,11 @@
+{
+  "_tool": "sigma",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "NOASSERTION",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh sigma -- <command>.",
+  "_install_hint": "See assets/tools/sigma/REFERENCE.md and the upstream README.",
+  "_forbidden": "No deploying rules to a client SIEM without change approval."
+}

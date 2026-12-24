@@ -1,0 +1,3 @@
+# kind	name	version	note
+apt	pandoc	dist	report conversion
+apt	graphviz	dist	diagrams

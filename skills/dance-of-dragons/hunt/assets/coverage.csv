@@ -1,0 +1,493 @@
+section,layer,weakness,cwe,coverage,method
+1,Hardware and silicon,"Fault injection: voltage/clock/EM glitching to skip checks (CWE-1313, CWE-1332)",CWE-1313 CWE-1332,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,Rowhammer and DRAM bit flips (CWE-1256),CWE-1256,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,Cold boot / DRAM remanence (CWE-1300),CWE-1300,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,"Speculative execution side channels: Spectre, Meltdown, MDS, Zenbleed family (CWE-1300/CWE-203)",CWE-1300 CWE-203,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,"Cache and timing side channels: Prime+Probe, port contention (CWE-208, CWE-385)",CWE-208 CWE-385,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,Power/EM analysis: DPA/SPA against crypto (CWE-1240),CWE-1240,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,Microarchitectural data sampling leaks,,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,"Undocumented debug interfaces: JTAG, UART, SPI, SWD left enabled (CWE-1191)",CWE-1191,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,"Bus snooping: DMA, PCIe, Thunderbolt, FireWire (CWE-1297)",CWE-1297,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,"Defective RNG hardware: stuck bits, low entropy (CWE-330, CWE-338)",CWE-330 CWE-338,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,"Insecure debug/test states: unlocked bootloader, test modes (CWE-1244)",CWE-1244,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,Counterfeit / re-marked components,,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,Silicon errata with security impact,,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,"TPM/secure enclave implementation flaws: bus sniffing, fault attacks, rollback",,outside,hardware laboratory or vendor advisory
+1,Hardware and silicon,"Physical probe / die-level attack: microprobing, FIB circuit edit",,outside,hardware laboratory or vendor advisory
+2,"Firmware, boot and platform","Missing secure boot or unverified boot chain (CWE-1326, CWE-347)",CWE-1326 CWE-347,automatic,jwt-alg-none
+2,"Firmware, boot and platform",Bootloader unlock / rollback to vulnerable version (CWE-1328),CWE-1328,partial,read updater and boot code; the boot chain itself needs a device test
+2,"Firmware, boot and platform","Unsigned or unverified firmware update (CWE-494, CWE-345)",CWE-494 CWE-345,partial,read updater and boot code; the boot chain itself needs a device test
+2,"Firmware, boot and platform","SMM / UEFI DXE flaws: SMM callout, SMI handler bugs (CWE-1256)",CWE-1256,partial,read updater and boot code; the boot chain itself needs a device test
+2,"Firmware, boot and platform",Option ROM / PCIe device firmware trust,,partial,read updater and boot code; the boot chain itself needs a device test
+2,"Firmware, boot and platform",ME/PSP/management engine issues,,partial,read updater and boot code; the boot chain itself needs a device test
+2,"Firmware, boot and platform",SPI flash descriptor misconfiguration: read/write protection off,,partial,read updater and boot code; the boot chain itself needs a device test
+2,"Firmware, boot and platform",Bootkit / implant persistence below the OS,,partial,read updater and boot code; the boot chain itself needs a device test
+2,"Firmware, boot and platform",Measured boot attestation bypass,,partial,read updater and boot code; the boot chain itself needs a device test
+2,"Firmware, boot and platform",UEFI variable abuse for persistence,,partial,read updater and boot code; the boot chain itself needs a device test
+2,"Firmware, boot and platform",Signed-but-vulnerable firmware downgrade (CWE-757),CWE-757,partial,read updater and boot code; the boot chain itself needs a device test
+3,Kernel and OS,Privilege escalation via kernel bug (CWE-269),CWE-269,automatic,k8s-rbac-wide iam-wildcard
+3,Kernel and OS,Missing/incorrect syscall argument validation (CWE-20),CWE-20,guided,kernel and OS lens
+3,Kernel and OS,"Driver bugs: IOCTL handlers, copy_from_user misuse",,guided,kernel and OS lens
+3,Kernel and OS,Kernel pointer leaks / KASLR defeat (CWE-200),CWE-200,automatic,hlf-private-in-args
+3,Kernel and OS,Improper access control on device nodes (CWE-732),CWE-732,automatic,world-writable cloud-public pg-wide-grant
+3,Kernel and OS,Filesystem bugs: malformed image parsing,,guided,kernel and OS lens
+3,Kernel and OS,Namespace/container isolation escapes (CWE-693),CWE-693,automatic,security-headers-off ci-security-ignored
+3,Kernel and OS,"/proc, /sys information exposure",,guided,kernel and OS lens
+3,Kernel and OS,Signal and ptrace abuse,,guided,kernel and OS lens
+3,Kernel and OS,SUID/SGID misconfiguration (CWE-250),CWE-250,automatic,docker-root k8s-privileged agent-overpowered
+3,Kernel and OS,Insecure temp file creation (CWE-377),CWE-377,automatic,insecure-temp predictable-temp
+3,Kernel and OS,"Symlink/hardlink following (CWE-59, CWE-61)",CWE-59 CWE-61,guided,kernel and OS lens
+3,Kernel and OS,World-writable paths and cron jobs (CWE-276),CWE-276,guided,kernel and OS lens
+3,Kernel and OS,Unquoted service paths (CWE-428),CWE-428,guided,kernel and OS lens
+3,Kernel and OS,"DLL/.so search order hijack (CWE-427, CWE-426)",CWE-427 CWE-426,automatic,pg-definer-path
+3,Kernel and OS,Kernel module signature bypass,,guided,kernel and OS lens
+3,Kernel and OS,Local DoS via resource exhaustion (CWE-400),CWE-400,guided,kernel and OS lens
+4,Memory safety (memory corruption),Stack buffer overflow (CWE-121),CWE-121,automatic,unbounded-copy
+4,Memory safety (memory corruption),Heap buffer overflow (CWE-122),CWE-122,guided,memory lens with fuzzing under sanitizers
+4,Memory safety (memory corruption),"Out-of-bounds write / read (CWE-787, CWE-125)",CWE-787 CWE-125,automatic,copy-len-unchecked snprintf-accumulate flow-overflow index-before-check strlen-minus-one
+4,Memory safety (memory corruption),Use-after-free (CWE-416),CWE-416,automatic,use-after-free flow-use-after-free
+4,Memory safety (memory corruption),Double free (CWE-415),CWE-415,automatic,double-free flow-double-free
+4,Memory safety (memory corruption),Type confusion (CWE-843),CWE-843,guided,memory lens with fuzzing under sanitizers
+4,Memory safety (memory corruption),Integer overflow/underflow → undersized allocation (CWE-190),CWE-190,automatic,alloc-mul-overflow go-narrow-convert rust-overflow-arith flow-arith
+4,Memory safety (memory corruption),Signedness error (CWE-195),CWE-195,automatic,flow-index copy-len-unchecked
+4,Memory safety (memory corruption),Off-by-one (CWE-193),CWE-193,automatic,flow-index flow-overflow flow-use-after-free off-by-one-bound read-then-nul
+4,Memory safety (memory corruption),Uninitialized memory use (CWE-457),CWE-457,automatic,uninit-use flow-uninit
+4,Memory safety (memory corruption),NULL pointer dereference (CWE-476),CWE-476,automatic,null-test-no-shortcut null-check-after-deref flow-null
+4,Memory safety (memory corruption),Dangling pointer,,automatic,flow-index flow-overflow flow-use-after-free off-by-one-bound
+4,Memory safety (memory corruption),Format string (CWE-134),CWE-134,automatic,format-string flow-format
+4,Memory safety (memory corruption),Stack exhaustion / uncontrolled recursion (CWE-674),CWE-674,automatic,recursion-unbounded
+4,Memory safety (memory corruption),Missing bounds check on length field,,automatic,flow-index flow-overflow flow-use-after-free off-by-one-bound
+4,Memory safety (memory corruption),"Allocator metadata corruption (unlink, tcache poisoning)",,guided,memory lens with fuzzing under sanitizers
+4,Memory safety (memory corruption),Object lifetime bugs in refcounted code,,guided,memory lens with fuzzing under sanitizers
+5,Injection and parsing families,"SQL injection: classic, blind, time-based, second-order (CWE-89)",CWE-89,automatic,sql-string-build php-sql-build pg-dynamic-sql taint-sql
+5,Injection and parsing families,"NoSQL injection: Mongo operator injection, $where (CWE-943)",CWE-943,automatic,nosql-operator
+5,Injection and parsing families,OS command injection (CWE-78),CWE-78,automatic,os-command command-shell mcp-tool-arg-to-shell ci-script-injection flow-command
+5,Injection and parsing families,Argument injection: option smuggling into CLIs (CWE-88),CWE-88,automatic,http-framing-both
+5,Injection and parsing families,Code injection / eval (CWE-94),CWE-94,automatic,model-output-executed taint-code
+5,Injection and parsing families,LDAP injection (CWE-90),CWE-90,automatic,ldap-xpath-build taint-ldap
+5,Injection and parsing families,XPath / XQuery injection (CWE-643),CWE-643,automatic,taint-xpath
+5,Injection and parsing families,ORM / HQL injection,,guided,parser lens with differential fuzzing
+5,Injection and parsing families,Server-side template injection (CWE-1336),CWE-1336,automatic,ssti-render
+5,Injection and parsing families,"Expression-language injection: SpEL, OGNL, MVEL (CWE-917)",CWE-917,automatic,el-injection log4j-lookup
+5,Injection and parsing families,"Header injection / CRLF / response splitting (CWE-113, CWE-644)",CWE-113 CWE-644,automatic,header-crlf taint-header
+5,Injection and parsing families,Log injection / log forging (CWE-117),CWE-117,automatic,log-injection
+5,Injection and parsing families,XML injection / XPath and entity abuse (CWE-91),CWE-91,guided,parser lens with differential fuzzing
+5,Injection and parsing families,"XXE: file read, SSRF, billion laughs (CWE-611)",CWE-611,automatic,ssrf-fetch xxe-parser
+5,Injection and parsing families,CSV / formula injection (CWE-1236),CWE-1236,automatic,csv-formula
+5,Injection and parsing families,"Regex injection / ReDoS (CWE-1333, CWE-730)",CWE-1333 CWE-730,automatic,redos regex-from-input
+5,Injection and parsing families,Email header injection (CWE-93),CWE-93,guided,parser lens with differential fuzzing
+5,Injection and parsing families,SSI injection (CWE-97),CWE-97,guided,parser lens with differential fuzzing
+5,Injection and parsing families,GraphQL injection and query-depth abuse,,guided,parser lens with differential fuzzing
+5,Injection and parsing families,Prototype pollution (CWE-1321),CWE-1321,automatic,prototype-pollution
+5,Injection and parsing families,"Deserialization of untrusted data: Java, .NET, Python pickle, PHP, Ruby Marshal (CWE-502)",CWE-502,automatic,model-load-untrusted deserialize-untrusted php-unserialize kafka-trust-all-types taint-deserialise
+5,Injection and parsing families,Unsafe YAML/XML/pickle loaders,,automatic,model-load-untrusted deserialize-untrusted
+5,Injection and parsing families,JSON parser differential attacks,,guided,parser lens with differential fuzzing
+5,Injection and parsing families,Homoglyph / Unicode normalization injection (CWE-838),CWE-838,automatic,hidden-unicode homoglyph-identifier
+5,Injection and parsing families,"Smuggling via parser differentials: HTTP request smuggling, TE/CL (CWE-444)",CWE-444,automatic,http-framing-both
+6,Cross-site and browser-side,Reflected XSS (CWE-79),CWE-79,automatic,xss-sink template-autoescape-off php-xss-echo jsonp-callback raw-template-output
+6,Cross-site and browser-side,Stored XSS,,automatic,xss-sink template-autoescape-off php-xss-echo
+6,Cross-site and browser-side,DOM XSS (CWE-79/83),CWE-79,automatic,xss-sink template-autoescape-off php-xss-echo jsonp-callback raw-template-output
+6,Cross-site and browser-side,Mutation XSS (mXSS),,automatic,xss-sink template-autoescape-off php-xss-echo
+6,Cross-site and browser-side,"XSS via innerHTML, document.write, eval",,automatic,xss-sink template-autoescape-off php-xss-echo
+6,Cross-site and browser-side,Cross-site request forgery (CWE-352),CWE-352,automatic,csrf-disabled
+6,Cross-site and browser-side,Clickjacking / UI redress (CWE-1021),CWE-1021,automatic,security-headers-off
+6,Cross-site and browser-side,Tabnabbing (target=_blank without noopener),,guided,browser lens
+6,Cross-site and browser-side,"CORS misconfiguration: wildcard with credentials, origin reflection (CWE-942)",CWE-942,automatic,cors-wildcard-credentials
+6,Cross-site and browser-side,PostMessage origin not validated (CWE-346),CWE-346,automatic,postmessage-origin postmessage-any-target
+6,Cross-site and browser-side,WebSocket origin not validated (CWE-1385),CWE-1385,guided,browser lens
+6,Cross-site and browser-side,document.domain relaxation,,guided,browser lens
+6,Cross-site and browser-side,JSONP callback abuse,,guided,browser lens
+6,Cross-site and browser-side,Cookie tossing / cookie shadowing (CWE-565),CWE-565,guided,browser lens
+6,Cross-site and browser-side,LocalStorage token theft via XSS,,automatic,xss-sink template-autoescape-off php-xss-echo token-in-localstorage
+6,Cross-site and browser-side,Client-side enforcement of server-side checks,,guided,browser lens
+6,Cross-site and browser-side,Service worker persistence,,guided,browser lens
+6,Cross-site and browser-side,Browser extension over-permissioning,,guided,browser lens
+7,Authentication,Missing authentication on a function (CWE-306),CWE-306,automatic,open-route-rule datastore-no-auth mcp-network-open pg-hba-trust kafka-open
+7,Authentication,Weak password policy (CWE-521),CWE-521,guided,identity lens
+7,Authentication,Credential stuffing / brute force without lockout (CWE-307),CWE-307,automatic,missing-rate-limit
+7,Authentication,Username enumeration (CWE-204),CWE-204,automatic,user-enumeration
+7,Authentication,Hardcoded credentials (CWE-798),CWE-798,automatic,hardcoded-secret secret-in-image mcp-secret-in-config
+7,Authentication,"Default accounts and passwords (CWE-1392, CWE-1188)",CWE-1392 CWE-1188,automatic,default-credential rabbit-default minio-default pg-weak-setting mysql-weak
+7,Authentication,"Auth bypass via logic flaw: step skipping, forced response",,automatic,state-set-unguarded
+7,Authentication,"JWT flaws: alg:none, key confusion, weak HMAC secret, no expiry check, jku/x5u injection",,automatic,jwt-alg-none
+7,Authentication,"SAML flaws: XML signature wrapping, comment truncation, assertion replay",,automatic,narrow-truncate flow-truncate go-narrow-convert rust-as-narrow
+7,Authentication,"OAuth/OIDC flaws: missing state, redirect URI wildcard, implicit flow, token leakage in referer, mix-up attack",,guided,identity lens
+7,Authentication,Session fixation (CWE-384),CWE-384,automatic,session-fixation
+7,Authentication,Session not invalidated on logout/password change (CWE-613),CWE-613,automatic,logout-session-live expiry-client-or-local
+7,Authentication,Predictable session IDs (CWE-330),CWE-330,automatic,java-util-random
+7,Authentication,"Missing Secure/HttpOnly/SameSite (CWE-614, CWE-1004, CWE-1275)",CWE-614 CWE-1004 CWE-1275,automatic,cookie-flags cookie-flag-off
+7,Authentication,"MFA bypass: code reuse, no rate limit, backup-code weakness, push fatigue",,automatic,missing-rate-limit
+7,Authentication,"Password reset flaws: token predictability, host header poisoning, no expiry",,automatic,host-header-link
+7,Authentication,Remember-me token forgery,,guided,identity lens
+7,Authentication,Certificate-based auth weaknesses,,guided,identity lens
+7,Authentication,Biometric fallback to password,,guided,identity lens
+7,Authentication,Reauthentication missing for sensitive actions (CWE-620),CWE-620,guided,identity lens
+7,Authentication,Replay of captured auth (CWE-294),CWE-294,guided,identity lens
+7,Authentication,SSO trust misconfiguration across tenants,,guided,identity lens
+8,Authorization and access control,IDOR / BOLA: direct object reference without ownership check (CWE-639),CWE-639,automatic,missing-authorization dev-route-without-guard
+8,Authorization and access control,Missing function-level authorization (CWE-862),CWE-862,automatic,missing-authorization dev-route-without-guard hlf-write-no-identity
+8,Authorization and access control,Incorrect authorization / privilege check in wrong place (CWE-863),CWE-863,automatic,hlf-endorsement-any
+8,Authorization and access control,Privilege escalation: vertical and horizontal,,automatic,missing-authorization dev-route-without-guard
+8,Authorization and access control,Mass assignment / autobinding (CWE-915),CWE-915,automatic,mass-assignment
+8,Authorization and access control,Forced browsing to hidden endpoints,,automatic,missing-authorization dev-route-without-guard
+8,Authorization and access control,"Path-based access control bypass: ..;, trailing slash, case, URL encoding",,guided,authorisation lens
+8,Authorization and access control,Multi-tenant data bleed,,automatic,missing-authorization dev-route-without-guard
+8,Authorization and access control,Confused deputy (CWE-441),CWE-441,automatic,mcp-token-passthrough
+8,Authorization and access control,TOCTOU on permission checks (CWE-367),CWE-367,automatic,toctou-file
+8,Authorization and access control,Role definition sprawl / orphan roles,,guided,authorisation lens
+8,Authorization and access control,Permission check on client only,,automatic,client-price-trusted client-side-role
+8,Authorization and access control,"Trusting client-supplied role, price, or user ID",,automatic,client-price-trusted client-side-role
+8,Authorization and access control,Excessive agency in agents/service accounts (CWE-250),CWE-250,automatic,agent-overpowered docker-root k8s-privileged
+9,Cryptography,"Broken/obsolete algorithm: MD5, SHA-1, DES, RC4, ECB mode (CWE-327)",CWE-327,automatic,weak-hash
+9,Cryptography,Insufficient key length (CWE-326),CWE-326,automatic,tls-old
+9,Cryptography,Hardcoded or embedded key (CWE-321),CWE-321,automatic,hardcoded-secret secret-in-image mcp-secret-in-config
+9,Cryptography,"Weak PRNG: rand(), timestamp seeds, UUIDv1 as secret (CWE-330, CWE-338)",CWE-330 CWE-338,automatic,java-util-random weak-random weak-random-secret
+9,Cryptography,"Static or reused IV/nonce (CWE-329, CWE-1204)",CWE-329 CWE-1204,automatic,ecb-or-static-iv
+9,Cryptography,Nonce reuse in AEAD / GCM,,automatic,ecb-or-static-iv
+9,Cryptography,Missing certificate validation (CWE-295),CWE-295,automatic,tls-verify-off
+9,Cryptography,Missing signature verification (CWE-347),CWE-347,automatic,jwt-alg-none
+9,Cryptography,Padding oracle (CWE-696),CWE-696,automatic,cbc-unauthenticated hlf-read-own-write
+9,Cryptography,Timing side channel in comparison (CWE-208),CWE-208,automatic,secret-equality timing-compare
+9,Cryptography,"Key derivation from password without salt/KDF (CWE-759, CWE-760)",CWE-759 CWE-760,automatic,fast-password-hash
+9,Cryptography,CBC without MAC / encrypt-then-MAC confusion,,automatic,cbc-unauthenticated
+9,Cryptography,Rolling your own crypto,,guided,cryptography lens
+9,Cryptography,Improper key storage in code/config/logs,,guided,cryptography lens
+9,Cryptography,Downgrade to plaintext (CWE-757),CWE-757,guided,cryptography lens
+9,Cryptography,KDF cost too low (CWE-916),CWE-916,automatic,fast-password-hash
+9,Cryptography,Length-extension abuse,,guided,cryptography lens
+9,Cryptography,Entropy starvation in VMs/containers (CWE-331),CWE-331,guided,cryptography lens
+10,Data protection and privacy,Cleartext transmission (CWE-319),CWE-319,automatic,cleartext-url ios-ats-off android-manifest db-tls-off kafka-plaintext
+10,Data protection and privacy,Cleartext storage of secrets (CWE-312),CWE-312,automatic,cleartext-url ios-ats-off android-manifest
+10,Data protection and privacy,Overly broad API responses: excessive data exposure,,guided,data lens
+10,Data protection and privacy,"Sensitive data in URLs, referers, logs (CWE-532)",CWE-532,automatic,sensitive-in-log payment-data-exposed prompt-logged tls-key-logging
+10,Data protection and privacy,Verbose errors leaking internals (CWE-209),CWE-209,automatic,error-detail-leak spring-detail
+10,Data protection and privacy,Backup/snapshot exposure,,guided,data lens
+10,Data protection and privacy,Unencrypted database or disk,,guided,data lens
+10,Data protection and privacy,PII in analytics pipelines,,guided,data lens
+10,Data protection and privacy,Data retention beyond policy,,guided,data lens
+10,Data protection and privacy,Cross-tenant cache key collisions,,guided,data lens
+10,Data protection and privacy,Debug endpoints left on (CWE-489),CWE-489,automatic,debug-enabled go-pprof-exposed spring-actuator
+10,Data protection and privacy,Source maps and .git published,,guided,data lens
+10,Data protection and privacy,Metadata leakage in documents/images,,guided,data lens
+11,Business logic,"Negative quantity / price manipulation: quantity -1, price 0, amount -0.01",,automatic,amount-sign-unchecked client-price-trusted
+11,Business logic,"Trusting client-supplied totals: amount, price, total read from the request (CWE-602)",CWE-602,automatic,client-price-trusted client-side-role
+11,Business logic,"Float money: 0.1 + 0.2, cents stored as float, rounding drift (CWE-681)",CWE-681,automatic,money-float bigdecimal-from-double pg-money-float
+11,Business logic,"Currency confusion: minor units vs major, mixed-currency sum, missing conversion",,automatic,money-float bigdecimal-from-double
+11,Business logic,"Rounding abuse: round-down on credit, round-up on debit, repeated small refunds",,automatic,money-float bigdecimal-from-double refund-unbounded
+11,Business logic,"Coupon / discount stacking: reuse, expired code, discount > total, negative price",,automatic,coupon-reuse
+11,Business logic,"Proration and partial-period errors: mid-cycle upgrade, cancellation credit",,guided,business lens with a state table
+11,Business logic,Step skipping / out-of-order execution: jump to step 4 without steps 1-3 (CWE-841),CWE-841,automatic,state-set-unguarded
+11,Business logic,"Workflow transition TOCTOU: check state, then act, on a state that changed (CWE-362)",CWE-362,automatic,balance-race hlf-global-state hlf-phantom-query
+11,Business logic,"Approval bypass via concurrent edit: two approvers, one edit, both accepted",,guided,business lens with a state table
+11,Business logic,"Terminal bypass: refund a cancelled order, re-verify a verified account",,automatic,refund-unbounded
+11,Business logic,Resume / replay: a flow resumes from a stored step without verifying it ran,,guided,business lens with a state table
+11,Business logic,Missing idempotency on payments: a network retry double-charges (CWE-841),CWE-841,automatic,payment-no-idempotency state-set-unguarded
+11,Business logic,"Webhook replay: same event delivered twice, side effect twice",,guided,business lens with a state table
+11,Business logic,"Cancellation after use: refund after delivery, cancel after dispatch",,automatic,refund-unbounded
+11,Business logic,"Missing rate limit on a business action: reset, invite, redeem, transfer (CWE-799)",CWE-799,automatic,missing-rate-limit coupon-reuse
+11,Business logic,"Trial / subscription reset loops: re-signup, new email, free tier again",,guided,business lens with a state table
+11,Business logic,"Referral and points farming: self-referral, looped reward",,automatic,coupon-reuse
+11,Business logic,Quota enforced only client-side: the server trusts the counter,,automatic,client-price-trusted client-side-role
+11,Business logic,"Seat / licence counting off-by-one: one extra seat, one shared key",,automatic,flow-index flow-overflow flow-use-after-free off-by-one-bound
+11,Business logic,"Volume limits: bulk import, export, or transfer with no cap (CWE-770)",CWE-770,automatic,body-unbounded page-size-unbounded tokens-unbounded graphql-open taint-size
+11,Business logic,"Timezone / date boundary: end-of-day expiry, UTC vs local, DST",,guided,business lens with a state table
+11,Business logic,"Expiry checked after use: token, coupon, licence valid when used but expired when checked",,automatic,coupon-reuse
+11,Business logic,Clock skew: signed timestamp accepted far in the future,,guided,business lens with a state table
+11,Business logic,"Order-of-checks: charge before validate, ship before authorise",,guided,business lens with a state table
+11,Business logic,IDOR / BOLA: direct object reference without an ownership check (CWE-639),CWE-639,automatic,missing-authorization dev-route-without-guard
+11,Business logic,"Mass assignment: role, is_admin, price bound from the request body (CWE-915)",CWE-915,automatic,mass-assignment
+11,Business logic,Multi-tenant bleed: a query without the tenant filter,,automatic,missing-authorization dev-route-without-guard
+12,Concurrency and state,Race condition (CWE-362),CWE-362,automatic,balance-race hlf-global-state hlf-phantom-query
+12,Concurrency and state,TOCTOU (CWE-367),CWE-367,automatic,toctou-file
+12,Concurrency and state,Deadlock / livelock (CWE-833),CWE-833,guided,concurrency lens with ThreadSanitizer
+12,Concurrency and state,Missing or improper locking (CWE-667),CWE-667,automatic,lock-leak dev-unpaired-call
+12,Concurrency and state,Non-atomic check-then-act on shared state,,automatic,toctou-file balance-race
+12,Concurrency and state,Signal handler reentrancy (CWE-364),CWE-364,automatic,signal-unsafe signal-shared-state
+12,Concurrency and state,Thread-unsafe library use,,guided,concurrency lens with ThreadSanitizer
+12,Concurrency and state,Lost update in read-modify-write,,automatic,balance-race
+12,Concurrency and state,State machine desync across replicas,,guided,concurrency lens with ThreadSanitizer
+12,Concurrency and state,Cache stampede,,guided,concurrency lens with ThreadSanitizer
+13,Resource and availability,Memory exhaustion / unbounded allocation (CWE-770),CWE-770,automatic,body-unbounded page-size-unbounded tokens-unbounded graphql-open taint-size
+13,Resource and availability,"Decompression bomb (zip, gzip, XML) (CWE-409)",CWE-409,automatic,decompress-unbounded
+13,Resource and availability,Algorithmic complexity attack (CWE-407),CWE-407,guided,resource lens with time and memory limits in fuzzing
+13,Resource and availability,ReDoS (CWE-1333),CWE-1333,automatic,redos regex-from-input
+13,Resource and availability,Deeply nested JSON/XML recursion (CWE-674),CWE-674,automatic,recursion-unbounded
+13,Resource and availability,Connection pool exhaustion,,guided,resource lens with time and memory limits in fuzzing
+13,Resource and availability,Missing timeouts on remote calls (CWE-1088),CWE-1088,automatic,no-timeout
+13,Resource and availability,Slowloris / slow-read attacks,,guided,resource lens with time and memory limits in fuzzing
+13,Resource and availability,File descriptor leak,,guided,resource lens with time and memory limits in fuzzing
+13,Resource and availability,Disk fill via uploads or logs,,guided,resource lens with time and memory limits in fuzzing
+13,Resource and availability,"Amplification: DNS, NTP, memcached reflection (CWE-406)",CWE-406,guided,resource lens with time and memory limits in fuzzing
+13,Resource and availability,Infinite loop on malformed input (CWE-835),CWE-835,automatic,infinite-loop-input agent-loop-unbounded
+13,Resource and availability,Queue flooding without backpressure,,guided,resource lens with time and memory limits in fuzzing
+14,File handling,"Path traversal (CWE-22, CWE-23)",CWE-22 CWE-23,automatic,path-join-input archive-extract mcp-resource-path taint-path
+14,File handling,Absolute path injection (CWE-36),CWE-36,guided,filesystem lens
+14,File handling,Unrestricted file upload (CWE-434),CWE-434,automatic,upload-unrestricted
+14,File handling,Content-type / magic byte mismatch,,guided,filesystem lens
+14,File handling,"Double extension and filename injection (CWE-59, CWE-78 via filename)",CWE-59 CWE-78,automatic,os-command command-shell mcp-tool-arg-to-shell ci-script-injection flow-command
+14,File handling,"Archive extraction flaws: Zip Slip, tar symlink, path overwrite (CWE-409)",CWE-409,automatic,archive-extract decompress-unbounded
+14,File handling,Race on temp file names,,guided,filesystem lens
+14,File handling,Insecure file permissions on create (CWE-276),CWE-276,guided,filesystem lens
+14,File handling,Missing antivirus/content scanning,,guided,filesystem lens
+14,File handling,"File inclusion: LFI/RFI (CWE-98, CWE-829)",CWE-98 CWE-829,automatic,php-include-var mcp-unpinned-source docker-unpinned ci-untrusted-checkout ci-action-unpinned
+14,File handling,Predictable upload paths,,guided,filesystem lens
+14,File handling,Parsing of untrusted documents in-process,,guided,filesystem lens
+15,Network and protocol,"Spoofing: ARP, DNS, IP, BGP, DHCP (CWE-290, CWE-350)",CWE-290 CWE-350,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,MITM (CWE-300),CWE-300,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,"Downgrade attacks: TLS stripping, STARTTLS removal",,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,Rogue DHCP/DNS/RA,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,"VLAN hopping: double tagging, DTP",,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,STP manipulation,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,BGP hijack / route leak,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,"Unauthenticated routing protocols: OSPF, RIP",,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,SNMP default community strings (CWE-1392),CWE-1392,automatic,default-credential rabbit-default minio-default
+15,Network and protocol,NTP amplification and time spoofing,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,Reflection and amplification DoS,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,"Fragmentation attacks: teardrop, overlapping fragments",,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,SYN flood and state exhaustion,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,TCP sequence prediction (CWE-330),CWE-330,automatic,java-util-random
+15,Network and protocol,"IPv6-specific: RA flooding, SLAAC spoofing",,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,Tunnel and encapsulation abuse,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,Missing network segmentation / flat networks,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,Trusting X-Forwarded-For (CWE-348),CWE-348,automatic,trust-forwarded-for
+15,Network and protocol,Host header injection (CWE-20/CWE-644),CWE-20 CWE-644,automatic,host-header-link
+15,Network and protocol,"TLS misconfiguration: weak ciphers, expired, missing HSTS (CWE-326, CWE-319)",CWE-326 CWE-319,automatic,tls-old cleartext-url ios-ats-off db-tls-off kafka-plaintext
+15,Network and protocol,Certificate pinning absent,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,gRPC/protobuf deserialization issues,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+15,Network and protocol,Protocol state machine violations,,partial,read protocol parsers and configuration; the network needs an authorised assessment (part 1)
+16,Server-side request and trust,SSRF (CWE-918),CWE-918,automatic,ssrf-fetch taint-url
+16,Server-side request and trust,SSRF to cloud metadata endpoint,,automatic,ssrf-fetch
+16,Server-side request and trust,Blind SSRF,,automatic,ssrf-fetch
+16,Server-side request and trust,Open redirect (CWE-601),CWE-601,automatic,open-redirect taint-redirect
+16,Server-side request and trust,DNS rebinding,,guided,network lens
+16,Server-side request and trust,Confused deputy in proxies,,guided,network lens
+16,Server-side request and trust,Trusting origin/referer for decisions,,guided,network lens
+16,Server-side request and trust,"Allowlist bypass via URL parsing quirks: @, backslashes, unicode, decimal IPs",,guided,network lens
+16,Server-side request and trust,"Cache poisoning: web cache deception, unkeyed headers/params",,guided,network lens
+16,Server-side request and trust,Cache deception (static extension tricks),,guided,network lens
+16,Server-side request and trust,Proxy header trust chains,,guided,network lens
+17,"Cloud, containers and orchestration",Public object storage buckets (CWE-732),CWE-732,automatic,cloud-public world-writable pg-wide-grant
+17,"Cloud, containers and orchestration",Over-permissive IAM policy / wildcard actions,,automatic,iam-wildcard
+17,"Cloud, containers and orchestration","Privilege escalation via iam:PassRole, sts:AssumeRole chains",,automatic,iam-wildcard
+17,"Cloud, containers and orchestration",Metadata service exposure (IMDSv1),,automatic,cloud-weak-default
+17,"Cloud, containers and orchestration",Long-lived static access keys,,guided,cloud lens
+17,"Cloud, containers and orchestration","Container escape: privileged mode, host mounts, CAP_SYS_ADMIN, cgroup release_agent",,automatic,k8s-privileged
+17,"Cloud, containers and orchestration",Mounted Docker socket,,automatic,k8s-privileged
+17,"Cloud, containers and orchestration","Kubernetes RBAC over-grant, system:authenticated binding",,automatic,k8s-rbac-wide
+17,"Cloud, containers and orchestration","K8s hostPath, hostNetwork, hostPID",,automatic,k8s-privileged
+17,"Cloud, containers and orchestration",Admission controller gaps / no policy engine,,guided,cloud lens
+17,"Cloud, containers and orchestration","Secrets in env vars, ConfigMaps, image layers",,automatic,hardcoded-secret secret-in-image mcp-secret-in-config
+17,"Cloud, containers and orchestration",Insecure CI runner with cluster creds,,automatic,ci-script-injection ci-untrusted-checkout ci-security-ignored
+17,"Cloud, containers and orchestration",Serverless event injection and over-broad execution role,,guided,cloud lens
+17,"Cloud, containers and orchestration",Snapshot and AMI sharing,,guided,cloud lens
+17,"Cloud, containers and orchestration",Orphaned resources and stale service principals,,guided,cloud lens
+17,"Cloud, containers and orchestration",Cross-account trust misconfiguration,,guided,cloud lens
+17,"Cloud, containers and orchestration",Shared tenancy side channels,,guided,cloud lens
+17,"Cloud, containers and orchestration","Logging/monitoring disabled (CloudTrail, VPC flow logs)",,automatic,cloud-weak-default
+17,"Cloud, containers and orchestration",Public managed-service endpoints,,automatic,cloud-public
+17,"Cloud, containers and orchestration",Terraform/IaC drift and hardcoded secrets,,automatic,hardcoded-secret secret-in-image mcp-secret-in-config cloud-public iam-wildcard
+17,"Cloud, containers and orchestration",Namespace isolation collapse via shared CRDs/operators,,guided,cloud lens
+18,Supply chain and build,Dependency confusion (CWE-1104),CWE-1104,automatic,dep-unpinned ci-action-unpinned docker-unpinned mcp-unpinned-source
+18,Supply chain and build,Typosquatting packages,,automatic,dep-unpinned ci-action-unpinned docker-unpinned mcp-unpinned-source
+18,Supply chain and build,Malicious maintainer takeover / protestware,,guided,supply chain lens
+18,Supply chain and build,Compromised upstream release (SolarWinds-style),,guided,supply chain lens
+18,Supply chain and build,Unpinned dependency versions (CWE-829),CWE-829,automatic,dep-unpinned ci-action-unpinned docker-unpinned mcp-unpinned-source ci-untrusted-checkout
+18,Supply chain and build,Download without integrity check (CWE-494),CWE-494,guided,supply chain lens
+18,Supply chain and build,Missing lockfile / non-reproducible builds,,automatic,harden.py
+18,Supply chain and build,Compromised CI/CD pipeline or runner,,automatic,ci-script-injection ci-untrusted-checkout ci-security-ignored
+18,Supply chain and build,Build cache poisoning,,guided,supply chain lens
+18,Supply chain and build,Artifact registry without signature verification,,guided,supply chain lens
+18,Supply chain and build,Secrets in git history,,automatic,forensics
+18,Supply chain and build,Submodule and vendored code drift,,guided,supply chain lens
+18,Supply chain and build,Abandoned/unmaintained components (CWE-1104),CWE-1104,automatic,cwe-sync.py dep-unpinned
+18,Supply chain and build,Provenance not verified (SLSA/SBOM ignored),,guided,supply chain lens
+18,Supply chain and build,Compiler and toolchain compromise,,guided,supply chain lens
+18,Supply chain and build,Update channel hijack / unsigned auto-update (CWE-494),CWE-494,guided,supply chain lens
+18,Supply chain and build,Plugin and extension marketplaces,,guided,supply chain lens
+18,Supply chain and build,GitHub Actions pull_request_target secrets exposure,,automatic,ci-untrusted-checkout
+18,Supply chain and build,Long-lived publish tokens,,guided,supply chain lens
+19,Configuration and deployment,Insecure defaults (CWE-1188),CWE-1188,automatic,pg-weak-setting mysql-weak jenkins-weak
+19,Configuration and deployment,Default credentials on admin panels (CWE-1393),CWE-1393,automatic,default-credential
+19,Configuration and deployment,Debug mode in production (CWE-489),CWE-489,automatic,debug-enabled go-pprof-exposed spring-actuator
+19,Configuration and deployment,Directory listing enabled,,guided,configuration lens
+19,Configuration and deployment,"Overly permissive file/dir permissions (CWE-732, CWE-276)",CWE-732 CWE-276,automatic,world-writable cloud-public pg-wide-grant
+19,Configuration and deployment,Unnecessary services and open ports (CWE-1327),CWE-1327,automatic,bind-all-interfaces datastore-no-auth
+19,Configuration and deployment,Unnecessary features and attack surface (CWE-1120),CWE-1120,guided,configuration lens
+19,Configuration and deployment,"Missing security headers: CSP, HSTS, X-Frame-Options, nosniff",,automatic,security-headers-off
+19,Configuration and deployment,Weak or absent CSP,,automatic,security-headers-off
+19,Configuration and deployment,Misconfigured reverse proxy / WAF in detect-only,,guided,configuration lens
+19,Configuration and deployment,Backup and .env files web-accessible,,guided,configuration lens
+19,Configuration and deployment,Admin interface internet-exposed,,automatic,bind-all-interfaces datastore-no-auth
+19,Configuration and deployment,Auto-scaling without rate limits,,automatic,missing-rate-limit
+19,Configuration and deployment,Unpatched base images and EOL software (CWE-1104),CWE-1104,automatic,dep-unpinned
+19,Configuration and deployment,Snapshot/AMI containing secrets,,guided,configuration lens
+19,Configuration and deployment,Trusting internal network implicitly,,guided,configuration lens
+19,Configuration and deployment,CORS wildcard with credentials,,automatic,cors-wildcard-credentials
+20,"Client, endpoint and mobile",Unsafe deep links / URL scheme hijack,,guided,mobile lens
+20,"Client, endpoint and mobile","Exported activities, services, receivers, providers (Android) (CWE-926)",CWE-926,automatic,android-manifest
+20,"Client, endpoint and mobile","Missing ATS / cleartext traffic (iOS, Android)",,automatic,cleartext-url ios-ats-off android-manifest
+20,"Client, endpoint and mobile","Insecure local storage: SQLite, SharedPreferences, plists, keychain misuse",,automatic,token-in-localstorage
+20,"Client, endpoint and mobile","Insufficient binary hardening: no PIE, no ASLR, no stack canary, no RELRO, no CFG (CWE-693)",CWE-693,automatic,harden.py security-headers-off ci-security-ignored
+20,"Client, endpoint and mobile",Debuggable build shipped (CWE-489),CWE-489,automatic,android-manifest debug-enabled go-pprof-exposed spring-actuator
+20,"Client, endpoint and mobile",Root/jailbreak detection bypass,,guided,mobile lens
+20,"Client, endpoint and mobile",Missing certificate pinning,,guided,mobile lens
+20,"Client, endpoint and mobile","WebView addJavascriptInterface, file:// access, allowUniversalAccessFromFileURLs",,automatic,webview-bridge
+20,"Client, endpoint and mobile",Clipboard and screenshot leakage,,guided,mobile lens
+20,"Client, endpoint and mobile",Keyboard cache / autocomplete of secrets,,guided,mobile lens
+20,"Client, endpoint and mobile",Backup enabled with sensitive data,,automatic,android-manifest
+20,"Client, endpoint and mobile",Task hijacking / StrandHogg,,guided,mobile lens
+20,"Client, endpoint and mobile",Overlay and tapjacking,,guided,mobile lens
+20,"Client, endpoint and mobile",Pasteboard leakage between apps,,guided,mobile lens
+20,"Client, endpoint and mobile",Desktop client file:// and custom protocol handling,,guided,mobile lens
+20,"Client, endpoint and mobile",Auto-update without signature check,,guided,mobile lens
+20,"Client, endpoint and mobile",Sideloading and repackaging,,guided,mobile lens
+21,"IoT, embedded, OT/ICS","Default and hardcoded device credentials (CWE-798, CWE-1392)",CWE-798 CWE-1392,automatic,hardcoded-secret mcp-secret-in-config secret-in-image default-credential rabbit-default
+21,"IoT, embedded, OT/ICS",No firmware signing / encryption (CWE-1326),CWE-1326,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",Hardcoded keys and backdoors in firmware,,automatic,hardcoded-secret secret-in-image mcp-secret-in-config
+21,"IoT, embedded, OT/ICS","Extraction of filesystem from flash, secrets recovered",,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",UART/JTAG enabled in production,,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",Unauthenticated MQTT/CoAP/Modbus,,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",Weak provisioning and onboarding,,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",No OTA update integrity check (CWE-494),CWE-494,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS","Unencrypted local radio: BLE, Zigbee, LoRa, Z-Wave",,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",BLE pairing weaknesses and spoofed peripherals,,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",Cloud API shared across fleet,,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS","Mobile app as the only auth, weak token storage",,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS","OT protocol insecurity: Modbus, DNP3, Profinet, CIP",,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",Purdue model violations / IT-OT convergence,,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",Safety instrumented system bypass,,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",Physical port and console access,,partial,read firmware source; ports and radio need a device test
+21,"IoT, embedded, OT/ICS",Fleet-wide single point of failure,,partial,read firmware source; ports and radio need a device test
+22,"Human, social and organizational","Phishing, spearphishing, vishing, quishing",,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Pretexting and business email compromise,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",MFA fatigue / push bombing,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Helpdesk password reset social engineering,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Insider threat: malicious and negligent,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Shadow IT,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Tailgating and shoulder surfing,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",USB drop and BadUSB,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Credential reuse across services,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Password managers defeated by device compromise,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Onboarding/offboarding gaps: orphaned accounts,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Over-privileged daily accounts,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Approval rubber-stamping,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Missing patching cadence and ownership,,outside,people and process controls; part 1 detection validation
+22,"Human, social and organizational",Alert fatigue and undetected dwell time,,outside,people and process controls; part 1 detection validation
+23,Physical,"Unlocked server rooms, racks, cabling",,outside,site inspection
+23,Physical,Console/keyboard access without auth,,outside,site inspection
+23,Physical,Boot from external media enabled,,outside,site inspection
+23,Physical,Disk removal without encryption,,outside,site inspection
+23,Physical,Dumpster diving for media and docs,,outside,site inspection
+23,Physical,"Badge cloning (125 kHz, MIFARE Classic)",,outside,site inspection
+23,Physical,Lock bypass and door prop,,outside,site inspection
+23,Physical,"Cable and port tampering, network implant",,outside,site inspection
+23,Physical,Power and cooling failure,,outside,site inspection
+23,Physical,CCTV blind spots,,outside,site inspection
+23,Physical,Device theft and loss,,outside,site inspection
+24,AI/ML systems,Direct prompt injection: user text overrides the system instruction (CWE-1427),CWE-1427,automatic,prompt-concat-untrusted tool-description-injection hidden-unicode memory-poisoning
+24,AI/ML systems,"Indirect prompt injection: via documents, web pages, tool output, file names, image text",,automatic,prompt-concat-untrusted tool-description-injection hidden-unicode
+24,AI/ML systems,"Jailbreak / guardrail bypass: role-play, encoding, translation, multi-turn drift",,guided,AI lens
+24,AI/ML systems,System prompt leakage: the instruction is echoed back or extracted (CWE-200),CWE-200,automatic,hlf-private-in-args
+24,AI/ML systems,Prompt interpolation: user text concatenated into the instruction with no delimiter (CWE-1426),CWE-1426,guided,AI lens
+24,AI/ML systems,Delimiter / role confusion: fake system or tool messages in user content,,guided,AI lens
+24,AI/ML systems,Context-window overflow: flooding the window so the instruction is dropped,,guided,AI lens
+24,AI/ML systems,Cross-tenant conversation bleed: another user's turn in the context (CWE-200),CWE-200,automatic,hlf-private-in-args
+24,AI/ML systems,"Insecure output handling: model output rendered as HTML, run as code, or passed to a shell (CWE-79, CWE-94)",CWE-79 CWE-94,automatic,xss-sink template-autoescape-off php-xss-echo jsonp-callback raw-template-output
+24,AI/ML systems,Trusting the model's decision: an authz or validation step delegated to the model,,guided,AI lens
+24,AI/ML systems,Hallucinated dependency / slopsquatting: a package name the model invents is installed (CWE-1357),CWE-1357,automatic,dep-unpinned ci-action-unpinned docker-unpinned mcp-unpinned-source
+24,AI/ML systems,Unvalidated structured output: JSON/schema from the model used without a check,,guided,AI lens
+24,AI/ML systems,Excessive agency: the agent's tool set is wider than the task (CWE-250),CWE-250,automatic,agent-overpowered docker-root k8s-privileged
+24,AI/ML systems,Tool and MCP server trust abuse: see §27 for the MCP layer,,guided,AI lens
+24,AI/ML systems,Agent filesystem and shell access: an agent can read or write outside its sandbox,,automatic,agent-overpowered
+24,AI/ML systems,Unbounded token consumption DoS: a loop or a large tool result burns the budget (CWE-400),CWE-400,automatic,tokens-unbounded agent-loop-unbounded
+24,AI/ML systems,"Runaway loop / retry storm: no step cap, no budget, no kill switch",,guided,AI lens
+24,AI/ML systems,Approval fatigue / blanket consent: one approval covers every later call,,automatic,agent-overpowered
+24,AI/ML systems,Sub-agent privilege inheritance: a child agent runs with the parent's credentials,,guided,AI lens
+24,AI/ML systems,RAG poisoning: a poisoned document enters the retrieval set,,automatic,memory-poisoning
+24,AI/ML systems,Vector store injection: an embedding carries an instruction (CWE-1427),CWE-1427,automatic,prompt-concat-untrusted memory-poisoning tool-description-injection
+24,AI/ML systems,Memory poisoning: a persisted memory survives the session and re-injects later,,automatic,memory-poisoning
+24,AI/ML systems,Embedding inversion / training data extraction: the vector leaks the source text (CWE-200),CWE-200,automatic,hlf-private-in-args
+24,AI/ML systems,Sensitive data memorization: a secret in the training data is recited back,,guided,AI lens
+24,AI/ML systems,Model extraction and distillation: the API is used to clone the model,,guided,AI lens
+24,AI/ML systems,Adversarial examples and perturbation: an input shaped to flip the decision,,guided,AI lens
+24,AI/ML systems,Backdoor and trigger injection in weights: a trigger phrase flips the output,,guided,AI lens
+24,AI/ML systems,Data poisoning in training pipelines: a poisoned sample changes the model,,guided,AI lens
+24,AI/ML systems,"Model supply chain: pickle deserialisation, unsafe custom layers, trust_remote_code=True, torch.load without weights_only",,automatic,model-load-untrusted deserialize-untrusted
+24,AI/ML systems,Model artifact without a checksum / signature: an unpinned download (CWE-829),CWE-829,automatic,dep-unpinned ci-action-unpinned docker-unpinned mcp-unpinned-source ci-untrusted-checkout
+24,AI/ML systems,"Prompt/guardrail config as code: a system prompt in a repo, editable by PR (CWE-1357)",CWE-1357,guided,AI lens
+24,AI/ML systems,No eval on prompt changes: a prompt edit ships with no regression check,,guided,AI lens
+24,AI/ML systems,No output filter: nothing inspects the model's reply before the user sees it,,guided,AI lens
+24,AI/ML systems,"No audit trail of tool calls: the agent acted, and nothing logged what (CWE-778)",CWE-778,guided,AI lens
+24,AI/ML systems,Guardrail bypassed by a fallback path: the check runs on one route only,,guided,AI lens
+25,"Logging, detection and response gaps",Insufficient logging of security events (CWE-778),CWE-778,guided,detection lens with the part 1 coverage matrix
+25,"Logging, detection and response gaps",Logs writable or deletable by attacker,,guided,detection lens with the part 1 coverage matrix
+25,"Logging, detection and response gaps",No centralization / short retention,,guided,detection lens with the part 1 coverage matrix
+25,"Logging, detection and response gaps",Sensitive data in logs (CWE-532),CWE-532,automatic,sensitive-in-log payment-data-exposed prompt-logged tls-key-logging
+25,"Logging, detection and response gaps",Missing alerting on high-value events,,guided,detection lens with the part 1 coverage matrix
+25,"Logging, detection and response gaps",No baseline / anomaly detection,,guided,detection lens with the part 1 coverage matrix
+25,"Logging, detection and response gaps",Clock skew breaking correlation,,guided,detection lens with the part 1 coverage matrix
+25,"Logging, detection and response gaps",Detection rules not tuned: high false positive,,guided,detection lens with the part 1 coverage matrix
+25,"Logging, detection and response gaps",No tested restore for backups,,guided,detection lens with the part 1 coverage matrix
+25,"Logging, detection and response gaps",Backups reachable from production,,guided,detection lens with the part 1 coverage matrix
+25,"Logging, detection and response gaps",Immutable storage absent (ransomware),,guided,detection lens with the part 1 coverage matrix
+26,Architectural and design-level,Missing trust boundary definition,,guided,architecture lens with a trust boundary map
+26,Architectural and design-level,Monolith with shared DB creds,,guided,architecture lens with a trust boundary map
+26,Architectural and design-level,Implicit trust between services,,guided,architecture lens with a trust boundary map
+26,Architectural and design-level,No defense in depth,,guided,architecture lens with a trust boundary map
+26,Architectural and design-level,Fail-open error handling (CWE-636),CWE-636,automatic,fail-open
+26,Architectural and design-level,Fail-open on auth service timeout,,automatic,fail-open
+26,Architectural and design-level,Race between revocation and cache,,guided,architecture lens with a trust boundary map
+26,Architectural and design-level,Single factor guarding high-value action,,guided,architecture lens with a trust boundary map
+26,Architectural and design-level,"Security as a bolt-on, not in design",,guided,architecture lens with a trust boundary map
+26,Architectural and design-level,Unmaintainable complexity,,guided,architecture lens with a trust boundary map
+26,Architectural and design-level,No threat model,,guided,architecture lens with a trust boundary map
+26,Architectural and design-level,ToS/compliance drift,,guided,architecture lens with a trust boundary map
+27,MCP servers and model context,"Tool poisoning: instructions hidden in the tool's name, description, or schema (CWE-1427)",CWE-1427,automatic,prompt-concat-untrusted tool-description-injection hidden-unicode memory-poisoning
+27,MCP servers and model context,Rug pull: the tool definition changes after the user approved it (CWE-1357),CWE-1357,guided,MCP lens
+27,MCP servers and model context,Tool shadowing: one server's description steers calls away from another server's tool,,guided,MCP lens
+27,MCP servers and model context,"Hidden text: zero-width, homoglyph, or markdown-comment instructions in the description",,automatic,prompt-concat-untrusted tool-description-injection hidden-unicode homoglyph-identifier
+27,MCP servers and model context,Over-broad schema: a parameter typed any/string that becomes a shell or a path,,guided,MCP lens
+27,MCP servers and model context,Indirect prompt injection via tool output: the result is read as instructions (CWE-1427),CWE-1427,automatic,prompt-concat-untrusted tool-description-injection hidden-unicode memory-poisoning
+27,MCP servers and model context,Context poisoning: retrieved documents or memories carry the instruction,,automatic,memory-poisoning
+27,MCP servers and model context,Memory poisoning: a persisted memory survives the session and re-injects later,,automatic,memory-poisoning
+27,MCP servers and model context,Cross-session / cross-tenant context bleed (CWE-200),CWE-200,automatic,hlf-private-in-args
+27,MCP servers and model context,Context-window overflow: flooding the window drops the system prompt or the guardrail,,guided,MCP lens
+27,MCP servers and model context,System prompt / guardrail leakage (CWE-200),CWE-200,automatic,hlf-private-in-args
+27,MCP servers and model context,Output rendered as HTML or executed: model output reaches a browser or a shell (CWE-79),CWE-79,automatic,xss-sink template-autoescape-off php-xss-echo jsonp-callback raw-template-output
+27,MCP servers and model context,Token passthrough: the MCP server forwards the client's token to a third party (CWE-522),CWE-522,automatic,mcp-token-passthrough
+27,MCP servers and model context,"No authentication on the MCP endpoint, stdio or HTTP (CWE-306)",CWE-306,automatic,open-route-rule datastore-no-auth mcp-network-open pg-hba-trust kafka-open
+27,MCP servers and model context,Confused deputy: the server uses its own credential for a caller's request (CWE-441),CWE-441,automatic,mcp-token-passthrough
+27,MCP servers and model context,No origin validation / DNS rebinding on an HTTP MCP endpoint (CWE-346),CWE-346,automatic,postmessage-origin
+27,MCP servers and model context,Excessive agency: the agent's tool set is wider than the task (CWE-250),CWE-250,automatic,agent-overpowered docker-root k8s-privileged
+27,MCP servers and model context,Approval fatigue / blanket consent: one approval covers every future call,,automatic,agent-overpowered
+27,MCP servers and model context,"Tool argument to shell: subprocess(..., shell=True) with a parameter (CWE-78)",CWE-78,automatic,os-command command-shell mcp-tool-arg-to-shell ci-script-injection flow-command
+27,MCP servers and model context,Tool argument to path: join with no normalisation (CWE-22),CWE-22,automatic,path-join-input archive-extract mcp-resource-path taint-path
+27,MCP servers and model context,Resource URI traversal: file:// or .. in a resource read (CWE-22),CWE-22,automatic,path-join-input archive-extract mcp-resource-path taint-path
+27,MCP servers and model context,URL parameter to fetch: SSRF from the tool layer (CWE-918),CWE-918,automatic,ssrf-fetch taint-url
+27,MCP servers and model context,Unbounded loop / huge result: the tool can be made to burn tokens or memory (CWE-400),CWE-400,automatic,tokens-unbounded agent-loop-unbounded
+27,MCP servers and model context,Error text echoed back: stack traces and paths enter the model context (CWE-209),CWE-209,automatic,error-detail-leak spring-detail
+27,MCP servers and model context,"Unpinned MCP server version: a npx/uvx latest, no lockfile (CWE-829)",CWE-829,automatic,dep-unpinned ci-action-unpinned docker-unpinned mcp-unpinned-source harden.py
+27,MCP servers and model context,Config launches an arbitrary command: command/args from a repo file (CWE-829),CWE-829,automatic,mcp-unpinned-source docker-unpinned ci-untrusted-checkout ci-action-unpinned
+27,MCP servers and model context,Secret in the MCP config: token in .mcp.json committed to the repo (CWE-798),CWE-798,automatic,hardcoded-secret secret-in-image mcp-secret-in-config
+28,Correctness bugs: no CWE required,"Copy-paste of the wrong variable: file1 printed for a file2 failure, len_a passed where len_b belongs",,automatic,wrong-sibling-variable copypaste-operand
+28,Correctness bugs: no CWE required,"Wrong constant: off-by-one bound, wrong stride, wrong magic, wrong field index",,automatic,flow-index flow-overflow flow-use-after-free off-by-one-bound
+28,Correctness bugs: no CWE required,"Wrong operator: < where <=, && where ||, = in a condition",,automatic,assign-in-condition copypaste-operand
+28,Correctness bugs: no CWE required,"Truncation: a wide value stored in a narrow field before use (atoi into uint16_t, size_t into int)",,automatic,narrow-truncate flow-truncate go-narrow-convert rust-as-narrow
+28,Correctness bugs: no CWE required,"Sign error: -1 treated as success, unsigned subtraction underflow",,automatic,flow-index copy-len-unchecked
+28,Correctness bugs: no CWE required,"Unit mismatch: bytes vs elements, seconds vs milliseconds, host vs network byte order",,guided,bug hunter
+28,Correctness bugs: no CWE required,"Format typo: %sn, missing \n, wrong conversion specifier for the argument type",,automatic,format-newline-typo
+28,Correctness bugs: no CWE required,Missing break in a switch: falls through into the next case,,guided,bug hunter
+28,Correctness bugs: no CWE required,"Inverted condition: if (!ok) where if (ok) was meant, wrong early return",,guided,bug hunter
+28,Correctness bugs: no CWE required,Dead branch: condition can never be true (if (p == NULL) after an allocator that never returns NULL),,automatic,null-check-dead
+28,Correctness bugs: no CWE required,"Unreachable cleanup: a return before the free/unlock, a goto label in the wrong order",,guided,bug hunter
+28,Correctness bugs: no CWE required,Loop that discards the last element: < n - 1 where n was meant,,guided,bug hunter
+28,Correctness bugs: no CWE required,Error path that continues: if (err) { log(); } then uses the failed result,,automatic,empty-catch dev-unchecked-return result-ignored
+28,Correctness bugs: no CWE required,"Exit code 0 on failure: usage() that returns success, a main that never propagates the error",,automatic,usage-exits-zero
+28,Correctness bugs: no CWE required,"State set before the work succeeds, or never reset after a failure",,guided,bug hunter
+28,Correctness bugs: no CWE required,Flag checked once and reused after the value changed,,guided,bug hunter
+28,Correctness bugs: no CWE required,Counter that is not decremented on one path,,guided,bug hunter
+28,Correctness bugs: no CWE required,Idempotency missing: a retry repeats the side effect,,automatic,payment-no-idempotency
+28,Correctness bugs: no CWE required,"Comment says one thing, code does another",,guided,bug hunter
+28,Correctness bugs: no CWE required,TODO / FIXME / XXX left on a path that matters,,guided,bug hunter
+28,Correctness bugs: no CWE required,"Test asserts the buggy behaviour, so the fix breaks the suite",,guided,bug hunter
+28,Correctness bugs: no CWE required,Unused variable that was meant to be the check,,guided,bug hunter

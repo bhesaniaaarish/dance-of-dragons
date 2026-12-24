@@ -1,0 +1,27 @@
+# Lab driver configuration. Copy to ./lab.conf.
+#
+# driver: docker   -> lab.sh manages one container per asset (default)
+# driver: libvirt  -> documented stub; take VM snapshots with your platform
+#                     tooling and record them with:
+#                       scripts/evidence.sh record lab.snapshot vm=<name> id=<id>
+
+driver: docker
+
+# Prefix for container names. The engagement is appended as a label.
+name_prefix: dod
+
+# Where images come from. Pin digests, never `latest`, so restore is exact.
+images:
+  web: nginx@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  api: python:3.12-slim@sha256:0000000000000000000000000000000000000000000000000000000000000000
+
+# Network policy for the lab: no route to production.
+network:
+  name: dod-lab
+  internal: true
+
+# Reset policy: what restore guarantees.
+restore:
+  recreate_container: true
+  verify_image_digest: true
+  verify_container_id_changed: true

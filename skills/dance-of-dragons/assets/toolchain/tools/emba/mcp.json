@@ -1,0 +1,11 @@
+{
+  "_tool": "emba",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "GPL-3.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh emba -- <command>.",
+  "_install_hint": "See assets/tools/emba/REFERENCE.md and the upstream README.",
+  "_forbidden": "No reflashing of production devices, no bypass of secure boot on hardware you do not own."
+}

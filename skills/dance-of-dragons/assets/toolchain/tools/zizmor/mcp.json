@@ -1,0 +1,11 @@
+{
+  "_tool": "zizmor",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh zizmor -- <command>.",
+  "_install_hint": "See assets/tools/zizmor/REFERENCE.md and the upstream README.",
+  "_forbidden": "No workflow modification; findings only."
+}

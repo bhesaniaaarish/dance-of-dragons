@@ -1,0 +1,121 @@
+category,tool,kali_package,purpose,label,reason,verification
+Information gathering - DNS,dnsrecon,dnsrecon,"DNS enumeration, zone transfer, record brute force",assess,,kali-tools-index
+Information gathering - DNS,dnsenum,dnsenum,"DNS records, zone transfer and subdomain enumeration",assess,,kali-tools-index
+Information gathering - DNS,dnsmap,dnsmap,Subdomain brute forcing via DNS,assess,,kali-tools-index
+Information gathering - DNS,fierce,fierce,DNS recon across non-contiguous IP space,assess,,kali-tools-index
+Information gathering - DNS,dnstwist,dnstwist,Domain permutation and typosquat detection,assess,,pkg.kali.org
+Information gathering - OSINT,theHarvester,theharvester,"Emails, hosts and names from public sources",assess,,kali-tools-index
+Information gathering - OSINT,amass,amass,Attack-surface mapping and asset discovery,assess,,kali-tools-index
+Information gathering - OSINT,subfinder,subfinder,Passive subdomain enumeration,assess,,kali-tools-index
+Information gathering - OSINT,recon-ng,recon-ng,Modular OSINT framework with workspaces,assess,,kali-tools-index
+Information gathering - OSINT,spiderfoot,spiderfoot,Automated OSINT and attack-surface collection,assess,,kali-tools-index
+Information gathering - OSINT,metagoofil,metagoofil,Extract metadata from public documents,assess,,kali-tools-index
+Information gathering - OSINT,sherlock,sherlock,Username hunting across social networks,assess,,kali-tools-index
+Information gathering - network/host discovery,nmap,nmap,"Port scan, service/OS detection, NSE scripts",assess,,pkg.kali.org
+Information gathering - network/host discovery,masscan,masscan,Asynchronous high-rate port scanner,assess-poc,Unthrottled scanning can saturate links and trip IDS; rate-limit and cap scope,kali-tools-index
+Information gathering - network/host discovery,netdiscover,netdiscover,ARP-based local subnet host discovery,assess,,kali-tools-index
+Information gathering - network/host discovery,hping3,hping3,Hand-crafted TCP/IP packet generation,assess-poc,Spoofed/crafted packets and flood modes; one demonstrated probe only,kali-tools-index
+Information gathering - network/host discovery,p0f,p0f,Passive OS and service fingerprinting,assess,,kali-tools-index
+Information gathering - network/host discovery,enum4linux-ng,enum4linux-ng,"SMB and AD enumeration, rewritten in Python",assess,,kali-tools-index
+Information gathering - network/host discovery,smbmap,smbmap,SMB share and permission enumeration,assess,,kali-tools-index
+Information gathering - network/host discovery,sslscan,sslscan,TLS/SSL configuration and cipher scanner,assess,,kali-tools-index
+Information gathering - network/host discovery,testssl.sh,testssl.sh,"TLS/SSL cipher, protocol and flaw checks",assess,,pkg.kali.org
+Information gathering - network/host discovery,whatweb,whatweb,"Web technology, CMS and version fingerprinting",assess,,kali-tools-index
+Vulnerability analysis,nikto,nikto,Web server misconfiguration and known-issue scanner,assess,,kali-tools-index
+Vulnerability analysis,nuclei,nuclei,Template-driven vulnerability scanner,assess,,kali-tools-index
+Vulnerability analysis,gvm,gvm,Greenbone/OpenVAS vulnerability management stack,assess,,pkg.kali.org
+Vulnerability analysis,searchsploit,exploitdb,Local Exploit-DB search (read-only lookup),assess,,pkg.kali.org
+Vulnerability analysis,wapiti,wapiti,Black-box web application vulnerability scanner,assess,,kali-tools-index
+Vulnerability analysis,zaproxy,zaproxy,OWASP ZAP intercepting proxy and scanner,assess,,kali-tools-index
+Vulnerability analysis,burpsuite,burpsuite,Web proxy and scanner (Community edition shipped),assess,,kali-tools-index
+Vulnerability analysis,wpscan,wpscan,WordPress vulnerability scanner and enumerator,assess,,kali-tools-index
+Vulnerability analysis,subjack,subjack,Subdomain takeover detection,assess,,kali-tools-index
+Web application analysis,ffuf,ffuf,"Fast web fuzzer for paths, vhosts and parameters",assess,,kali-tools-index
+Web application analysis,gobuster,gobuster,"Directory, DNS and vhost brute forcing",assess,,kali-tools-index
+Web application analysis,feroxbuster,feroxbuster,Recursive content discovery written in Rust,assess,,kali-tools-index
+Web application analysis,wfuzz,wfuzz,General-purpose web fuzzer,assess-poc,High request volume can degrade or down a service; throttle and cap,kali-tools-index
+Web application analysis,sqlmap,sqlmap,SQL injection detection and exploitation,assess-poc,"Exploitation class: one validated injection proof, no bulk data extraction",kali-tools-index
+Web application analysis,commix,commix,OS command injection detection and exploitation,assess-poc,Exploitation class: stop at one validated command-injection proof,kali-tools-index
+Web application analysis,xsstrike,xsstrike,XSS fuzzing and detection,assess-poc,"Exploitation class: one validated XSS proof, no payload delivery at scale",pkg.kali.org
+Web application analysis,beef-xss,beef-xss,Browser exploitation and hooking framework,usage-restricted,Keeps persistent control of victim browsers: beyond single-PoC scope,pkg.kali.org
+Database assessment,oscanner,oscanner,Oracle database enumeration and audit,assess,,kali-tools-index
+Database assessment,sidguesser,sidguesser,Oracle SID guessing,assess,,kali-tools-index
+Database assessment,tnscmd10g,tnscmd10g,Oracle TNS listener command interface,assess,,kali-tools-index
+Database assessment,sqlitebrowser,sqlitebrowser,SQLite database browser and editor,assess,,kali-tools-index
+Password attacks,hashid,hashid,Identify hash types from their format,assess,,kali-tools-index
+Password attacks,seclists,seclists,Security assessment wordlist collection,assess,"Inert data package, no attack capability by itself",kali-tools-index
+Password attacks,crunch,crunch,Custom wordlist generator,assess-poc,Exists to feed brute-force cracking; generate one sample list only,kali-tools-index
+Password attacks,cewl,cewl,Scrape site words into a custom wordlist,assess-poc,Password-profiling aid; keep to one demonstration run,kali-tools-index
+Password attacks,hashcat,hashcat,GPU-accelerated offline hash cracking,usage-restricted,Primary purpose is credential cracking,kali-tools-index
+Password attacks,john,john,CPU offline password cracking,usage-restricted,Primary purpose is credential cracking,kali-tools-index
+Password attacks,hydra,hydra,Online credential brute forcing,usage-restricted,Credential attack: account lockout and availability risk,kali-tools-index
+Password attacks,ncrack,ncrack,Network authentication cracking,usage-restricted,Credential attack: account lockout and availability risk,kali-tools-index
+Password attacks,mimikatz,mimikatz,Windows credential and ticket extraction,usage-restricted,Credential dumping: primary purpose is credential access,pkg.kali.org
+Wireless (802.11),airmon-ng,aircrack-ng,Create and manage monitor-mode interfaces,assess,,kali-tools-index
+Wireless (802.11),airodump-ng,aircrack-ng,802.11 discovery and packet capture,assess,,kali-tools-index
+Wireless (802.11),aircrack-ng,aircrack-ng,WEP/WPA key recovery from captured handshakes,assess-poc,"Cracking step of the suite: capture one handshake as evidence, do not recover keys",kali-tools-index
+Wireless (802.11),aireplay-ng,aircrack-ng,802.11 frame injection and replay,assess-poc,Injection disrupts the cell; one validated PoC on your own test AP,kali-tools-index
+Wireless (802.11),kismet,kismet,"Wireless, Bluetooth and RF detection/sniffing",assess,,kali-tools-index
+Wireless (802.11),hcxdumptool,hcxdumptool,Capture PMKID and handshake material,assess-poc,Active request/association disruption; one capture on an authorised AP,pkg.kali.org
+Wireless (802.11),reaver,reaver,WPS PIN brute forcing against access points,assess-poc,"Brute force against a live AP; one PIN-recovery PoC, no rollout",kali-tools-index
+Wireless (802.11),wifite,wifite,Automated wireless attack orchestration,usage-restricted,Runs the full capture-attack-crack chain unattended,kali-tools-index
+Wireless (802.11),mdk4,mdk4,802.11 denial-of-service and beacon flooding,usage-restricted,Primary purpose is DoS of wireless clients and access points,pkg.kali.org
+Wireless (802.11),wifiphisher,wifiphisher,Rogue access point with credential phishing,usage-restricted,MITM plus phishing against real users,kali-tools-index
+Wireless (802.11),airgeddon,airgeddon,Wireless attack automation suite,usage-restricted,"Automates rogue AP, handshake capture and cracking chains",kali-tools-index
+"Hardware, RFID, SDR and Bluetooth",bluelog,bluelog,Bluetooth device scanner and logger,assess,,kali-tools-index
+"Hardware, RFID, SDR and Bluetooth",bluesnarfer,bluesnarfer,Bluetooth OBEX data extraction,usage-restricted,Exfiltrates data from paired devices,kali-tools-index
+"Hardware, RFID, SDR and Bluetooth",nfc-list,libnfc-bin,List NFC devices in the field,assess,,unverified
+"Hardware, RFID, SDR and Bluetooth",mfoc,mfoc,MIFARE Classic key recovery (nested attack),assess-poc,Card key recovery; one PoC on a card you are licensed to test,kali-tools-index
+"Hardware, RFID, SDR and Bluetooth",proxmark3,proxmark3,"RFID/NFC research, emulation and cloning",assess-poc,Capable of credential cloning; restrict to reading one tag as evidence,pkg.kali.org
+"Hardware, RFID, SDR and Bluetooth",hackrf,hackrf,HackRF software-defined radio utilities,assess-poc,Transmit is regulated; receive-only unless explicitly licensed,kali-tools-index
+"Hardware, RFID, SDR and Bluetooth",gnuradio,gnuradio,SDR signal-processing framework,assess,,kali-tools-index
+Reverse engineering,ghidra,ghidra,Decompiler and disassembler suite,assess,,kali-tools-index
+Reverse engineering,radare2,radare2,"RE framework: disassemble, debug, patch",assess,,kali-tools-index
+Reverse engineering,rizin,rizin,Fork of radare2 with extra analysis,assess,,kali-tools-index
+Reverse engineering,cutter,cutter,Qt GUI front-end for rizin,assess,,kali-tools-index
+Reverse engineering,gdb,gdb,GNU debugger for binaries and crashes,assess,,kali-tools-index
+Reverse engineering,apktool,apktool,Decode and rebuild Android APK resources,assess,,kali-tools-index
+Reverse engineering,jadx,jadx,Dex to Java decompiler (CLI and GUI),assess,,kali-tools-index
+Reverse engineering,binwalk,binwalk,Firmware image analysis and extraction,assess,,kali-tools-index
+Reverse engineering,afl-fuzz,aflplusplus,Coverage-guided fuzzing of parsers and binaries,assess-poc,Fuzzing can crash targets and fill storage; time-box on a copy,unverified
+Exploitation and the Metasploit family,metasploit-framework,metasploit-framework,Exploitation framework with module library,assess-poc,"Exploitation class: one validated module PoC per finding, no post-exploitation chain",kali-tools-index
+Exploitation and the Metasploit family,msfconsole,metasploit-framework,Metasploit interactive console (binary in the package),assess-poc,Same scope as the framework: a single validated PoC,kali-tools-index
+Exploitation and the Metasploit family,msfvenom,metasploit-framework,Payload and encoder generator (binary in the package),usage-restricted,Produces delivery payloads and encoded artefacts for evasion,kali-tools-index
+Exploitation and the Metasploit family,armitage,armitage,Metasploit GUI with team collaboration,assess-poc,Drives the same exploitation engine; single validated PoC,pkg.kali.org
+Exploitation and the Metasploit family,msfpc,msfpc,Metasploit payload wrapper generator,usage-restricted,Payload generation and delivery wrapping,kali-tools-index
+Exploitation and the Metasploit family,evil-winrm,evil-winrm,WinRM shell using valid credentials,assess-poc,Interactive access; one validated authenticated-session PoC,kali-tools-index
+Sniffing and spoofing,wireshark,wireshark,GUI protocol analyser for packet captures,assess,,kali-tools-index
+Sniffing and spoofing,tshark,tshark,Command-line packet analyser,assess,,kali-tools-index
+Sniffing and spoofing,tcpdump,tcpdump,Command-line packet capture,assess,,pkg.kali.org
+Sniffing and spoofing,mitmproxy,mitmproxy,Interactive HTTPS interception proxy,assess-poc,Interception of live traffic; only on traffic you own or are scoped to,kali-tools-index
+Sniffing and spoofing,macchanger,macchanger,Change the MAC address of an interface,assess-poc,Identity spoofing/evasion; only where the RoE permits it,kali-tools-index
+Sniffing and spoofing,dsniff,dsniff,ARP/DNS spoofing and traffic sniffing suite,usage-restricted,Credential capture and MITM on the local segment,pkg.kali.org
+Sniffing and spoofing,ettercap,ettercap-text-only,MITM suite with ARP/ND spoofing and filters,usage-restricted,Credential capture via MITM; GUI build is ettercap-graphical,pkg.kali.org
+Sniffing and spoofing,bettercap,bettercap,"MITM, Wi-Fi and BLE attack framework",usage-restricted,Designed for sustained MITM and credential capture,kali-tools-index
+Sniffing and spoofing,responder,responder,LLMNR/NBT-NS/mDNS poisoning and hash capture,usage-restricted,Credential capture via MITM on the local segment,pkg.kali.org
+Post-exploitation,lynis,lynis,Host hardening and configuration audit,assess,,kali-tools-index
+Post-exploitation,unix-privesc-check,unix-privesc-check,Local privilege-escalation audit of Unix hosts,assess,,kali-tools-index
+Post-exploitation,pspy,pspy,Snoop processes without root privileges,assess-poc,Local discovery on a host you already hold; time-boxed,kali-tools-index
+Post-exploitation,linpeas,linpeas,Linux privilege-escalation enumeration,assess-poc,"Enumeration for escalation; run read-only, no escalation attempts",kali-tools-index
+Post-exploitation,bloodhound,bloodhound,Active Directory attack-path mapping,assess-poc,Collector reads AD with supplied credentials; one scoped collection,kali-tools-index
+Post-exploitation,impacket-scripts,impacket-scripts,Python implementations of AD network protocols,assess-poc,Includes credential and lateral-movement tooling; one validated PoC,pkg.kali.org
+Post-exploitation,chisel,chisel,TCP/UDP tunnelling over HTTP,assess-poc,Pivoting/covert channel; single validated tunnel for scope,pkg.kali.org
+Post-exploitation,xfreerdp3,xfreerdp3,RDP client for authorised remote sessions,assess,,kali-tools-index
+Post-exploitation,netexec,netexec,SMB/WinRM/LDAP swiss-army knife,usage-restricted,Built for credential spraying and lateral movement at scale,pkg.kali.org
+Post-exploitation,weevely,weevely,PHP webshell generator and manager,usage-restricted,Generates and maintains webshell persistence,kali-tools-index
+Post-exploitation,powersploit,powersploit,PowerShell post-exploitation framework,usage-restricted,"Persistence, evasion and credential theft",kali-tools-index
+Forensics,autopsy,autopsy,GUI forensic browser over Sleuth Kit,assess,,pkg.kali.org
+Forensics,sleuthkit,sleuthkit,Command-line forensic analysis of disk images,assess,,kali-tools-index
+Forensics,foremost,foremost,File carving from disk images,assess,,kali-tools-index
+Forensics,bulk-extractor,bulk-extractor,Bulk extraction of features and artefacts,assess,,kali-tools-index
+Forensics,ewf-tools,ewf-tools,Read and write E01/EWF forensic images,assess,,kali-tools-index
+Forensics,regripper,regripper,Parse Windows registry hive files,assess,,pkg.kali.org
+Forensics,exiftool,libimage-exiftool-perl,Read and write file metadata,assess,,kali-tools-index
+Reporting,cherrytree,cherrytree,Hierarchical notes for report drafting,assess,,pkg.kali.org
+Reporting,cutycapt,cutycapt,Capture web page screenshots for evidence,assess,,pkg.kali.org
+Reporting,faraday,python-faraday,Collaborative pentest and finding management,assess,,pkg.kali.org
+Reporting,pipal,pipal,Statistical analysis of password dumps,usage-restricted,Operates on cracked credentials; credential-analysis tooling,pkg.kali.org
+Social engineering,set,set,Social-Engineer Toolkit (setoolkit binary),usage-restricted,Credential harvesting and malicious-media campaigns,pkg.kali.org
+Social engineering,gophish,gophish,Phishing campaign platform,usage-restricted,Runs live phishing campaigns against people,pkg.kali.org
+Social engineering,king-phisher,github.com/rsmusllp/king-phisher,Phishing and smishing campaign toolkit,usage-restricted,Live phishing campaigns; not packaged in Kali,unverified
+Social engineering,evilginx2,github.com/kgretzky/evilginx2,Adversary-in-the-middle phishing proxy,usage-restricted,Captures live sessions and credentials; not packaged in Kali,unverified

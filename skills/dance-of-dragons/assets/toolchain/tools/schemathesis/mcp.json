@@ -1,0 +1,11 @@
+{
+  "_tool": "schemathesis",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh schemathesis -- <command>.",
+  "_install_hint": "See assets/tools/schemathesis/REFERENCE.md and the upstream README.",
+  "_forbidden": "No destructive request sequences, no load beyond the agreed rate."
+}

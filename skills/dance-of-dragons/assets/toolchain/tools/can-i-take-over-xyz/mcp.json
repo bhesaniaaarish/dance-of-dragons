@@ -1,0 +1,11 @@
+{
+  "_tool": "can-i-take-over-xyz",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "CC-BY-4.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh can-i-take-over-xyz -- <command>.",
+  "_install_hint": "See assets/tools/can-i-take-over-xyz/REFERENCE.md and the upstream README.",
+  "_forbidden": "Index only. No claiming, no registration of any dangling resource."
+}

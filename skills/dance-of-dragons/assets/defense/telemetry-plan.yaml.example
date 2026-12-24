@@ -1,0 +1,36 @@
+# Telemetry plan. Copy to telemetry-plan.yaml and edit.
+# scripts/telemetry.sh reads the environment; this file is the record of what
+# you intended to capture, which the report cites in the appendix.
+
+engagement: ENGAGEMENT_NAME
+
+capture:
+  pcap:
+    enabled: true
+    interface: any
+    filter: "not port 22"
+    requires: CAP_NET_RAW
+  journal:
+    enabled: true
+    since: session-start
+  http:
+    enabled: true
+    proxy: mitmproxy
+    output: telemetry/http
+
+sources:
+  - name: cloudtrail
+    kind: cloud-audit
+    query: "eventName, userIdentity.arn, sourceIPAddress"
+  - name: entra-signin
+    kind: identity
+    query: "userPrincipalName, resultType, ipAddress"
+  - name: edr
+    kind: endpoint
+    query: "process.name, process.command_line"
+
+retention_days: 30
+classification: confidential
+notes: |
+  pcap is the highest-class artefact in the bundle; encrypt at rest and delete
+  on the agreed date.

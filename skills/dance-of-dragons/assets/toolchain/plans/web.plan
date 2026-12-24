@@ -1,0 +1,7 @@
+# Web profile: configuration and TLS first, then scanning inside the agreed rate.
+checkdmarc| |checkdmarc %TARGET%
+testssl|%TARGET%|testssl.sh --quiet --jsonfile testssl.json %TARGET%
+nikto|%TARGET%|nikto -host https://%TARGET% -output nikto.txt
+nuclei|%TARGET%|nuclei -u https://%TARGET% -severity high,critical -jsonl -output nuclei.jsonl
+zap|%TARGET%|zap-baseline.py -t https://%TARGET% -J zap.json
+schemathesis|%TARGET%|schemathesis run https://%TARGET%/openapi.json --checks all

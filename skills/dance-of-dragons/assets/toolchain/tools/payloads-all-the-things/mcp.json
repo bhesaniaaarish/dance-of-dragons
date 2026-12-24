@@ -1,0 +1,11 @@
+{
+  "_tool": "payloads-all-the-things",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh payloads-all-the-things -- <command>.",
+  "_install_hint": "See assets/tools/payloads-all-the-things/REFERENCE.md and the upstream README.",
+  "_forbidden": "Index only. Never auto-executed, never a scanner input without per-entry review. No webshell deployment."
+}

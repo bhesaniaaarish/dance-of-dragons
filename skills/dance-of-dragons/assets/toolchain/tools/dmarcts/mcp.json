@@ -1,0 +1,11 @@
+{
+  "_tool": "dmarcts",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "GPL-3.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh dmarcts -- <command>.",
+  "_install_hint": "See assets/tools/dmarcts/REFERENCE.md and the upstream README.",
+  "_forbidden": "No sending of mail, no spoofing tests against third-party domains."
+}

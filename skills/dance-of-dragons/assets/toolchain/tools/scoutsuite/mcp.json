@@ -1,0 +1,11 @@
+{
+  "_tool": "scoutsuite",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "GPL-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh scoutsuite -- <command>.",
+  "_install_hint": "See assets/tools/scoutsuite/REFERENCE.md and the upstream README.",
+  "_forbidden": "No remediation applied by the tool; findings go through the normal review path."
+}

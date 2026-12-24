@@ -1,0 +1,11 @@
+{
+  "_tool": "detection-rules",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "NOASSERTION",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh detection-rules -- <command>.",
+  "_install_hint": "See assets/tools/detection-rules/REFERENCE.md and the upstream README.",
+  "_forbidden": "No deploying rules to a client SIEM without change approval."
+}

@@ -1,0 +1,11 @@
+{
+  "_tool": "guardduty-tester",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "api",
+  "_licence": "Apache-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh guardduty-tester -- <command>.",
+  "_install_hint": "See assets/tools/guardduty-tester/REFERENCE.md and the upstream README.",
+  "_forbidden": "No activity outside the dedicated test account, no real credentials or data used."
+}

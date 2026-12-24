@@ -1,0 +1,11 @@
+{
+  "_tool": "dettect",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "GPL-3.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh dettect -- <command>.",
+  "_install_hint": "See assets/tools/dettect/REFERENCE.md and the upstream README.",
+  "_forbidden": "No coverage claims without the data-source evidence behind them."
+}

@@ -1,0 +1,11 @@
+{
+  "_tool": "gitleaks",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh gitleaks -- <command>.",
+  "_install_hint": "See assets/tools/gitleaks/REFERENCE.md and the upstream README.",
+  "_forbidden": "No using a discovered secret; rotate and report, never authenticate with it."
+}

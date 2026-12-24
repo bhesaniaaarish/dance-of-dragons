@@ -1,0 +1,1666 @@
+{
+ "afl-fuzz": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:aflplusplus",
+  "vendored": false
+ },
+ "agent-scan": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "32a9920ee0e887379efa0358831fa333a38e58cc",
+  "size_kb": 6244,
+  "upstream": "snyk/agent-scan",
+  "vendored": true
+ },
+ "aircrack-ng": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:aircrack-ng",
+  "vendored": false
+ },
+ "aireplay-ng": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:aircrack-ng",
+  "vendored": false
+ },
+ "airgeddon": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:airgeddon",
+  "vendored": false
+ },
+ "airmon-ng": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:aircrack-ng",
+  "vendored": false
+ },
+ "airodump-ng": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:aircrack-ng",
+  "vendored": false
+ },
+ "amass": {
+  "branch": "main",
+  "license": "NOASSERTION",
+  "sha": "a284d25a890cbb561a53410080a3fd96bbaa7312",
+  "size_kb": 401339,
+  "upstream": "owasp-amass/amass",
+  "vendored": false
+ },
+ "ansible-hardening": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "184fb414d836d176d2dffba6cba3d97864b407d6",
+  "size_kb": 2581,
+  "upstream": "dev-sec/ansible-collection-hardening",
+  "vendored": true
+ },
+ "apktool": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:apktool",
+  "vendored": false
+ },
+ "armitage": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:armitage",
+  "vendored": false
+ },
+ "artex": {
+  "branch": "main",
+  "license": "AGPL-3.0",
+  "sha": "e9d4217e677842ec3cf1fd36e8b981659cf98bfe",
+  "size_kb": 30280,
+  "upstream": "bhesaniaaarish/ARTEX",
+  "vendored": false
+ },
+ "asvs": {
+  "branch": "master",
+  "license": "CC-BY-SA-4.0",
+  "sha": "55c2dab2cbfc9b80c8e838c114febf3b9dea733d",
+  "size_kb": 165168,
+  "upstream": "OWASP/ASVS",
+  "vendored": false
+ },
+ "atomic-red-team": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6",
+  "size_kb": 629585,
+  "upstream": "redcanaryco/atomic-red-team",
+  "vendored": false
+ },
+ "autopsy": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:autopsy",
+  "vendored": false
+ },
+ "awesome-mcp-security": {
+  "branch": "main",
+  "license": "none",
+  "sha": "15990982fe39aa37d9c4e5181998fd91d32010f2",
+  "size_kb": 175,
+  "upstream": "Puliczek/awesome-mcp-security",
+  "vendored": true
+ },
+ "beef-xss": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:beef-xss",
+  "vendored": false
+ },
+ "bettercap": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:bettercap",
+  "vendored": false
+ },
+ "binary-ninja-mcp": {
+  "branch": "main",
+  "license": "GPL-3.0",
+  "sha": "8c5134ee46e2bf44f9a4d846bd971c3e39b3e306",
+  "size_kb": 25932,
+  "upstream": "fosdickio/binary_ninja_mcp",
+  "vendored": true
+ },
+ "binwalk": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:binwalk",
+  "vendored": false
+ },
+ "bloodhound": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:bloodhound",
+  "vendored": false
+ },
+ "bloodhound-mcp": {
+  "branch": "main",
+  "license": "none",
+  "sha": "1eb21b01da14fd2eda941234e3a545e876bef296",
+  "size_kb": 704,
+  "upstream": "MorDavid/BloodHound-MCP-AI",
+  "vendored": true
+ },
+ "bluelog": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:bluelog",
+  "vendored": false
+ },
+ "bluesnarfer": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:bluesnarfer",
+  "vendored": false
+ },
+ "bugbounty-prompts": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "f2fbee552cee50e7154e843220fed447db42cd98",
+  "size_kb": 8554,
+  "upstream": "elementalsouls/Claude-BugHunter",
+  "vendored": false
+ },
+ "bulk-extractor": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:bulk-extractor",
+  "vendored": false
+ },
+ "burp": {
+  "branch": "main",
+  "license": "GPL-3.0",
+  "sha": "9ad4384b74cc61e48e8af925bdbfaae4b61f0751",
+  "size_kb": 38133,
+  "upstream": "PortSwigger/mcp-server",
+  "vendored": false
+ },
+ "burpsuite": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:burpsuite",
+  "vendored": false
+ },
+ "can-i-take-over-xyz": {
+  "branch": "master",
+  "license": "CC-BY-4.0",
+  "sha": "f16132c2e09b6e7339a469139f8997b94bf4a566",
+  "size_kb": 236,
+  "upstream": "EdOverflow/can-i-take-over-xyz",
+  "vendored": false
+ },
+ "capa": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "b05c38f890c9e2be93145e3cc23afe6557e8617a",
+  "size_kb": 33416,
+  "upstream": "mandiant/capa",
+  "vendored": false
+ },
+ "cartography": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "766b83b4f5731e2759078faa3380b337793eb4f3",
+  "size_kb": 40189,
+  "upstream": "cartography-cncf/cartography",
+  "vendored": false
+ },
+ "cewl": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:cewl",
+  "vendored": false
+ },
+ "checkdmarc": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "733997542be5865dc95fcbc5362790433c771d08",
+  "size_kb": 1039,
+  "upstream": "domainaware/checkdmarc",
+  "vendored": true
+ },
+ "checkov": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "cff67cf32c09a4d481a096b2b8e0d3ac8ef04f50",
+  "size_kb": 97612,
+  "upstream": "bridgecrewio/checkov",
+  "vendored": false
+ },
+ "cherrytree": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:cherrytree",
+  "vendored": false
+ },
+ "chisel": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:chisel",
+  "vendored": false
+ },
+ "claude-osint": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "c359ec1b44d01d324ba98698277e96ccbcd3e890",
+  "size_kb": 1520,
+  "upstream": "elementalsouls/Claude-OSINT",
+  "vendored": true
+ },
+ "claude-red": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "6196ba7464662de34e8744d359f175d1a7bca530",
+  "size_kb": 1614,
+  "upstream": "SnailSploit/Claude-Red",
+  "vendored": true
+ },
+ "cloud-enum": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "21af4f9b0899bebb8f0b6dd4c0839eec33d2bb19",
+  "size_kb": 228,
+  "upstream": "initstring/cloud_enum",
+  "vendored": false
+ },
+ "commix": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:commix",
+  "vendored": false
+ },
+ "complianceascode": {
+  "branch": "master",
+  "license": "NOASSERTION",
+  "sha": "d03edcc05eb4fb81034d358a657045283486d40d",
+  "size_kb": 132204,
+  "upstream": "ComplianceAsCode/content",
+  "vendored": false
+ },
+ "cosign": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "7916e3d32e2d64891ebdac3238a2faf4bf938e3d",
+  "size_kb": 27847,
+  "upstream": "sigstore/cosign",
+  "vendored": true
+ },
+ "crunch": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:crunch",
+  "vendored": false
+ },
+ "cutter": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:cutter",
+  "vendored": false
+ },
+ "cutycapt": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:cutycapt",
+  "vendored": false
+ },
+ "cve-mcp": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "d666bac3743574cecc98bcbf524558c2bf0d8e61",
+  "size_kb": 5814,
+  "upstream": "mukul975/cve-mcp-server",
+  "vendored": true
+ },
+ "cybersec-skills": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "size_kb": 9136,
+  "upstream": "mukul975/Anthropic-Cybersecurity-Skills",
+  "vendored": false
+ },
+ "detection-rules": {
+  "branch": "main",
+  "license": "NOASSERTION",
+  "sha": "b7ce16ae68274ec093effcc7b041e7c8d92090f5",
+  "size_kb": 648891,
+  "upstream": "elastic/detection-rules",
+  "vendored": false
+ },
+ "dettect": {
+  "branch": "master",
+  "license": "GPL-3.0",
+  "sha": "ef3ce276bc0a47a808c681ff9b96373f4cfd2917",
+  "size_kb": 18820,
+  "upstream": "rabobank-cdc/DeTTECT",
+  "vendored": false
+ },
+ "dmarcts": {
+  "branch": "master",
+  "license": "GPL-3.0",
+  "sha": "8c9da6d2dedf32830de10cbcb00230f19f504afb",
+  "size_kb": 238,
+  "upstream": "techsneeze/dmarcts-report-parser",
+  "vendored": true
+ },
+ "dnsenum": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:dnsenum",
+  "vendored": false
+ },
+ "dnsmap": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:dnsmap",
+  "vendored": false
+ },
+ "dnsrecon": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:dnsrecon",
+  "vendored": false
+ },
+ "dnstwist": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "341395377f40761fe4152f43fd18eea757b6069a",
+  "size_kb": 4609,
+  "upstream": "elceef/dnstwist",
+  "vendored": false
+ },
+ "dsniff": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:dsniff",
+  "vendored": false
+ },
+ "emba": {
+  "branch": "master",
+  "license": "GPL-3.0",
+  "sha": "00638498ff6ccbde4f4ce32ac54a45f9da669211",
+  "size_kb": 138677,
+  "upstream": "e-m-b-a/emba",
+  "vendored": false
+ },
+ "enum4linux-ng": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:enum4linux-ng",
+  "vendored": false
+ },
+ "ettercap": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:ettercap-text-only",
+  "vendored": false
+ },
+ "evil-winrm": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:evil-winrm",
+  "vendored": false
+ },
+ "evilginx2": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:github.com/kgretzky/evilginx2",
+  "vendored": false
+ },
+ "ewf-tools": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:ewf-tools",
+  "vendored": false
+ },
+ "exiftool": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:libimage-exiftool-perl",
+  "vendored": false
+ },
+ "falco": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "7b0da58d853ca24d1a0284d18ec8e5941dc76710",
+  "size_kb": 22909,
+  "upstream": "falcosecurity/falco",
+  "vendored": false
+ },
+ "faraday": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:python-faraday",
+  "vendored": false
+ },
+ "feroxbuster": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:feroxbuster",
+  "vendored": false
+ },
+ "ffuf": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:ffuf",
+  "vendored": false
+ },
+ "fierce": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:fierce",
+  "vendored": false
+ },
+ "foremost": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:foremost",
+  "vendored": false
+ },
+ "garak": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "2f6ce45b6f0a375a0274581ac44b8e018703ec5f",
+  "size_kb": 21072,
+  "upstream": "NVIDIA/garak",
+  "vendored": false
+ },
+ "gatekeeper": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "134f98cab3e6adc4bb6fc4fa7bacde51e281cda0",
+  "size_kb": 215827,
+  "upstream": "open-policy-agent/gatekeeper",
+  "vendored": false
+ },
+ "gdb": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:gdb",
+  "vendored": false
+ },
+ "ghidra": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:ghidra",
+  "vendored": false
+ },
+ "ghidra-mcp": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "1e980252087b2479a21b9ca6d82d5829538651a7",
+  "size_kb": 414,
+  "upstream": "LaurieWired/GhidraMCP",
+  "vendored": true
+ },
+ "gitleaks": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+  "size_kb": 5672,
+  "upstream": "gitleaks/gitleaks",
+  "vendored": true
+ },
+ "gnuradio": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:gnuradio",
+  "vendored": false
+ },
+ "gobuster": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:gobuster",
+  "vendored": false
+ },
+ "gophish": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:gophish",
+  "vendored": false
+ },
+ "graphql-cop": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "2b7e086efae672f28b419c7fcdfe6b48d846c9dc",
+  "size_kb": 203,
+  "upstream": "dolevf/graphql-cop",
+  "vendored": false
+ },
+ "grype": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "6b0f2cddd74bdd45a7381c2466465ecccfacb768",
+  "size_kb": 12723,
+  "upstream": "anchore/grype",
+  "vendored": false
+ },
+ "guardduty-tester": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "eafd676dea3afaa5ae1b3d2b5a13ac1c5b1cd9f5",
+  "size_kb": 2011,
+  "upstream": "awslabs/amazon-guardduty-tester",
+  "vendored": true
+ },
+ "gvm": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:gvm",
+  "vendored": false
+ },
+ "hackrf": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:hackrf",
+  "vendored": false
+ },
+ "hashcat": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:hashcat",
+  "vendored": false
+ },
+ "hashid": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:hashid",
+  "vendored": false
+ },
+ "hayabusa": {
+  "branch": "main",
+  "license": "NOASSERTION",
+  "sha": "6eb544bb2c1417e75a1a0d50e4bdd1671c87e28e",
+  "size_kb": 165530,
+  "upstream": "Yamato-Security/hayabusa",
+  "vendored": false
+ },
+ "hcxdumptool": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:hcxdumptool",
+  "vendored": false
+ },
+ "hexstrike": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "d689933ff579d839c676c82b231f8e98326c5f04",
+  "size_kb": 2175,
+  "upstream": "0x4m4/hexstrike-ai",
+  "vendored": true
+ },
+ "hping3": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:hping3",
+  "vendored": false
+ },
+ "hydra": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:hydra",
+  "vendored": false
+ },
+ "ics-security-tools": {
+  "branch": "master",
+  "license": "CC-BY-4.0",
+  "sha": "bcb93ee1cdf395a457cc08f639cf29aab5975f01",
+  "size_kb": 67260,
+  "upstream": "ITI/ICS-Security-Tools",
+  "vendored": false
+ },
+ "ida-pro-mcp": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "127f4da7aaad8a5eceee98b28a82f7387d22cb4f",
+  "size_kb": 2456,
+  "upstream": "mrexodia/ida-pro-mcp",
+  "vendored": true
+ },
+ "impacket-scripts": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:impacket-scripts",
+  "vendored": false
+ },
+ "intelowl": {
+  "branch": "master",
+  "license": "AGPL-3.0",
+  "sha": "bf75e8b2f465f27c590cd0d7fea61d65fb6aab56",
+  "size_kb": 197922,
+  "upstream": "intelowlproject/IntelOwl",
+  "vendored": false
+ },
+ "jadx": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:jadx",
+  "vendored": false
+ },
+ "jadx-mcp": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "a8e5b7de4f7d7f9ef0ccea9d063631133105bd34",
+  "size_kb": 1957,
+  "upstream": "zinja-coder/jadx-mcp-server",
+  "vendored": true
+ },
+ "john": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:john",
+  "vendored": false
+ },
+ "kali-mcp": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "473b921776c14b0df115cf13d647db005669e26c",
+  "size_kb": 8648,
+  "upstream": "cyberillo/kali-mcp-server",
+  "vendored": true
+ },
+ "king-phisher": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:github.com/rsmusllp/king-phisher",
+  "vendored": false
+ },
+ "kismet": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:kismet",
+  "vendored": false
+ },
+ "kube-bench": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "acf34ecbf184fdb9e68be176d9e2e4435bb44f1e",
+  "size_kb": 10575,
+  "upstream": "aquasecurity/kube-bench",
+  "vendored": false
+ },
+ "kubescape": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "3d693e2c1e33ea039ea3d8ceac84dab8ad3d50c1",
+  "size_kb": 138688,
+  "upstream": "kubescape/kubescape",
+  "vendored": false
+ },
+ "kyverno": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "b440ee53abb2c28748aacc0562d4798d0ad1bef2",
+  "size_kb": 221933,
+  "upstream": "kyverno/kyverno",
+  "vendored": false
+ },
+ "linpeas": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:linpeas",
+  "vendored": false
+ },
+ "loki": {
+  "branch": "master",
+  "license": "GPL-3.0",
+  "sha": "7688421a7094e95453802d97484f2a0b8694a664",
+  "size_kb": 71279,
+  "upstream": "Neo23x0/Loki",
+  "vendored": false
+ },
+ "loldrivers": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "59c904e1c3f7b6cc4bc600e96950f980a91bd8c5",
+  "size_kb": 250066,
+  "upstream": "magicsword-io/LOLDrivers",
+  "vendored": false
+ },
+ "lynis": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:lynis",
+  "vendored": false
+ },
+ "macchanger": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:macchanger",
+  "vendored": false
+ },
+ "maester": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "377449bf8fe2e1cb26af8ea222ee083960ea7c12",
+  "size_kb": 414187,
+  "upstream": "maester365/maester",
+  "vendored": false
+ },
+ "masscan": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:masscan",
+  "vendored": false
+ },
+ "mcp-for-security": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "99060b013bfaeb418bc7fa7f65b122396f82d15b",
+  "size_kb": 133,
+  "upstream": "nitikasec/agentshield",
+  "vendored": false
+ },
+ "mcp-scanner": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "1b1401af43a73a86283b3a9f8b15ce5cc57df301",
+  "size_kb": 8297,
+  "upstream": "cisco-ai-defense/mcp-scanner",
+  "vendored": false
+ },
+ "mdk4": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:mdk4",
+  "vendored": false
+ },
+ "metagoofil": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:metagoofil",
+  "vendored": false
+ },
+ "metasploit-framework": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:metasploit-framework",
+  "vendored": false
+ },
+ "metasploit-mcp": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "afc792d9ee17540f8a94349b20a3b203e6961a92",
+  "size_kb": 68,
+  "upstream": "GH05TCREW/MetasploitMCP",
+  "vendored": true
+ },
+ "mfoc": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:mfoc",
+  "vendored": false
+ },
+ "mimikatz": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:mimikatz",
+  "vendored": false
+ },
+ "mitmproxy": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:mitmproxy",
+  "vendored": false
+ },
+ "mobsf": {
+  "branch": "master",
+  "license": "GPL-3.0",
+  "sha": "3ac37e74e5e7a10b55701c56daa120a2d26a7703",
+  "size_kb": 1549170,
+  "upstream": "MobSF/Mobile-Security-Framework-MobSF",
+  "vendored": false
+ },
+ "msfconsole": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:metasploit-framework",
+  "vendored": false
+ },
+ "msfpc": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:msfpc",
+  "vendored": false
+ },
+ "msfvenom": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:metasploit-framework",
+  "vendored": false
+ },
+ "ncrack": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:ncrack",
+  "vendored": false
+ },
+ "netdiscover": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:netdiscover",
+  "vendored": false
+ },
+ "netexec": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:netexec",
+  "vendored": false
+ },
+ "nfc-list": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:libnfc-bin",
+  "vendored": false
+ },
+ "nikto": {
+  "branch": "main",
+  "license": "NOASSERTION",
+  "sha": "312645d873478a77986627ab1fc8cffe595e85d4",
+  "size_kb": 6320,
+  "upstream": "sullo/nikto",
+  "vendored": true
+ },
+ "nmap": {
+  "branch": "master",
+  "license": "NOASSERTION",
+  "sha": "690fc637e4e232837432caa43e2b92abdd1786ee",
+  "size_kb": 120661,
+  "upstream": "nmap/nmap",
+  "vendored": false
+ },
+ "nuclei": {
+  "branch": "dev",
+  "license": "MIT",
+  "sha": "096a328a692d264b8a2a841ce70b5886fd55c28f",
+  "size_kb": 53032,
+  "upstream": "projectdiscovery/nuclei",
+  "vendored": false
+ },
+ "nuclei-templates": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "5ae56a50f35809826f83f1fa5c2bd3748109bbd7",
+  "size_kb": 826979,
+  "upstream": "projectdiscovery/nuclei-templates",
+  "vendored": false
+ },
+ "oscanner": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:oscanner",
+  "vendored": false
+ },
+ "p0f": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:p0f",
+  "vendored": false
+ },
+ "payloads-all-the-things": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "22a2a5f0a3016efd5ecf83d77512d5db2d01ce0a",
+  "size_kb": 23524,
+  "upstream": "swisskyrepo/PayloadsAllTheThings",
+  "vendored": false
+ },
+ "pentest-agents": {
+  "branch": "main",
+  "license": "none",
+  "sha": "41d49b644e1bc0f3031819410fc5406918360c4e",
+  "size_kb": 3646,
+  "upstream": "H-mmer/pentest-agents",
+  "vendored": false
+ },
+ "pentest-agents-claude": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "78855589c8ca0de90f926e004bdf18f3ea4113ff",
+  "size_kb": 40,
+  "upstream": "leojaguaribe/pentest-agents-claude",
+  "vendored": true
+ },
+ "pingcastle": {
+  "branch": "master",
+  "license": "NOASSERTION",
+  "sha": "183733986eb5b40190a39eb9c9653e5f1789d294",
+  "size_kb": 3851,
+  "upstream": "vletoux/pingcastle",
+  "vendored": false
+ },
+ "pipal": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:pipal",
+  "vendored": false
+ },
+ "powersploit": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:powersploit",
+  "vendored": false
+ },
+ "presidio": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "70af1e0af126d5d3931008395b79d380afd168a2",
+  "size_kb": 343865,
+  "upstream": "data-privacy-stack/presidio",
+  "vendored": false
+ },
+ "promptfoo": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "974ae7774a2c245226003a6322ba4eef5cb2bd73",
+  "size_kb": 866308,
+  "upstream": "promptfoo/promptfoo",
+  "vendored": false
+ },
+ "prowler": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "ca143bbf3a6f01f0298d15d56c83663df9fee176",
+  "size_kb": 348632,
+  "upstream": "prowler-cloud/prowler",
+  "vendored": false
+ },
+ "proxmark3": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:proxmark3",
+  "vendored": false
+ },
+ "pspy": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:pspy",
+  "vendored": false
+ },
+ "radare2": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:radare2",
+  "vendored": false
+ },
+ "radare2-mcp": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "2b431cdd20ca6f8fb50e5cac5e65529e747ed415",
+  "size_kb": 646,
+  "upstream": "radareorg/radare2-mcp",
+  "vendored": true
+ },
+ "reaver": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:reaver",
+  "vendored": false
+ },
+ "recon-ng": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:recon-ng",
+  "vendored": false
+ },
+ "regripper": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:regripper",
+  "vendored": false
+ },
+ "responder": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:responder",
+  "vendored": false
+ },
+ "rizin": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:rizin",
+  "vendored": false
+ },
+ "roadtools": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "4932c3fa3e52a15f8c81d7dfeef9e04b6690452c",
+  "size_kb": 2635,
+  "upstream": "dirkjanm/ROADtools",
+  "vendored": false
+ },
+ "schemathesis": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "285dfda0c7331d3b5b21accbc3a33037c60e2b89",
+  "size_kb": 142302,
+  "upstream": "schemathesis/schemathesis",
+  "vendored": false
+ },
+ "scoutsuite": {
+  "branch": "master",
+  "license": "GPL-2.0",
+  "sha": "7909f2fc6186063e5c9e7ddef8c4d7d1072c8f3d",
+  "size_kb": 20501,
+  "upstream": "nccgroup/ScoutSuite",
+  "vendored": false
+ },
+ "scubagear": {
+  "branch": "main",
+  "license": "CC0-1.0",
+  "sha": "49b339dc60e149100eda7f3fe2c2e1830fce6e5d",
+  "size_kb": 46055,
+  "upstream": "cisagov/ScubaGear",
+  "vendored": false
+ },
+ "scubagoggles": {
+  "branch": "main",
+  "license": "CC0-1.0",
+  "sha": "7dd7cff440483aa5388a067caa093ad6389c724b",
+  "size_kb": 7871,
+  "upstream": "cisagov/ScubaGoggles",
+  "vendored": false
+ },
+ "searchsploit": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:exploitdb",
+  "vendored": false
+ },
+ "seclists": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "3b393777c83b410f997f1d8033b66a96716566e9",
+  "size_kb": 3774942,
+  "upstream": "danielmiessler/SecLists",
+  "vendored": false
+ },
+ "security-review": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "0c6a49f1fa56a1d472575da86a94dbc1edb78eda",
+  "size_kb": 61,
+  "upstream": "anthropics/claude-code-security-review",
+  "vendored": true
+ },
+ "semgrep-mcp": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "cade782501e611373844696edc2ceef31eb7e1f7",
+  "size_kb": 950,
+  "upstream": "semgrep/mcp",
+  "vendored": true
+ },
+ "set": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:set",
+  "vendored": false
+ },
+ "sherlock": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:sherlock",
+  "vendored": false
+ },
+ "shodan-mcp": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "3744c07de46f76324077bb33f4500c0bfcb7d948",
+  "size_kb": 175,
+  "upstream": "Cyreslab-AI/shodan-mcp-server",
+  "vendored": true
+ },
+ "sidguesser": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:sidguesser",
+  "vendored": false
+ },
+ "sigma": {
+  "branch": "master",
+  "license": "NOASSERTION",
+  "sha": "5ba74f214919cf937f1f1c37ea0044940913eca0",
+  "size_kb": 50422,
+  "upstream": "SigmaHQ/sigma",
+  "vendored": false
+ },
+ "skillspector": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "c41a67a6e4a1832d0af964e4880f3f930863f602",
+  "size_kb": 19238,
+  "upstream": "NVIDIA/SkillSpector",
+  "vendored": false
+ },
+ "sleuthkit": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:sleuthkit",
+  "vendored": false
+ },
+ "smbmap": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:smbmap",
+  "vendored": false
+ },
+ "spiderfoot": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:spiderfoot",
+  "vendored": false
+ },
+ "sqlitebrowser": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:sqlitebrowser",
+  "vendored": false
+ },
+ "sqlmap": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:sqlmap",
+  "vendored": false
+ },
+ "sslscan": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:sslscan",
+  "vendored": false
+ },
+ "subdominator": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "da5580f5b5e57c88347a90d4d9cd8302fcdd8e4b",
+  "size_kb": 1475,
+  "upstream": "RevoltSecurities/Subdominator",
+  "vendored": false
+ },
+ "subfinder": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:subfinder",
+  "vendored": false
+ },
+ "subjack": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:subjack",
+  "vendored": false
+ },
+ "suricata": {
+  "branch": "main",
+  "license": "GPL-2.0",
+  "sha": "1699232e2e7565f30823dbc2964ce0639dc382a1",
+  "size_kb": 88109,
+  "upstream": "OISF/suricata",
+  "vendored": false
+ },
+ "syft": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "ce24ad3ac1e0b91f355d244b00e66d25d6b2c866",
+  "size_kb": 28173,
+  "upstream": "anchore/syft",
+  "vendored": false
+ },
+ "tcpdump": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:tcpdump",
+  "vendored": false
+ },
+ "testssl": {
+  "branch": "3.3dev",
+  "license": "GPL-2.0",
+  "sha": "f14f6610b86fa76735ec935a9b9d165e1eec51ee",
+  "size_kb": 148850,
+  "upstream": "drwetter/testssl.sh",
+  "vendored": false
+ },
+ "testssl-sh": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:testssl.sh",
+  "vendored": false
+ },
+ "theharvester": {
+  "branch": "master",
+  "license": "GPL-2.0",
+  "sha": "c75503409ee017e46504bbd2407e81eeadd474bb",
+  "size_kb": 12855,
+  "upstream": "laramies/theHarvester",
+  "vendored": true
+ },
+ "tnscmd10g": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:tnscmd10g",
+  "vendored": false
+ },
+ "trailofbits-skills": {
+  "branch": "main",
+  "license": "CC-BY-SA-4.0",
+  "sha": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "size_kb": 8370,
+  "upstream": "trailofbits/skills",
+  "vendored": false
+ },
+ "trivy": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "d44b6ba48c7fcb34d97fb7e79295697a1aab8678",
+  "size_kb": 951319,
+  "upstream": "aquasecurity/trivy",
+  "vendored": false
+ },
+ "trufflehog": {
+  "branch": "main",
+  "license": "AGPL-3.0",
+  "sha": "bb97c3e212902236e5e55e19338664673d94f45a",
+  "size_kb": 57082,
+  "upstream": "trufflesecurity/trufflehog",
+  "vendored": false
+ },
+ "tshark": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:tshark",
+  "vendored": false
+ },
+ "unix-privesc-check": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:unix-privesc-check",
+  "vendored": false
+ },
+ "virustotal-mcp": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "89d2b0d7102fd0b9e12f56f684282ba5b604f7fe",
+  "size_kb": 1003,
+  "upstream": "VirusTotal/virustotal-mcp",
+  "vendored": true
+ },
+ "vuls": {
+  "branch": "master",
+  "license": "GPL-3.0",
+  "sha": "37a5b91f0c3cc2912fb10be09624fc9223fb0a79",
+  "size_kb": 33054,
+  "upstream": "future-architect/vuls",
+  "vendored": false
+ },
+ "wapiti": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:wapiti",
+  "vendored": false
+ },
+ "websocat": {
+  "branch": "master",
+  "license": "MIT",
+  "sha": "c8d9185087cf6b607633147912bb2ccdc103b4b7",
+  "size_kb": 2704,
+  "upstream": "vi/websocat",
+  "vendored": false
+ },
+ "weevely": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:weevely",
+  "vendored": false
+ },
+ "wfuzz": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:wfuzz",
+  "vendored": false
+ },
+ "whatweb": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:whatweb",
+  "vendored": false
+ },
+ "wifiphisher": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:wifiphisher",
+  "vendored": false
+ },
+ "wifite": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:wifite",
+  "vendored": false
+ },
+ "wiremcp": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "7f45f8b2b4adeb76be8c6227eefb38533fdd6b1e",
+  "size_kb": 214,
+  "upstream": "0xKoda/WireMCP",
+  "vendored": true
+ },
+ "wireshark": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:wireshark",
+  "vendored": false
+ },
+ "wpscan": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:wpscan",
+  "vendored": false
+ },
+ "wstg": {
+  "branch": "master",
+  "license": "CC-BY-SA-4.0",
+  "sha": "83264b8cae38be12d25e4fc019200a4f9cc3fc5c",
+  "size_kb": 31133,
+  "upstream": "OWASP/wstg",
+  "vendored": false
+ },
+ "xfreerdp3": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:xfreerdp3",
+  "vendored": false
+ },
+ "xsstrike": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:xsstrike",
+  "vendored": false
+ },
+ "yara-rules": {
+  "branch": "master",
+  "license": "GPL-2.0",
+  "sha": "0f93570194a80d2f2032869055808b0ddcdfb360",
+  "size_kb": 4307,
+  "upstream": "Yara-Rules/rules",
+  "vendored": false
+ },
+ "yargen": {
+  "branch": "master",
+  "license": "NOASSERTION",
+  "sha": "34c1464eaf46d02e8807d7ef465cd884279def29",
+  "size_kb": 1185,
+  "upstream": "Neo23x0/yarGen",
+  "vendored": true
+ },
+ "zap": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "ea2109e4aa064eaa201d8682f671721ae2a1b23a",
+  "size_kb": 202611,
+  "upstream": "zaproxy/zaproxy",
+  "vendored": false
+ },
+ "zaproxy": {
+  "branch": "",
+  "license": "distro",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "pkg:zaproxy",
+  "vendored": false
+ },
+ "zizmor": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "e861826137568f6c76fc89d1a5f55e520f47d6bd",
+  "size_kb": 7160,
+  "upstream": "zizmorcore/zizmor",
+  "vendored": false
+ },
+ "zlint": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "acd3dfd2da3eea96f91624b29dad12b03415e803",
+  "size_kb": 33041,
+  "upstream": "zmap/zlint",
+  "vendored": false
+ },
+ "zonemaster": {
+  "branch": "master",
+  "license": "NOASSERTION",
+  "sha": "88113bf8bf731e125b77c37db125cd9c9b6e9145",
+  "size_kb": 11149,
+  "upstream": "zonemaster/zonemaster",
+  "vendored": true
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "_tool": "ics-security-tools",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "CC-BY-4.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh ics-security-tools -- <command>.",
+  "_install_hint": "See assets/tools/ics-security-tools/REFERENCE.md and the upstream README.",
+  "_forbidden": "Index only. No active scanning of OT networks without the plant engineer's approval."
+}

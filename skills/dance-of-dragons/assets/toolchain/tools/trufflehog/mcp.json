@@ -1,0 +1,11 @@
+{
+  "_tool": "trufflehog",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "AGPL-3.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh trufflehog -- <command>.",
+  "_install_hint": "See assets/tools/trufflehog/REFERENCE.md and the upstream README.",
+  "_forbidden": "No using a discovered secret; report and rotate, never authenticate with it."
+}

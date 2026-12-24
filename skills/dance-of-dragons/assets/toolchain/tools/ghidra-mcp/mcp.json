@@ -1,0 +1,17 @@
+{
+  "_tool": "ghidra-mcp",
+  "_transport": "mcp-http",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "Apache-2.0",
+  "_upstream": "https://github.com/LaurieWired/GhidraMCP",
+  "_install_hint": "Fill command/args from the upstream README (see assets/tools/ghidra-mcp/REFERENCE.md).",
+  "_forbidden": "No bypass of licensing or protection mechanisms in third-party software.",
+  "mcpServers": {
+    "ghidra-mcp": {
+      "command": "<from upstream README>",
+      "args": [],
+      "env": {}
+    }
+  }
+}

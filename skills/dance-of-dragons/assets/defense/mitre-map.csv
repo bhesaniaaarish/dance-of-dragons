@@ -1,0 +1,16 @@
+tactic,technique,id,test_class,reference
+Recon,Active Scanning,T1595,network,defense-02
+Recon,Gather Victim Identity Information,T1589,passive-osint,defense-02
+Recon,Gather Victim Network Information,T1590,passive-osint,defense-02
+Discovery,Network Service Discovery,T1046,network,defense-02
+Discovery,Account Discovery,T1087,identity,defense-02
+Discovery,Cloud Infrastructure Discovery,T1580,cloud,defense-04
+Discovery,Permission Groups Discovery,T1069,cloud,defense-04
+Initial Access,Valid Accounts,T1078,identity,defense-04
+Execution,Command and Scripting Interpreter,T1059,endpoint-atomic,defense-07
+Privilege Escalation,Abuse Elevation Control Mechanism,T1548,policy,defense-07
+Credential Access,Brute Force,T1110,identity,defense-07
+Credential Access,Multi-Factor Authentication Request Generation,T1621,identity,defense-07
+Defense Evasion,Impair Defenses,T1562,policy,defense-07
+Lateral Movement,Remote Services,T1021,network,defense-07
+Collection,Data from Cloud Storage,T1530,data-access,defense-07

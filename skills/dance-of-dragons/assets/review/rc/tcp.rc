@@ -1,0 +1,8 @@
+db_status
+workspace -a FINDING
+use auxiliary/scanner/portscan/tcp
+set RHOSTS 127.0.0.1
+set PORTS 1-10000
+set THREADS 1
+run
+exit

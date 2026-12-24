@@ -1,0 +1,11 @@
+{
+  "_tool": "atomic-red-team",
+  "_transport": "cli",
+  "_gate": "G3",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh atomic-red-team -- <command>.",
+  "_install_hint": "See assets/tools/atomic-red-team/REFERENCE.md and the upstream README.",
+  "_forbidden": "No running of atomics outside approved hosts and windows, no destructive atomics, no C2 atomics."
+}

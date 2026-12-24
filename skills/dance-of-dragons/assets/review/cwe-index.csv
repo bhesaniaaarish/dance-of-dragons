@@ -1,0 +1,151 @@
+cwe,section,rule,expert
+CWE-1004,7. Authentication,,
+CWE-1021,6. Cross-site and browser-side,cwe-1021-clickjack,browser
+CWE-1088,13. Resource and availability,,
+CWE-1104,18. Supply chain and build,,
+CWE-1120,19. Configuration and deployment,,
+CWE-113,5. Injection and parsing families,cwe-113-crlf,network
+CWE-117,5. Injection and parsing families,cwe-117-log-inject,logging
+CWE-1188,7. Authentication,debug-default,config
+CWE-1191,1. Hardware and silicon,,
+CWE-1204,9. Cryptography,,
+CWE-121,4. Memory safety (the RCE engine),cwe-121-stack,memory
+CWE-122,4. Memory safety (the RCE engine),,
+CWE-1236,5. Injection and parsing families,,
+CWE-1240,1. Hardware and silicon,,
+CWE-1244,1. Hardware and silicon,,
+CWE-125,4. Memory safety (the RCE engine),cwe-125-oob-read,memory
+CWE-1256,1. Hardware and silicon,,
+CWE-1275,7. Authentication,,
+CWE-1297,1. Hardware and silicon,,
+CWE-1300,1. Hardware and silicon,,
+CWE-1313,1. Hardware and silicon,,
+CWE-1321,5. Injection and parsing families,cwe-1321-proto,browser
+CWE-1326,"2. Firmware, boot and platform",,
+CWE-1327,19. Configuration and deployment,,
+CWE-1328,"2. Firmware, boot and platform",,
+CWE-1332,1. Hardware and silicon,,
+CWE-1333,5. Injection and parsing families,cwe-1333-redos,resource
+CWE-1336,5. Injection and parsing families,cwe-1336-ssti,parser
+CWE-134,4. Memory safety (the RCE engine),case-question,memory
+CWE-1357,24. AI/ML systems,,
+CWE-1385,6. Cross-site and browser-side,,
+CWE-1392,7. Authentication,,
+CWE-1393,19. Configuration and deployment,,
+CWE-1426,24. AI/ML systems,prompt-interp,ai
+CWE-1427,24. AI/ML systems,mcp-tool-desc-inject,mcp
+CWE-190,4. Memory safety (the RCE engine),strtol-end-check,memory
+CWE-193,4. Memory safety (the RCE engine),loop-le-bound,memory
+CWE-195,4. Memory safety (the RCE engine),,
+CWE-20,3. Kernel and OS,mcp-tool-args,mcp
+CWE-200,3. Kernel and OS,cwe-200-info,config
+CWE-203,1. Hardware and silicon,,
+CWE-204,7. Authentication,cwe-204-enum,identity
+CWE-208,1. Hardware and silicon,,
+CWE-209,10. Data protection and privacy,cwe-209-errmsg,config
+CWE-22,14. File handling,open-from-input,filesystem
+CWE-23,14. File handling,,
+CWE-250,3. Kernel and OS,cwe-250-unauth,authz
+CWE-269,3. Kernel and OS,cwe-269-privesc,kernel
+CWE-276,3. Kernel and OS,cwe-276-worldwrite,filesystem
+CWE-290,15. Network and protocol,,
+CWE-294,7. Authentication,,
+CWE-295,9. Cryptography,tls-verify-off,crypto
+CWE-300,15. Network and protocol,,
+CWE-306,7. Authentication,mcp-no-auth,mcp
+CWE-307,7. Authentication,cwe-307-bruteforce,identity
+CWE-312,10. Data protection and privacy,,
+CWE-319,10. Data protection and privacy,cwe-319-cleartext,crypto
+CWE-321,9. Cryptography,,
+CWE-326,9. Cryptography,,
+CWE-327,9. Cryptography,weak-crypto,crypto
+CWE-329,9. Cryptography,,
+CWE-330,1. Hardware and silicon,,
+CWE-331,9. Cryptography,,
+CWE-338,1. Hardware and silicon,weak-rng,crypto
+CWE-345,"2. Firmware, boot and platform",,
+CWE-346,6. Cross-site and browser-side,mcp-origin,mcp
+CWE-347,"2. Firmware, boot and platform",jwt-weak,identity
+CWE-348,15. Network and protocol,,
+CWE-350,15. Network and protocol,,
+CWE-352,6. Cross-site and browser-side,cwe-352-csrf,browser
+CWE-36,14. File handling,,
+CWE-362,11. Business logic,cwe-362-race,concurrency
+CWE-364,12. Concurrency and state,,
+CWE-367,8. Authorization and access control,lock-sleep,concurrency
+CWE-377,3. Kernel and OS,tmp-path,filesystem
+CWE-384,7. Authentication,cwe-384-fixation,identity
+CWE-385,1. Hardware and silicon,,
+CWE-400,3. Kernel and OS,unbounded-read,resource
+CWE-406,13. Resource and availability,,
+CWE-407,13. Resource and availability,,
+CWE-409,13. Resource and availability,,
+CWE-415,4. Memory safety (the RCE engine),,
+CWE-416,4. Memory safety (the RCE engine),free-call,memory
+CWE-426,3. Kernel and OS,,
+CWE-427,3. Kernel and OS,,
+CWE-428,3. Kernel and OS,,
+CWE-434,14. File handling,,
+CWE-441,8. Authorization and access control,,
+CWE-444,5. Injection and parsing families,cwe-444-smuggle,network
+CWE-457,4. Memory safety (the RCE engine),cwe-457-uninit,memory
+CWE-476,4. Memory safety (the RCE engine),reserve-null-check,memory
+CWE-489,10. Data protection and privacy,,
+CWE-494,"2. Firmware, boot and platform",,
+CWE-502,5. Injection and parsing families,deser-sink,injection
+CWE-521,7. Authentication,,
+CWE-522,27. MCP servers and model context,mcp-token-passthrough,mcp
+CWE-532,10. Data protection and privacy,llm-log-prompt,ai
+CWE-565,6. Cross-site and browser-side,,
+CWE-59,3. Kernel and OS,cwe-59-symlink,filesystem
+CWE-601,16. Server-side request and trust,cwe-601-redirect,browser
+CWE-602,11. Business logic,client-amount,logic
+CWE-61,3. Kernel and OS,,
+CWE-611,5. Injection and parsing families,cwe-611-xxe,parser
+CWE-613,7. Authentication,cwe-613-session,identity
+CWE-614,7. Authentication,,
+CWE-620,7. Authentication,,
+CWE-636,26. Architectural and design-level,cwe-636-failopen,logic
+CWE-639,8. Authorization and access control,,
+CWE-643,5. Injection and parsing families,cwe-643-xpath,parser
+CWE-644,5. Injection and parsing families,,
+CWE-667,12. Concurrency and state,,
+CWE-674,4. Memory safety (the RCE engine),cwe-674-recursion,resource
+CWE-681,11. Business logic,money-float,logic
+CWE-693,3. Kernel and OS,,
+CWE-696,9. Cryptography,,
+CWE-730,5. Injection and parsing families,,
+CWE-732,3. Kernel and OS,cwe-732-perm,filesystem
+CWE-757,"2. Firmware, boot and platform",,
+CWE-759,9. Cryptography,,
+CWE-760,9. Cryptography,,
+CWE-770,11. Business logic,alloca-call,memory
+CWE-778,24. AI/ML systems,cwe-778-logging,logging
+CWE-78,5. Injection and parsing families,system-exec,injection
+CWE-787,4. Memory safety (the RCE engine),copy-length,memory
+CWE-79,6. Cross-site and browser-side,cwe-79-xss,browser
+CWE-798,7. Authentication,hardcoded-secret,crypto
+CWE-799,11. Business logic,rate-limit-business,logic
+CWE-829,14. File handling,mcp-config-exec,mcp
+CWE-833,12. Concurrency and state,,
+CWE-835,13. Resource and availability,infinite-loop,resource
+CWE-838,5. Injection and parsing families,,
+CWE-841,11. Business logic,idempotency,logic
+CWE-843,4. Memory safety (the RCE engine),expiry-compare,logic
+CWE-862,8. Authorization and access control,authz-check,authz
+CWE-863,8. Authorization and access control,llm-guardrail,ai
+CWE-88,5. Injection and parsing families,,
+CWE-89,5. Injection and parsing families,sql-concat,injection
+CWE-90,5. Injection and parsing families,cwe-90-ldap,parser
+CWE-91,5. Injection and parsing families,,
+CWE-915,8. Authorization and access control,mass-assign,logic
+CWE-916,9. Cryptography,,
+CWE-917,5. Injection and parsing families,cwe-917-el,parser
+CWE-918,16. Server-side request and trust,mcp-http,mcp
+CWE-926,"20. Client, endpoint and mobile",,
+CWE-93,5. Injection and parsing families,,
+CWE-94,5. Injection and parsing families,llm-output-exec,ai
+CWE-942,6. Cross-site and browser-side,cwe-942-cors,browser
+CWE-943,5. Injection and parsing families,,
+CWE-97,5. Injection and parsing families,,
+CWE-98,14. File handling,,

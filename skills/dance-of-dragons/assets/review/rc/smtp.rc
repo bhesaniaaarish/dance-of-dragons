@@ -1,0 +1,12 @@
+db_status
+workspace -a FINDING
+use auxiliary/scanner/smtp/smtp_version
+set RHOSTS 127.0.0.1
+set RPORT 2525
+run
+use auxiliary/scanner/smtp/smtp_enum
+set RHOSTS 127.0.0.1
+set RPORT 2525
+set USER_FILE /usr/share/metasploit-framework/data/wordlists/unix_users.txt
+run
+exit

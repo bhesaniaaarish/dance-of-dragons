@@ -1,0 +1,11 @@
+{
+  "_tool": "yargen",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "NOASSERTION",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh yargen -- <command>.",
+  "_install_hint": "See assets/tools/yargen/REFERENCE.md and the upstream README.",
+  "_forbidden": "No publishing of rules derived from client samples without written consent."
+}

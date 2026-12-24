@@ -1,0 +1,11 @@
+{
+  "_tool": "asvs",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "CC-BY-SA-4.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh asvs -- <command>.",
+  "_install_hint": "See assets/tools/asvs/REFERENCE.md and the upstream README.",
+  "_forbidden": "No claiming an ASVS level without evidence against every requirement in it."
+}

@@ -1,0 +1,17 @@
+{
+  "_tool": "kali-mcp",
+  "_transport": "mcp-stdio",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_upstream": "https://github.com/cyberillo/kali-mcp-server",
+  "_install_hint": "Fill command/args from the upstream README (see assets/tools/kali-mcp/REFERENCE.md).",
+  "_forbidden": "No host-network mode, no scanning from an undeclared source address.",
+  "mcpServers": {
+    "kali-mcp": {
+      "command": "<from upstream README>",
+      "args": [],
+      "env": {}
+    }
+  }
+}

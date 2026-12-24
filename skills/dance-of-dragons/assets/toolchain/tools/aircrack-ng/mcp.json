@@ -1,0 +1,11 @@
+{
+  "_tool": "aircrack-ng",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "distro",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh aircrack-ng -- <command>.",
+  "_install_hint": "See assets/tools/aircrack-ng/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. Cracking step of the suite: capture one handshake as evidence, do not recover keys"
+}

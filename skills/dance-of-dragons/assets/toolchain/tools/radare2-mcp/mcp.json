@@ -1,0 +1,17 @@
+{
+  "_tool": "radare2-mcp",
+  "_transport": "mcp-stdio",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_upstream": "https://github.com/radareorg/radare2-mcp",
+  "_install_hint": "Fill command/args from the upstream README (see assets/tools/radare2-mcp/REFERENCE.md).",
+  "_forbidden": "No exploit development, no shellcode authoring, no unpacking of protected third-party code.",
+  "mcpServers": {
+    "radare2-mcp": {
+      "command": "<from upstream README>",
+      "args": [],
+      "env": {}
+    }
+  }
+}

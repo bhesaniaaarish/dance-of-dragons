@@ -1,0 +1,11 @@
+{
+  "_tool": "masscan",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "distro",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh masscan -- <command>.",
+  "_install_hint": "See assets/tools/masscan/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. Unthrottled scanning can saturate links and trip IDS; rate-limit and cap scope"
+}

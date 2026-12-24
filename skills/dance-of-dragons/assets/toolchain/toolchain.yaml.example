@@ -1,0 +1,57 @@
+# Toolchain configuration for one engagement.
+# Copy to toolchain.yaml beside scope.yaml, then: scripts/tool-doctor.sh --strict
+#
+# Nothing here grants scope. Scope lives in scope.yaml and is enforced by scope.py.
+# This file records what you have, what you have waived, and where keys come from.
+
+engagement: ENGAGEMENT_NAME
+operator: "name, role"
+
+# API keys and licence flags are read from the environment, never from this file.
+# Record only the variable name, so the file stays safe to share and commit.
+credentials:
+  shodan-mcp: { env: SHODAN_API_KEY }
+  virustotal-mcp: { env: VT_API_KEY }
+  burp: { env: DOD_BURP_LICENCE, note: "Burp Suite Professional seat" }
+  ida-pro-mcp: { env: DOD_IDA_PRO_MCP_LICENCE, note: "IDA Pro seat" }
+  binary-ninja-mcp: { env: DOD_BINARY_NINJA_MCP_LICENCE, note: "Binary Ninja seat" }
+  artex: { env: DOD_ARTEX_LICENCE, note: "ARTEX deployment approved by the client" }
+
+# Tools you do not have and will not have. All 31 are mandatory; a waiver is how you
+# proceed without one, and it must be complete: tool, reason, approved_by, date, expires.
+waivers:
+  - tool: ida-pro-mcp
+    reason: "client declined to fund an IDA licence; GhidraMCP covers the analysis"
+    approved_by: "A. Bhesania, engagement lead"
+    date: 2026-12-21
+    expires: 2026-03-31
+
+  # 09 MCP for Security has no identified upstream in this build. Either record the
+  # repository below and drop the waiver, or keep the waiver and say so in the report.
+  # - tool: mcp-for-security
+  #   reason: "upstream not identified; not used this engagement"
+  #   approved_by: "A. Bhesania, engagement lead"
+  #   date: 2026-12-21
+  #   expires: 2026-03-31
+
+# Where each tool is allowed to run from. A tool that scans from an undeclared address
+# breaks the client's firewall rules and your own scope statement.
+source_addresses:
+  scanner: "203.0.113.10"
+  lab: "192.0.2.10"
+
+# Per-tool overrides. Defaults come from assets/capability-matrix.csv.
+overrides:
+  metasploit-mcp:
+    gate: G2                       # never raise a gate in this file, only lower it
+    max_impact: "one validated proof of concept, no payload delivery"
+  artex:
+    gate: G2
+    autonomous_actions: "scheduled windows only, per scope.yaml windows"
+  burp:
+    gate: G2
+    max_rps: 5
+
+notes: |
+  Waivers are decisions someone signed. An expired waiver is a missing tool.
+  Any tool run outside scripts/tool-run.sh has no ledger line and cannot be cited.

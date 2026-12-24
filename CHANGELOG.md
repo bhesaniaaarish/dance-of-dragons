@@ -4,6 +4,18 @@ All notable changes to this repository. Format follows Keep a Changelog;
 versions follow Semantic Versioning. Each skill carries the same version as its
 `SKILL.md` frontmatter and this file.
 
+## [2.22.0] - 2026-12-25
+
+### Added
+
+- **`skills/dance-of-dragons/`** — the full package: `defense`, `forge`, `toolchain`
+  (208 tools, capability matrix, pins, per-tool `REFERENCE.md` and `mcp.json`) and
+  `review` (the twelve-role upstream-review pipeline) in one skill, plus the `hunt/`
+  engine (rules, flow, taint, forensics, deviation, fuzz, board) and its references.
+- `tests/structure.py` checks the new skill, skips placeholder paths (`<slug>`, `*.rc`)
+  in the SKILL.md asset check, and allows the placeholder-marker pattern words in the
+  scanner pattern files that match them on purpose.
+
 ## [2.0.0] - 2026-12-21
 
 ### Added

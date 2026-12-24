@@ -1,0 +1,11 @@
+{
+  "_tool": "vuls",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "GPL-3.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh vuls -- <command>.",
+  "_install_hint": "See assets/tools/vuls/REFERENCE.md and the upstream README.",
+  "_forbidden": "No package installation or patching by the tool; findings only."
+}

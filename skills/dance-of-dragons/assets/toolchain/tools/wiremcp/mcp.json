@@ -1,0 +1,17 @@
+{
+  "_tool": "wiremcp",
+  "_transport": "mcp-stdio",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_upstream": "https://github.com/0xKoda/WireMCP",
+  "_install_hint": "Fill command/args from the upstream README (see assets/tools/wiremcp/REFERENCE.md).",
+  "_forbidden": "No decryption of traffic the client cannot authorise, no capture on networks out of scope.",
+  "mcpServers": {
+    "wiremcp": {
+      "command": "<from upstream README>",
+      "args": [],
+      "env": {}
+    }
+  }
+}

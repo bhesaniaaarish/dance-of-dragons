@@ -1,0 +1,17 @@
+{
+  "_tool": "virustotal-mcp",
+  "_transport": "mcp-stdio",
+  "_gate": "G2",
+  "_tier": "api",
+  "_licence": "Apache-2.0",
+  "_upstream": "https://github.com/VirusTotal/virustotal-mcp",
+  "_install_hint": "Fill command/args from the upstream README (see assets/tools/virustotal-mcp/REFERENCE.md).",
+  "_forbidden": "No uploading client binaries to a public service without written consent.",
+  "mcpServers": {
+    "virustotal-mcp": {
+      "command": "<from upstream README>",
+      "args": [],
+      "env": {}
+    }
+  }
+}

@@ -18,7 +18,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILLS = ["dance-of-dragons-defense", "dance-of-dragons-forge"]
+SKILLS = ["dance-of-dragons-defense", "dance-of-dragons-forge", "dance-of-dragons"]
 
 REQUIRED_ROOT = [
     "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
@@ -29,7 +29,20 @@ REQUIRED_ROOT = [
 
 FORBIDDEN_WORDS = ["omni", "FIXME", "XXX", "TODO"]
 FORBIDDEN_RE = re.compile(r"\b(" + "|".join(FORBIDDEN_WORDS) + r")\b", re.I)
-SKIP_FILES = {"tests/structure.py"}
+SKIP_FILES = {
+    "tests/structure.py",
+    # the review/hunt scanners match these words on purpose
+    "skills/dance-of-dragons/scripts/review/vuln-finder.py",
+    "skills/dance-of-dragons/hunt/scripts/rules_managed.py",
+    "skills/dance-of-dragons/hunt/scripts/rules_table.py",
+    "skills/dance-of-dragons/hunt/assets/families.json",
+    "skills/dance-of-dragons/hunt/assets/coverage.csv",
+    "skills/dance-of-dragons/hunt/references/taxonomy.md",
+    "skills/dance-of-dragons/hunt/references/invariants.md",
+    "skills/dance-of-dragons/references/review-06-weakness-taxonomy.md",
+    "skills/dance-of-dragons/references/review-07-expert-panel.md",
+    "skills/dance-of-dragons/references/review-08-invariant-hunting.md",
+}
 SKIP_DIRS = {".git", "__pycache__", ".ruff_cache", "node_modules", "dist", "single-skill"}
 
 errors = []
@@ -174,6 +187,9 @@ def check_skill(name: str) -> None:
 
     for match in re.finditer(r"`(assets/[^`\s]+)`", body):
         target = match.group(1).rstrip(".,")
+        if "<" in target or "*" in target:
+            # a placeholder (assets/.../<slug>/... or .../*.rc), not a file path
+            continue
         checked += 1
         if not os.path.exists(os.path.join(skill_dir, target)):
             fail(f"{name}: SKILL.md names missing {target}")

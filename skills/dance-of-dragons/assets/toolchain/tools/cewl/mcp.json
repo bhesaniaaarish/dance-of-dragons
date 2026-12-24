@@ -1,0 +1,11 @@
+{
+  "_tool": "cewl",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "distro",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh cewl -- <command>.",
+  "_install_hint": "See assets/tools/cewl/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. Password-profiling aid; keep to one demonstration run"
+}

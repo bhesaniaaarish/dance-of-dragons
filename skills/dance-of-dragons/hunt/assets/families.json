@@ -1,0 +1,1638 @@
+[
+{
+"id": "strtol-end-check",
+"regex": "\\bstrto(u?l|ll|ull)\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "strtol/strtoul without an end==val check (empty string accepted)",
+"cwe": "CWE-190",
+"lens": "memory"
+},
+{
+"id": "copy-length",
+"regex": "\\bstrndup\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "wrong length passed to a copy (x - start with start = 0)",
+"cwe": "CWE-787",
+"lens": "memory"
+},
+{
+"id": "s_port-byteorder",
+"regex": "\\bs_port\\b",
+"globs": [
+"*.c",
+"*.h"
+],
+"asks": "byte-order mismatch (getservbyname s_port, network order)",
+"cwe": "CWE-188",
+"lens": "network"
+},
+{
+"id": "case-question",
+"regex": "case\\s+'\\?'",
+"globs": [
+"*.c",
+"*.h"
+],
+"asks": "case '?' -> usage() that exits 0",
+"cwe": null,
+"lens": "logic"
+},
+{
+"id": "fmt-sn-typo",
+"regex": "%[-0-9.*lhz]*[sdux]n\"",
+"globs": [
+"*.c",
+"*.h"
+],
+"asks": "%sn format typo (missing newline escape)",
+"cwe": "CWE-134",
+"lens": "memory"
+},
+{
+"id": "reserve-null-check",
+"regex": "reserve\\s*\\(",
+"globs": [
+"*.c",
+"*.h"
+],
+"asks": "dead NULL check after a result-returning call",
+"cwe": "CWE-476",
+"lens": "memory"
+},
+{
+"id": "atoi-narrow",
+"regex": "\\batoi\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "atoi into a narrow integer, no range check",
+"cwe": "CWE-190",
+"lens": "memory"
+},
+{
+"id": "panic-after-unmarshal",
+"regex": "json\\.Unmarshal",
+"globs": [
+"*.go"
+],
+"asks": "panic(err) after json.Unmarshal",
+"cwe": "CWE-476",
+"lens": "memory"
+},
+{
+"id": "strcpy-fixed-field",
+"regex": "\\bstrcpy\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "strcpy into a fixed-size struct field (IFNAMSIZ, PATH_MAX, ...)",
+"cwe": "CWE-120",
+"lens": "memory"
+},
+{
+"id": "size-minus-one",
+"regex": "size\\(\\)\\s*-\\s*1",
+"globs": [
+"*.cc",
+"*.cpp",
+"*.h",
+"*.go",
+"*.java"
+],
+"asks": "size() - 1 underflow in a loop bound",
+"cwe": "CWE-191",
+"lens": "memory"
+},
+{
+"id": "gets",
+"regex": "\\bgets\\s*\\(",
+"globs": [
+"*.c",
+"*.h"
+],
+"asks": "unbounded gets()",
+"cwe": "CWE-120",
+"lens": "memory"
+},
+{
+"id": "loop-le-bound",
+"regex": "for\\s*\\([^;]*;[^;]*<=\\s*",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "loop bound with <= (off-by-one)",
+"cwe": "CWE-193",
+"lens": "memory"
+},
+{
+"id": "memcpy-call",
+"regex": "\\bmemcpy\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp",
+"*.go",
+"*.rs"
+],
+"asks": "memcpy: check the length on this path",
+"cwe": "CWE-787",
+"lens": "memory"
+},
+{
+"id": "memmove-call",
+"regex": "\\bmemmove\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "memmove: check the length and overlap",
+"cwe": "CWE-787",
+"lens": "memory"
+},
+{
+"id": "sprintf-call",
+"regex": "\\b(v?s?n?printf)\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "printf family: format string or unbounded write",
+"cwe": "CWE-120",
+"lens": "memory"
+},
+{
+"id": "strcat-call",
+"regex": "\\bstrc(at|py|pn)\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "strcat/strcpy/strncpy: bounded?",
+"cwe": "CWE-120",
+"lens": "memory"
+},
+{
+"id": "alloca-call",
+"regex": "\\balloca\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "alloca with a runtime size: stack exhaustion",
+"cwe": "CWE-770",
+"lens": "memory"
+},
+{
+"id": "malloc-multiply",
+"regex": "(malloc|calloc|realloc)\\s*\\([^;]*\\*",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp",
+"*.go"
+],
+"asks": "allocation size from a multiplication: overflow",
+"cwe": "CWE-190",
+"lens": "memory"
+},
+{
+"id": "free-call",
+"regex": "\\bfree\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "free: lifetime, double free, use after free",
+"cwe": "CWE-416",
+"lens": "memory"
+},
+{
+"id": "system-exec",
+"regex": "\\b(system|popen|execl|execlp|execvp|execv)\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp",
+"*.py",
+"*.go"
+],
+"asks": "process spawn: command injection",
+"cwe": "CWE-78",
+"lens": "injection"
+},
+{
+"id": "eval-call",
+"regex": "\\beval\\s*\\(|exec\\s*\\(|new Function\\(",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.rb"
+],
+"asks": "eval/exec: code injection",
+"cwe": "CWE-95",
+"lens": "injection"
+},
+{
+"id": "deser-sink",
+"regex": "pickle\\.loads|yaml\\.load\\(|ObjectInputStream|Marshal\\.load|unserialize\\(",
+"globs": [
+"*.py",
+"*.java",
+"*.rb",
+"*.php"
+],
+"asks": "unsafe deserialisation",
+"cwe": "CWE-502",
+"lens": "injection"
+},
+{
+"id": "sql-concat",
+"regex": "(SELECT|INSERT|UPDATE|DELETE).{0,80}(\\+|\\{.*\\}|%)",
+"globs": [
+"*.py",
+"*.js",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "SQL built by concatenation: injection",
+"cwe": "CWE-89",
+"lens": "injection"
+},
+{
+"id": "weak-crypto",
+"regex": "\\b(md5|sha1|des|rc4|ecb)\\b",
+"globs": [
+"*.py",
+"*.js",
+"*.java",
+"*.go",
+"*.c",
+"*.rb"
+],
+"asks": "weak/obsolete primitive or mode",
+"cwe": "CWE-327",
+"lens": "crypto"
+},
+{
+"id": "weak-rng",
+"regex": "\\b(rand|random)\\s*\\(\\)|Math\\.random|mt_rand",
+"globs": [
+"*.c",
+"*.h",
+"*.py",
+"*.js",
+"*.java",
+"*.php"
+],
+"asks": "non-cryptographic RNG used as a secret source",
+"cwe": "CWE-338",
+"lens": "crypto"
+},
+{
+"id": "hardcoded-secret",
+"regex": "(?i)(password|secret|api[_-]?key|token)\\s*[:=]\\s*[\\\"'][^\\\"']{4,}[\\\"']",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.go",
+"*.rb",
+"*.php",
+"*.yml",
+"*.yaml",
+"*.json",
+"*.ini",
+"*.conf"
+],
+"asks": "hardcoded credential or key",
+"cwe": "CWE-798",
+"lens": "crypto"
+},
+{
+"id": "tls-verify-off",
+"regex": "verify\\s*=\\s*False|InsecureSkipVerify|rejectUnauthorized\\s*:\\s*false|CURLOPT_SSL_VERIFYPEER,\\s*0",
+"globs": [
+"*.py",
+"*.go",
+"*.js",
+"*.ts",
+"*.c",
+"*.h",
+"*.java"
+],
+"asks": "certificate validation disabled",
+"cwe": "CWE-295",
+"lens": "crypto"
+},
+{
+"id": "jwt-weak",
+"regex": "alg.{0,4}none|\\\"none\\\"|verify_signature.{0,4}false",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.go"
+],
+"asks": "JWT signature not verified",
+"cwe": "CWE-347",
+"lens": "identity"
+},
+{
+"id": "authz-check",
+"regex": "\\b(is_admin|isAdmin|role|permission|owner_id|authorize)\\b",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.go",
+"*.rb",
+"*.php"
+],
+"asks": "authorization decision: is it on the server and on every path",
+"cwe": "CWE-862",
+"lens": "authz"
+},
+{
+"id": "tmp-path",
+"regex": "/tmp/[A-Za-z0-9_./-]+",
+"globs": [
+"*.py",
+"*.c",
+"*.h",
+"*.go",
+"*.sh",
+"*.js"
+],
+"asks": "predictable temp path: symlink race",
+"cwe": "CWE-377",
+"lens": "filesystem"
+},
+{
+"id": "open-from-input",
+"regex": "\\b(open|fopen)\\s*\\(",
+"globs": [
+"*.py",
+"*.c",
+"*.h",
+"*.go",
+"*.js",
+"*.php"
+],
+"asks": "file open: does the path come from input",
+"cwe": "CWE-22",
+"lens": "filesystem"
+},
+{
+"id": "unbounded-read",
+"regex": "read\\(\\s*\\)|readline\\(\\)|\\.readlines\\(\\)|getline\\(",
+"globs": [
+"*.py",
+"*.c",
+"*.h",
+"*.go"
+],
+"asks": "unbounded read: memory or time exhaustion",
+"cwe": "CWE-400",
+"lens": "resource"
+},
+{
+"id": "infinite-loop",
+"regex": "while\\s*\\(?\\s*(1|true)\\s*\\)?|for\\s*\\(\\s*;\\s*;\\s*\\)",
+"globs": [
+"*.c",
+"*.h",
+"*.py",
+"*.go",
+"*.js",
+"*.java"
+],
+"asks": "unbounded loop: is there an exit",
+"cwe": "CWE-835",
+"lens": "resource"
+},
+{
+"id": "lock-sleep",
+"regex": "\\b(sleep|usleep|Thread\\.sleep|time\\.sleep)\\s*\\(",
+"globs": [
+"*.c",
+"*.h",
+"*.py",
+"*.go",
+"*.java",
+"*.js"
+],
+"asks": "sleep in a critical path: TOCTOU or timing",
+"cwe": "CWE-367",
+"lens": "concurrency"
+},
+{
+"id": "swallowed-error",
+"regex": "except\\s*:|catch\\s*\\(\\s*\\)|catch\\s*\\{\\s*\\}",
+"globs": [
+"*.py",
+"*.java",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "swallowed exception: fail-open path",
+"cwe": "CWE-390",
+"lens": "logic"
+},
+{
+"id": "debug-default",
+"regex": "(?i)debug\\s*[:=]\\s*true|0\\.0\\.0\\.0|allow_origins\\s*=\\s*\\[?\\s*[\\\"']\\*",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.go",
+"*.yml",
+"*.yaml",
+"*.conf",
+"*.ini",
+"*.properties"
+],
+"asks": "insecure default: debug on, wildcard origin, bind-all",
+"cwe": "CWE-1188",
+"lens": "config"
+},
+{
+"id": "prompt-interp",
+"regex": "(?i)(f\\\"[^\\\"]*\\{.*\\}|system_prompt|instructions?\\s*[:=]\\s*[\\\"'])",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.md"
+],
+"asks": "prompt built by string interpolation: injection surface",
+"cwe": "CWE-1426",
+"lens": "ai"
+},
+{
+"id": "pickle-torch",
+"regex": "pickle\\.load|torch\\.load\\s*\\(|joblib\\.load|np\\.load\\(",
+"globs": [
+"*.py"
+],
+"asks": "model/array deserialisation without weights_only",
+"cwe": "CWE-502",
+"lens": "ai"
+},
+{
+"id": "mcp-subprocess",
+"regex": "(subprocess|Popen|child_process|execSync|spawn)\\s*\\([^)]*(shell\\s*=\\s*True|\\bcmd\\b|args)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "MCP server spawns a process: is the tool argument validated",
+"cwe": "CWE-78",
+"lens": "mcp"
+},
+{
+"id": "mcp-tool-args",
+"regex": "(tool|arguments|params)\\s*[\\[\\.].{0,40}(shell|command|cmd|path|url)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "MCP tool argument reaches a shell, path or URL",
+"cwe": "CWE-20",
+"lens": "mcp"
+},
+{
+"id": "mcp-no-auth",
+"regex": "(mcp|server).{0,60}(no.?auth|allow.?all|0\\.0\\.0\\.0|auth\\s*=\\s*None|verify\\s*=\\s*False)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.json",
+"*.yaml",
+"*.yml"
+],
+"asks": "MCP server without authentication or origin check",
+"cwe": "CWE-306",
+"lens": "mcp"
+},
+{
+"id": "mcp-path-escape",
+"regex": "(os\\.path\\.join|path\\.join|\\.\\.\\/).{0,60}(tool|arg|param|input)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "MCP tool path built from input: traversal",
+"cwe": "CWE-22",
+"lens": "mcp"
+},
+{
+"id": "mcp-http",
+"regex": "(requests\\.|httpx\\.|fetch\\(|axios).{0,80}(url|endpoint|args\\[)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "MCP server fetches a URL from tool input: SSRF",
+"cwe": "CWE-918",
+"lens": "mcp"
+},
+{
+"id": "mcp-config-exec",
+"regex": "\\\"command\\\"\\s*:\\s*\\\"|args\\s*:\\s*\\[",
+"globs": [
+"*.json",
+"*.yaml",
+"*.yml"
+],
+"asks": "MCP config launches a command: check what the client trusts",
+"cwe": "CWE-829",
+"lens": "mcp"
+},
+{
+"id": "mcp-tool-desc-inject",
+"regex": "(description|instructions)\\s*[:=]\\s*[\\\"'][^\\\"']{0,200}(ignore|always|must|do not|before|first)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.json",
+"*.yaml",
+"*.yml"
+],
+"asks": "tool description carries an instruction: tool poisoning",
+"cwe": "CWE-1427",
+"lens": "mcp"
+},
+{
+"id": "mcp-token-passthrough",
+"regex": "(Authorization|Bearer|token).{0,40}(forward|proxy|pass|headers\\[)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "client token forwarded to a third party",
+"cwe": "CWE-522",
+"lens": "mcp"
+},
+{
+"id": "mcp-resource-uri",
+"regex": "resources/read|file://|uri\\s*[:=]\\s*[\\\"'](file|http)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "resource URI read: traversal or SSRF",
+"cwe": "CWE-22",
+"lens": "mcp"
+},
+{
+"id": "mcp-origin",
+"regex": "(Origin|origin|Host).{0,40}(check|validate|allow|whitelist)|Access-Control-Allow-Origin",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "HTTP MCP endpoint origin/host validation",
+"cwe": "CWE-346",
+"lens": "mcp"
+},
+{
+"id": "mcp-sampling",
+"regex": "sampling/createMessage|elicitation|roots/list|tools/list",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "MCP protocol method: check who can invoke it and what it returns",
+"cwe": "CWE-306",
+"lens": "mcp"
+},
+{
+"id": "mcp-prompt-inject",
+"regex": "(prompt|content)\\s*\\+=?\\s*(tool|result|output|resp)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "tool output concatenated into the prompt: indirect injection",
+"cwe": "CWE-1427",
+"lens": "mcp"
+},
+{
+"id": "mcp-unpinned",
+"regex": "npx\\s+-y\\s+[^@\\s]+|uvx\\s+[^@\\s]+|latest",
+"globs": [
+"*.json",
+"*.yaml",
+"*.yml",
+"*.md",
+"*.sh"
+],
+"asks": "MCP server launched unpinned: supply chain",
+"cwe": "CWE-829",
+"lens": "mcp"
+},
+{
+"id": "cwe-79-xss",
+"regex": "innerHTML\\s*=|document\\.write\\(|dangerouslySetInnerHTML|\\|safe|mark_safe|render_template_string",
+"globs": [
+"*.js",
+"*.ts",
+"*.py",
+"*.html",
+"*.php",
+"*.rb"
+],
+"asks": "HTML sink from data: XSS",
+"cwe": "CWE-79",
+"lens": "browser"
+},
+{
+"id": "cwe-611-xxe",
+"regex": "XMLParser\\(|etree\\.parse\\(|DocumentBuilderFactory|resolve_entities|loadXML",
+"globs": [
+"*.py",
+"*.java",
+"*.js",
+"*.php",
+"*.rb"
+],
+"asks": "XML parser: external entity enabled?",
+"cwe": "CWE-611",
+"lens": "parser"
+},
+{
+"id": "cwe-918-ssrf",
+"regex": "(requests|httpx|urllib|fetch|axios|curl)\\.?(get|post|request)?\\(.{0,80}(url|uri|host|endpoint|args)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.java"
+],
+"asks": "URL from input: SSRF",
+"cwe": "CWE-918",
+"lens": "network"
+},
+{
+"id": "cwe-352-csrf",
+"regex": "csrf|CSRF|xsrf|X-XSRF|@csrf",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.html",
+"*.java"
+],
+"asks": "CSRF protection: present on every state change?",
+"cwe": "CWE-352",
+"lens": "browser"
+},
+{
+"id": "cwe-601-redirect",
+"regex": "(redirect|Location|next=).{0,60}(req|request|query|params|url)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "open redirect: user-supplied target",
+"cwe": "CWE-601",
+"lens": "browser"
+},
+{
+"id": "cwe-1333-redos",
+"regex": "\\([^()\\n]*[+*]\\)[+*]",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.go"
+],
+"asks": "regex with nested quantifiers: ReDoS",
+"cwe": "CWE-1333",
+"lens": "resource"
+},
+{
+"id": "cwe-113-crlf",
+"regex": "(header|Location|Set-Cookie).{0,60}(req|request|input|params|query)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "header value from input: CRLF injection",
+"cwe": "CWE-113",
+"lens": "network"
+},
+{
+"id": "cwe-117-log-inject",
+"regex": "(log|logger|logging)\\..{0,60}(req|request|input|user|params)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.go"
+],
+"asks": "user data into a log line: log injection",
+"cwe": "CWE-117",
+"lens": "logging"
+},
+{
+"id": "cwe-1321-proto",
+"regex": "__proto__|prototype\\s*\\[|Object\\.assign\\(\\s*\\{\\s*\\}",
+"globs": [
+"*.js",
+"*.ts"
+],
+"asks": "prototype pollution: merge of untrusted object",
+"cwe": "CWE-1321",
+"lens": "browser"
+},
+{
+"id": "cwe-1336-ssti",
+"regex": "(render_template_string|Template\\(|Handlebars\\.compile|ejs\\.render|\\$\\{.*\\}).{0,60}(req|user|input)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.rb"
+],
+"asks": "template from user input: SSTI",
+"cwe": "CWE-1336",
+"lens": "parser"
+},
+{
+"id": "cwe-917-el",
+"regex": "SpEL|OGNL|MVEL|\\$\\{.*\\}|#\\{.*\\}",
+"globs": [
+"*.java",
+"*.xml",
+"*.jsp"
+],
+"asks": "expression language: injection",
+"cwe": "CWE-917",
+"lens": "parser"
+},
+{
+"id": "cwe-643-xpath",
+"regex": "(xpath|XPathFactory|//.*\\[|selectNodes).{0,60}(req|input|user|concat)",
+"globs": [
+"*.java",
+"*.py",
+"*.js",
+"*.php",
+"*.rb"
+],
+"asks": "XPath built from input: injection",
+"cwe": "CWE-643",
+"lens": "parser"
+},
+{
+"id": "cwe-90-ldap",
+"regex": "(ldap|Ldap|LDAP).{0,60}(search|filter|bind|\\+.*req)",
+"globs": [
+"*.java",
+"*.py",
+"*.js",
+"*.php",
+"*.rb"
+],
+"asks": "LDAP filter built from input",
+"cwe": "CWE-90",
+"lens": "parser"
+},
+{
+"id": "cwe-444-smuggle",
+"regex": "Transfer-Encoding|Content-Length|chunked",
+"globs": [
+"*.py",
+"*.js",
+"*.go",
+"*.java",
+"*.c"
+],
+"asks": "HTTP framing: smuggling desync",
+"cwe": "CWE-444",
+"lens": "network"
+},
+{
+"id": "cwe-942-cors",
+"regex": "Access-Control-Allow-Origin|allow_origins|CORS\\(",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.java"
+],
+"asks": "CORS policy: wildcard or origin reflection",
+"cwe": "CWE-942",
+"lens": "browser"
+},
+{
+"id": "cwe-1021-clickjack",
+"regex": "X-Frame-Options|frame-ancestors|frameAncestors",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.java",
+"*.conf"
+],
+"asks": "clickjacking: frame header set?",
+"cwe": "CWE-1021",
+"lens": "browser"
+},
+{
+"id": "cwe-384-fixation",
+"regex": "session|SessionID|session_id",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "session id: rotation on login, invalidation on logout",
+"cwe": "CWE-384",
+"lens": "identity"
+},
+{
+"id": "cwe-613-session",
+"regex": "(logout|signout|password_change|changePassword)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "logout/password change: is the session invalidated",
+"cwe": "CWE-613",
+"lens": "identity"
+},
+{
+"id": "cwe-307-bruteforce",
+"regex": "(login|signin|authenticate|verify).{0,60}(attempt|retry|lock|limit)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "login path: lockout / rate limit",
+"cwe": "CWE-307",
+"lens": "identity"
+},
+{
+"id": "cwe-204-enum",
+"regex": "(user not found|no such user|invalid password|email exists|already registered)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "distinct auth errors: user enumeration",
+"cwe": "CWE-204",
+"lens": "identity"
+},
+{
+"id": "cwe-319-cleartext",
+"regex": "http://|telnet|ftp://|smtp://|unencrypted",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.java",
+"*.c",
+"*.conf"
+],
+"asks": "cleartext transport for sensitive data",
+"cwe": "CWE-319",
+"lens": "crypto"
+},
+{
+"id": "cwe-311-encrypt",
+"regex": "(encrypt|decrypt|AES|RSA).{0,60}(password|secret|token|key)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.java",
+"*.c"
+],
+"asks": "sensitive data at rest: encrypted?",
+"cwe": "CWE-311",
+"lens": "crypto"
+},
+{
+"id": "cwe-732-perm",
+"regex": "chmod\\s*\\(?\\s*0?7[0-7]{2}|mode\\s*=\\s*0o?7",
+"globs": [
+"*.py",
+"*.js",
+"*.go",
+"*.c",
+"*.sh"
+],
+"asks": "world-writable permission",
+"cwe": "CWE-732",
+"lens": "filesystem"
+},
+{
+"id": "cwe-59-symlink",
+"regex": "(symlink|follow_symlinks|O_NOFOLLOW|realpath|readlink)",
+"globs": [
+"*.py",
+"*.c",
+"*.h",
+"*.go",
+"*.js"
+],
+"asks": "symlink following: path race",
+"cwe": "CWE-59",
+"lens": "filesystem"
+},
+{
+"id": "cwe-276-worldwrite",
+"regex": "0o?777|chmod 777|umask\\s*\\(?\\s*0",
+"globs": [
+"*.py",
+"*.sh",
+"*.go",
+"*.c"
+],
+"asks": "world-writable file or umask 0",
+"cwe": "CWE-276",
+"lens": "filesystem"
+},
+{
+"id": "cwe-209-errmsg",
+"regex": "(error|exception|traceback|strerror|stack).{0,60}(print|return|response|jsonify|send)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "error detail returned to the client",
+"cwe": "CWE-209",
+"lens": "config"
+},
+{
+"id": "cwe-778-logging",
+"regex": "(log|logger|audit|monitor).{0,40}(fail|error|deny|denied|unauthor)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "is the denial logged: detection gap",
+"cwe": "CWE-778",
+"lens": "logging"
+},
+{
+"id": "cwe-636-failopen",
+"regex": "(except|catch|rescue).{0,40}(pass|continue|return\\s+True|return\\s+None)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "exception swallowed: fail-open",
+"cwe": "CWE-636",
+"lens": "logic"
+},
+{
+"id": "cwe-269-privesc",
+"regex": "(setuid|setgid|euid|capability|sudo|privilege)",
+"globs": [
+"*.c",
+"*.h",
+"*.py",
+"*.go",
+"*.sh"
+],
+"asks": "privilege change: dropped after use?",
+"cwe": "CWE-269",
+"lens": "kernel"
+},
+{
+"id": "cwe-250-unauth",
+"regex": "(admin|root|sudo|superuser).{0,60}(token|key|password|default)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.go",
+"*.yml",
+"*.yaml"
+],
+"asks": "excessive privilege or default credential",
+"cwe": "CWE-250",
+"lens": "authz"
+},
+{
+"id": "cwe-200-info",
+"regex": "(debug|verbose|stack|trace|internal).{0,60}(response|output|body|error)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.php",
+"*.java",
+"*.go"
+],
+"asks": "information exposure in output",
+"cwe": "CWE-200",
+"lens": "config"
+},
+{
+"id": "cwe-674-recursion",
+"regex": "(def|function)\\s+[a-zA-Z_][a-zA-Z0-9_]*\\([^)]*\\)\\s*\\{[^}]{0,400}\\1",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.java"
+],
+"asks": "recursion with no depth guard: stack exhaustion",
+"cwe": "CWE-674",
+"lens": "resource"
+},
+{
+"id": "cwe-457-uninit",
+"regex": "(malloc|alloc|new)\\s*\\([^)]*\\)(?!\\s*=)|\\(void\\s*\\*\\)\\s*malloc",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "uninitialised allocation: read before write?",
+"cwe": "CWE-457",
+"lens": "memory"
+},
+{
+"id": "cwe-125-oob-read",
+"regex": "(memcpy|memcmp|memmove)\\s*\\([^)]*,[^)]*,\\s*(len|size|n|count)\\s*\\)",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "memcpy with a variable length: bounds checked?",
+"cwe": "CWE-125",
+"lens": "memory"
+},
+{
+"id": "cwe-121-stack",
+"regex": "char\\s+[a-zA-Z_][a-zA-Z0-9_]*\\s*\\[\\s*\\d+\\s*\\]",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "fixed stack buffer: where does the copy into it come from",
+"cwe": "CWE-121",
+"lens": "memory"
+},
+{
+"id": "cwe-476-null",
+"regex": "(==\\s*NULL|!=\\s*NULL|if\\s*\\(\\s*!\\s*[a-z_]+\\s*\\))",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp"
+],
+"asks": "NULL check: is the value actually nullable here",
+"cwe": "CWE-476",
+"lens": "memory"
+},
+{
+"id": "cwe-400-unbounded",
+"regex": "(while|for)\\s*\\(.{0,40}(recv|read|next|iter|stream)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.java",
+"*.c"
+],
+"asks": "unbounded loop over a stream: resource exhaustion",
+"cwe": "CWE-400",
+"lens": "resource"
+},
+{
+"id": "cwe-362-race",
+"regex": "(threading|Thread|mutex|lock|atomic|race|race_condition)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.java",
+"*.c",
+"*.h"
+],
+"asks": "shared state: is the lock held across the check and the use",
+"cwe": "CWE-362",
+"lens": "concurrency"
+},
+{
+"id": "client-amount",
+"regex": "(req|request|body|params|query)\\.(body\\.)?(price|amount|total|quantity|qty|discount|cost)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "amount/price read from the request: client-supplied total",
+"cwe": "CWE-602",
+"lens": "logic"
+},
+{
+"id": "money-float",
+"regex": "(price|amount|total|balance|cost|fee)\\s*[:=].{0,40}(float\\(|parseFloat|toFixed|\\d+\\.\\d+|\\.to_d|Decimal)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "money in a float: rounding drift",
+"cwe": "CWE-681",
+"lens": "logic"
+},
+{
+"id": "idempotency",
+"regex": "(payment|charge|order|refund|transfer|payout).{0,60}(create|submit|post|process)|Idempotency-Key|idempotency",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "payment/order action: is there an idempotency key",
+"cwe": "CWE-841",
+"lens": "logic"
+},
+{
+"id": "negative-quantity",
+"regex": "(quantity|qty|count|amount).{0,30}(<\\s*0|>\\s*0|max\\(|abs\\()",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "quantity/amount bound check: negative or zero allowed",
+"cwe": "CWE-1284",
+"lens": "logic"
+},
+{
+"id": "discount-stack",
+"regex": "(coupon|discount|promo|voucher).{0,60}(apply|stack|total|percent|%|\\*)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "coupon/discount math: stacking, reuse, or > total",
+"cwe": "CWE-840",
+"lens": "logic"
+},
+{
+"id": "rate-limit-business",
+"regex": "(rate.?limit|throttle|quota|limit).{0,40}(reset|invite|redeem|transfer|redeem|withdraw|signup)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "business action with a rate/quota limit: is it enforced server-side",
+"cwe": "CWE-799",
+"lens": "logic"
+},
+{
+"id": "workflow-transition",
+"regex": "(status|state)\\s*(=|==).{0,40}(pending|active|approved|paid|shipped|verified|complete)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "workflow transition: is the previous state checked atomically",
+"cwe": "CWE-841",
+"lens": "logic"
+},
+{
+"id": "refund-flow",
+"regex": "(refund|chargeback|reversal|credit)\\s*\\(",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "refund/chargeback path: can it run twice or after delivery",
+"cwe": "CWE-840",
+"lens": "logic"
+},
+{
+"id": "expiry-compare",
+"regex": "(expires|expiry|expired|trial_end|valid_until).{0,40}(<=|>=|<|>|datetime|time\\(|Date\\.now)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "expiry comparison: timezone, clock skew, check-before-use",
+"cwe": "CWE-843",
+"lens": "logic"
+},
+{
+"id": "mass-assign",
+"regex": "(Object\\.assign\\(|\\.update\\(|setattr\\(|fill\\(|\\*\\*req|body\\))",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.java",
+"*.php",
+"*.go",
+"*.rb"
+],
+"asks": "request body bound to a model: mass assignment (role/price)",
+"cwe": "CWE-915",
+"lens": "logic"
+},
+{
+"id": "llm-prompt-build",
+"regex": "(system_prompt|SYSTEM_PROMPT|system\\s*=|prompt\\s*\\+=|f\\\"[^\\\"]*\\{.*\\})",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.md",
+"*.yaml",
+"*.yml"
+],
+"asks": "prompt assembled from strings or interpolation: injection surface",
+"cwe": "CWE-1426",
+"lens": "ai"
+},
+{
+"id": "llm-output-exec",
+"regex": "(eval|exec|subprocess|os\\.system|innerHTML|dangerouslySetInnerHTML).{0,60}(llm|model|completion|response|reply|output)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.php"
+],
+"asks": "model output reaches an exec sink: insecure output handling",
+"cwe": "CWE-94",
+"lens": "ai"
+},
+{
+"id": "llm-trust-decision",
+"regex": "(is_admin|allow|permit|authoriz|verify).{0,60}(llm|model|completion|reply|judge)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "authorization delegated to the model",
+"cwe": "CWE-807",
+"lens": "ai"
+},
+{
+"id": "llm-remote-code",
+"regex": "trust_remote_code\\s*=\\s*True|torch\\.load\\(|pickle\\.load|joblib\\.load|AutoModel\\.from_pretrained",
+"globs": [
+"*.py"
+],
+"asks": "model artifact loaded without weights_only / trust_remote_code",
+"cwe": "CWE-502",
+"lens": "ai"
+},
+{
+"id": "llm-tool-loop",
+"regex": "(tool_calls|function_call|tools\\s*=|max_steps|while\\s+.*(tool|step|turn))",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "agent tool loop: check the step cap and the budget",
+"cwe": "CWE-400",
+"lens": "ai"
+},
+{
+"id": "llm-rag",
+"regex": "(vector|embedding|retriever|chroma|faiss|pinecone|qdrant).{0,60}(query|search|add|upsert)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "RAG retrieve/store: untrusted document enters the context",
+"cwe": "CWE-1427",
+"lens": "ai"
+},
+{
+"id": "llm-guardrail",
+"regex": "(guardrail|moderation|filter|policy).{0,40}(if|return|skip|bypass|enabled)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "guardrail check: can a path skip it",
+"cwe": "CWE-863",
+"lens": "ai"
+},
+{
+"id": "llm-api-key",
+"regex": "(openai|anthropic|azure|huggingface|hf)_?(api_?key|token)\\s*[:=]\\s*[\\\"']",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go",
+"*.env",
+"*.yml",
+"*.yaml",
+"*.json",
+"*.md"
+],
+"asks": "model API key hardcoded",
+"cwe": "CWE-798",
+"lens": "ai"
+},
+{
+"id": "llm-log-prompt",
+"regex": "(log|print|logger).{0,40}(prompt|messages|completion|response)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "prompt or completion written to logs: PII/secret leak",
+"cwe": "CWE-532",
+"lens": "ai"
+},
+{
+"id": "llm-memory",
+"regex": "(memory|history|context).{0,40}(append|save|store|persist)",
+"globs": [
+"*.py",
+"*.js",
+"*.ts",
+"*.go"
+],
+"asks": "conversation memory persisted: poisoning or cross-tenant bleed",
+"cwe": "CWE-200",
+"lens": "ai"
+},
+{
+"id": "assign-in-condition",
+"regex": "if\\s*\\(\\s*[A-Za-z_][A-Za-z0-9_.]*\\s*=\\s*[^=]",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp",
+"*.java",
+"*.js"
+],
+"asks": "assignment inside a condition: = where == was meant",
+"cwe": null,
+"lens": "logic"
+},
+{
+"id": "todo-residue",
+"regex": "\\b(TODO|FIXME|XXX|HACK)\\b",
+"globs": [
+"*.c",
+"*.h",
+"*.py",
+"*.go",
+"*.js",
+"*.java",
+"*.ts"
+],
+"asks": "TODO/FIXME residue on a path: check whether the guard was never written",
+"cwe": null,
+"lens": "logic"
+},
+{
+"id": "exit-code-zero",
+"regex": "exit\\s*\\(\\s*0\\s*\\)|return\\s+0\\s*;",
+"globs": [
+"*.c",
+"*.h",
+"*.py",
+"*.go"
+],
+"asks": "success return on an error/usage path: check the branch",
+"cwe": null,
+"lens": "logic"
+},
+{
+"id": "off-by-one-loop",
+"regex": "<\\s*[a-zA-Z_][a-zA-Z0-9_]*\\s*-\\s*1\\b",
+"globs": [
+"*.c",
+"*.h",
+"*.cc",
+"*.cpp",
+"*.py",
+"*.go"
+],
+"asks": "loop bound with n-1: is the last element meant to be skipped",
+"cwe": null,
+"lens": "logic"
+},
+{
+"id": "wrong-format",
+"regex": "%[0-9.]*[a-z]sn|%s\\s*\\\\n|%d.*%s",
+"globs": [
+"*.c",
+"*.h"
+],
+"asks": "format string typo: check the specifier against the argument",
+"cwe": null,
+"lens": "logic"
+},
+{
+"id": "fuzz-harness",
+"regex": "LLVMFuzzerTestOneInput|__AFL_FUZZ_TESTCASE|fuzz_target!|def fuzz\\(",
+"globs": [
+"*.c",
+"*.cc",
+"*.cpp",
+"*.rs",
+"*.py",
+"*.go"
+],
+"asks": "existing fuzz harness: feed it the lead's input",
+"cwe": "CWE-0",
+"lens": "fuzz"
+},
+{
+"id": "fuzz-corpus",
+"regex": "(corpus|seed|crash|oss-fuzz|tests/fuzz|fuzz/)",
+"globs": [
+"*.c",
+"*.cc",
+"*.cpp",
+"*.py",
+"*.rs",
+"*.go",
+"*.md"
+],
+"asks": "fuzz corpus or oss-fuzz entry: reuse its seeds",
+"cwe": null,
+"lens": "fuzz"
+}
+]

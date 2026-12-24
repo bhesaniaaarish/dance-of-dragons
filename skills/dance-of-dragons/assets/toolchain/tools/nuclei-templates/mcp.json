@@ -1,0 +1,11 @@
+{
+  "_tool": "nuclei-templates",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh nuclei-templates -- <command>.",
+  "_install_hint": "See assets/tools/nuclei-templates/REFERENCE.md and the upstream README.",
+  "_forbidden": "Index only. No template that writes files, executes commands or takes a service down."
+}

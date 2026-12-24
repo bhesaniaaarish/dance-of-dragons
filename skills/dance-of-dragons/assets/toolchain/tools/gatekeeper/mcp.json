@@ -1,0 +1,11 @@
+{
+  "_tool": "gatekeeper",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "Apache-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh gatekeeper -- <command>.",
+  "_install_hint": "See assets/tools/gatekeeper/REFERENCE.md and the upstream README.",
+  "_forbidden": "No constraint templates applied without change approval; audit mode first."
+}

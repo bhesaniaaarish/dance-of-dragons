@@ -1,0 +1,11 @@
+{
+  "_tool": "graphql-cop",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh graphql-cop -- <command>.",
+  "_install_hint": "See assets/tools/graphql-cop/REFERENCE.md and the upstream README.",
+  "_forbidden": "No introspection against endpoints outside scope, no query-cost DoS."
+}

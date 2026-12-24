@@ -1,0 +1,9 @@
+# Code profile: source review for a repository you control.
+semgrep-mcp| |semgrep --config auto --sarif --output semgrep.sarif .
+gitleaks| |gitleaks detect --no-banner --report-format json --report-path gitleaks.json
+trufflehog| |trufflehog filesystem . --json > trufflehog.jsonl
+checkov| |checkov -d . --output json --output-file-path checkov.json
+trivy| |trivy fs --scanners vuln,secret,misconfig --format json --output trivy.json .
+syft| |syft dir:. -o spdx-json=syft.json
+grype| |grype sbom:syft.json -o json > grype.json
+security-review| |claude-code-security-review --path .

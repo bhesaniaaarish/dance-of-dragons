@@ -1,0 +1,11 @@
+{
+  "_tool": "checkov",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "Apache-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh checkov -- <command>.",
+  "_install_hint": "See assets/tools/checkov/REFERENCE.md and the upstream README.",
+  "_forbidden": "No applying of templates, no terraform apply, no plan against a live account without approval."
+}

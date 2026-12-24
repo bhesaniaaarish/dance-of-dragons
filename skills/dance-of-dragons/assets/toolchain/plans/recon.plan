@@ -1,0 +1,6 @@
+# Recon profile: passive first, then measured active enumeration. Needs hosts in scope.
+checkdmarc| |checkdmarc %TARGET%
+zonemaster| |zonemaster-cli %TARGET%
+dnstwist| |dnstwist --registered --format json %TARGET% > dnstwist.json
+theharvester| |theHarvester -d %TARGET% -b duckduckgo,crtsh -f theharvester
+nmap|%TARGET%|nmap -sV --top-ports 200 -oX nmap.xml %TARGET%

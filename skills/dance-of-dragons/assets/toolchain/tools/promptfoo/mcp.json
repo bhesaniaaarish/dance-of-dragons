@@ -1,0 +1,11 @@
+{
+  "_tool": "promptfoo",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh promptfoo -- <command>.",
+  "_install_hint": "See assets/tools/promptfoo/REFERENCE.md and the upstream README.",
+  "_forbidden": "No red-team content that produces working harmful artefacts."
+}

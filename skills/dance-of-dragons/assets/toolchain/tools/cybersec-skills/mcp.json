@@ -1,0 +1,11 @@
+{
+  "_tool": "cybersec-skills",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "Apache-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh cybersec-skills -- <command>.",
+  "_install_hint": "See assets/tools/cybersec-skills/REFERENCE.md and the upstream README.",
+  "_forbidden": "No use as a substitute for the engagement's own rules of engagement."
+}

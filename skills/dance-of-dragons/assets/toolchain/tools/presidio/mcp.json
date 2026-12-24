@@ -1,0 +1,11 @@
+{
+  "_tool": "presidio",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh presidio -- <command>.",
+  "_install_hint": "See assets/tools/presidio/REFERENCE.md and the upstream README.",
+  "_forbidden": "No copying of personal data outside the client environment; redact before it leaves."
+}

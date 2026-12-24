@@ -1,0 +1,17 @@
+{
+  "_tool": "burp",
+  "_transport": "mcp-http",
+  "_gate": "G1",
+  "_tier": "licensed",
+  "_licence": "GPL-3.0",
+  "_upstream": "https://github.com/PortSwigger/mcp-server",
+  "_install_hint": "Fill command/args from the upstream README (see assets/tools/burp/REFERENCE.md).",
+  "_forbidden": "No automated attack against in-scope hosts outside the declared windows.",
+  "mcpServers": {
+    "burp": {
+      "command": "<from upstream README>",
+      "args": [],
+      "env": {}
+    }
+  }
+}

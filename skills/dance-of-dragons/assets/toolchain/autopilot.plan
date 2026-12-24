@@ -1,0 +1,16 @@
+# Autopilot plan. One step per line:  slug|targets|command
+# targets is a space-separated list checked against scope.yaml; leave empty for a local tool.
+# Lines starting with # are ignored. Copy to autopilot.plan and edit.
+#
+# Everything below is read-only. Uncomment what the engagement actually needs.
+
+semgrep-mcp| |semgrep --config auto --sarif --output semgrep.sarif .
+gitleaks| |gitleaks detect --no-banner --report-format json --report-path gitleaks.json
+trivy| |trivy fs --scanners vuln,secret,misconfig --format json --output trivy.json .
+checkov| |checkov -d . --output json --output-file-path checkov.json
+syft| |syft dir:. -o spdx-json=syft.json
+zlint| |zlint cert.pem
+checkdmarc| |checkdmarc example.test
+zonemaster| |zonemaster-cli example.test
+nmap|203.0.113.10|nmap -sV --top-ports 100 %TARGET%
+nuclei|app.example.test|nuclei -u https://app.example.test -severity high,critical -jsonl -output nuclei.jsonl

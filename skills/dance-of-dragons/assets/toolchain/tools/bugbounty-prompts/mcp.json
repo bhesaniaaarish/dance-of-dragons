@@ -1,0 +1,11 @@
+{
+  "_tool": "bugbounty-prompts",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh bugbounty-prompts -- <command>.",
+  "_install_hint": "See assets/tools/bugbounty-prompts/REFERENCE.md and the upstream README.",
+  "_forbidden": "No testing of hosts outside the program's published scope."
+}

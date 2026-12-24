@@ -1,0 +1,11 @@
+{
+  "_tool": "yara-rules",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "GPL-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh yara-rules -- <command>.",
+  "_install_hint": "See assets/tools/yara-rules/REFERENCE.md and the upstream README.",
+  "_forbidden": "No signature that targets the client's own software; no rule deployed without a false-positive test."
+}

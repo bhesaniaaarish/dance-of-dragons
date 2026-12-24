@@ -1,0 +1,11 @@
+{
+  "_tool": "complianceascode",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "NOASSERTION",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh complianceascode -- <command>.",
+  "_install_hint": "See assets/tools/complianceascode/REFERENCE.md and the upstream README.",
+  "_forbidden": "No remediation applied in production without change approval and a rollback plan."
+}

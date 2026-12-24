@@ -1,0 +1,11 @@
+{
+  "_tool": "wapiti",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "distro",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh wapiti -- <command>.",
+  "_install_hint": "See assets/tools/wapiti/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. No destructive use outside the agreed impact ceiling."
+}

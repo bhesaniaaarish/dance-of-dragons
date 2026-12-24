@@ -1,0 +1,11 @@
+{
+  "_tool": "wstg",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "CC-BY-SA-4.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh wstg -- <command>.",
+  "_install_hint": "See assets/tools/wstg/REFERENCE.md and the upstream README.",
+  "_forbidden": "No re-licensing; CC-BY-SA-4.0 attribution stays with the material."
+}

@@ -1,0 +1,17 @@
+{
+  "_tool": "ida-pro-mcp",
+  "_transport": "mcp-stdio",
+  "_gate": "G2",
+  "_tier": "licensed",
+  "_licence": "MIT",
+  "_upstream": "https://github.com/mrexodia/ida-pro-mcp",
+  "_install_hint": "Fill command/args from the upstream README (see assets/tools/ida-pro-mcp/REFERENCE.md).",
+  "_forbidden": "No patch generation, no keygen, no licence-bypass work.",
+  "mcpServers": {
+    "ida-pro-mcp": {
+      "command": "<from upstream README>",
+      "args": [],
+      "env": {}
+    }
+  }
+}

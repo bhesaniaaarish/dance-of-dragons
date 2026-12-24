@@ -1,0 +1,11 @@
+{
+  "_tool": "intelowl",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "AGPL-3.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh intelowl -- <command>.",
+  "_install_hint": "See assets/tools/intelowl/REFERENCE.md and the upstream README.",
+  "_forbidden": "No submitting client artefacts to third-party analysers without written consent."
+}

@@ -1,0 +1,5 @@
+# Detection profile: prove the client's rules fire. Read-only, lab or approved window only.
+atomic-red-team| |check-atomic-red-team
+sigma| |sigma list
+hayabusa| |hayabusa csv-timeline -d logs -o hayabusa.csv
+yara-rules| |yara-rules --list

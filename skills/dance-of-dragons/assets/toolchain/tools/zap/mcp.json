@@ -1,0 +1,11 @@
+{
+  "_tool": "zap",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "Apache-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh zap -- <command>.",
+  "_install_hint": "See assets/tools/zap/REFERENCE.md and the upstream README.",
+  "_forbidden": "No DoS payloads, no authentication bypass attempts beyond the agreed test accounts."
+}

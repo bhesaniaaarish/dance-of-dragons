@@ -1,0 +1,4 @@
+db_status
+db_nmap -sV -p- --min-rate 2000 127.0.0.1
+services
+exit

@@ -1,0 +1,11 @@
+{
+  "_tool": "ettercap",
+  "_transport": "cli",
+  "_gate": "G2",
+  "_tier": "core",
+  "_licence": "distro",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh ettercap -- <command>.",
+  "_install_hint": "See assets/tools/ettercap/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. Credential capture via MITM; GUI build is ettercap-graphical"
+}

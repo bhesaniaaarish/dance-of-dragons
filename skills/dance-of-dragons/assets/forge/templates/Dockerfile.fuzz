@@ -1,0 +1,25 @@
+# Pinned fuzzing container. Pin the base image by digest, never by tag:
+# a rebuild with a different compiler is a different fuzzer, and old crash
+# reports stop reproducing.
+FROM debian:12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        clang-16 llvm-16 clang-tools-16 \
+        cmake ninja-build make gdb git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV CC=clang-16 \
+    CXX=clang++-16 \
+    ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:allocator_may_return_null=1:symbolize=1 \
+    UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=0 \
+    MSAN_OPTIONS=halt_on_error=1:exit_code=86 \
+    LC_ALL=C
+
+WORKDIR /src
+COPY . /src
+RUN make fuzz 2>/dev/null || true
+
+# Replay one crash:
+#   docker build -t fuzz:local .
+#   docker run --rm -v "$PWD:/src" fuzz:local ./fuzz/<name> crashes/crash-0001 -runs=1
+CMD ["/bin/bash"]

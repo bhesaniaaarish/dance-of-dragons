@@ -1,0 +1,11 @@
+{
+  "_tool": "theharvester",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "GPL-2.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh theharvester -- <command>.",
+  "_install_hint": "See assets/tools/theharvester/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. No destructive use outside the agreed impact ceiling."
+}

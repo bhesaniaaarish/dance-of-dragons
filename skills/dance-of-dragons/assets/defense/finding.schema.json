@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/dance-of-dragons/finding.schema.json",
+  "title": "Finding",
+  "type": "object",
+  "required": [
+    "id", "title", "asset", "category", "severity", "status",
+    "summary", "impact", "evidence", "remediation", "references", "discovered"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "string", "pattern": "^F-[0-9]{4}$" },
+    "title": { "type": "string", "minLength": 8 },
+    "asset": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 2 },
+    "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+    "status": { "enum": ["open", "fixed", "accepted", "false-positive", "duplicate"] },
+    "summary": { "type": "string", "minLength": 20 },
+    "impact": { "type": "string", "minLength": 20 },
+    "evidence": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Relative paths inside the finding directory. A medium or higher finding needs at least one."
+    },
+    "remediation": { "type": "string", "minLength": 10 },
+    "references": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Framework ids, e.g. iso27001:2022:A.8.5"
+    },
+    "discovered": { "type": "string", "format": "date-time" },
+    "owner": { "type": "string" },
+    "priority": { "enum": ["P0", "P1", "P2", "P3", "P4"] },
+    "cvss": { "type": "string", "pattern": "^CVSS:3\\.[01]/" },
+    "duplicates": { "type": "array", "items": { "type": "string" } },
+    "duplicate_of": { "type": "string" }
+  }
+}

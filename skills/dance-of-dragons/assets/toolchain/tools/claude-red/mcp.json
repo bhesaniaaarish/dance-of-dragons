@@ -1,0 +1,11 @@
+{
+  "_tool": "claude-red",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh claude-red -- <command>.",
+  "_install_hint": "See assets/tools/claude-red/REFERENCE.md and the upstream README.",
+  "_forbidden": "No copying of exploit code into a client deliverable; guidance only."
+}

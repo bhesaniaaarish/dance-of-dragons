@@ -1,0 +1,11 @@
+{
+  "_tool": "cloud-enum",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh cloud-enum -- <command>.",
+  "_install_hint": "See assets/tools/cloud-enum/REFERENCE.md and the upstream README.",
+  "_forbidden": "No downloading of bucket contents; listing evidence only, for client-owned assets."
+}

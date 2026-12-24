@@ -1,0 +1,8 @@
+# Default profile: read-only, safe on any in-scope target. Runs when no profile is named.
+# Format: slug|targets|command   (%TARGET% is replaced with the first target, after scope check)
+
+semgrep-mcp| |semgrep --config auto --sarif --output semgrep.sarif .
+gitleaks| |gitleaks detect --no-banner --report-format json --report-path gitleaks.json
+trivy| |trivy fs --scanners vuln,secret,misconfig --format json --output trivy.json .
+syft| |syft dir:. -o spdx-json=syft.json
+checkov| |checkov -d . --output json --output-file-path checkov.json

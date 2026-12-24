@@ -1,0 +1,6 @@
+# Cloud profile: read-only posture. Needs a read-only role and the account in scope.
+prowler| |prowler aws --output-directory prowler-out --output-formats json-ocsf
+scoutsuite| |scout aws --report-dir scoutsuite-out
+cartography| |cartography --neo4j-uri bolt://localhost:7687
+trivy| |trivy aws --format json --output trivy-aws.json
+checkov| |checkov -d . --framework terraform,cloudformation --output json --output-file-path checkov.json

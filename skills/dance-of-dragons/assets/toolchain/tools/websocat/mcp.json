@@ -1,0 +1,11 @@
+{
+  "_tool": "websocat",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh websocat -- <command>.",
+  "_install_hint": "See assets/tools/websocat/REFERENCE.md and the upstream README.",
+  "_forbidden": "No flooding, no connection exhaustion, no message replay against real users."
+}

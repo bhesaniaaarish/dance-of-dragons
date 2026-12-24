@@ -1,0 +1,7 @@
+db_status
+workspace -a FINDING
+use auxiliary/gather/enum_dns
+set DOMAIN example.test
+set NS 127.0.0.1
+run
+exit

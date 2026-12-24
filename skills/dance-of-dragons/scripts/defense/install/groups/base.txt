@@ -1,0 +1,10 @@
+# kind	name	version	note
+# apt entries track the distribution; pipx entries are pinned exactly.
+apt	python3	dist	required by every script
+apt	python3-yaml	dist	optional: faster scope parsing
+apt	jq	dist	optional: pretty JSON
+apt	curl	dist	optional: fetching documents
+apt	git	dist	optional: provenance recording
+apt	openssl	dist	optional: TLS inspection
+apt	ca-certificates	dist	optional: trust store
+pipx	ruff	0.6.9	lint parity with CI

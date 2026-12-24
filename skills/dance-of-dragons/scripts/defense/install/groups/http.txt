@@ -1,0 +1,4 @@
+# kind	name	version	note
+apt	httpie	dist	manual requests
+pipx	mitmproxy	10.4.2	recording proxy
+apt	ffuf	dist	content discovery, rate limited

@@ -1,0 +1,11 @@
+{
+  "_tool": "scubagear",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "CC0-1.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh scubagear -- <command>.",
+  "_install_hint": "See assets/tools/scubagear/REFERENCE.md and the upstream README.",
+  "_forbidden": "No tenant configuration changes; the tool assesses and reports."
+}

@@ -1,0 +1,54 @@
+name: fuzz
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: smoke (build, lint, replay regression)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq clang
+      - name: Lint the harness
+        run: python3 scripts/harness-lint.py fuzz/*.c fuzz/*.cpp 2>/dev/null || true
+      - name: Build
+        run: make fuzz
+      - name: Seed corpus is clean
+        run: ./fuzz/*_fuzz fuzz/corpus -runs=0 -timeout=10
+      - name: Regression corpus is clean
+        run: ./fuzz/*_fuzz fuzz/regression -runs=0 -timeout=10
+
+  nightly:
+    name: nightly (budgeted)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq clang
+      - uses: actions/cache@v4
+        with:
+          path: fuzz/corpus
+          key: fuzz-corpus-${{ github.ref }}-${{ github.run_id }}
+          restore-keys: fuzz-corpus-${{ github.ref }}-
+      - name: Build
+        run: make fuzz
+      - name: Fuzz
+        continue-on-error: true
+        run: |
+          ./fuzz/*_fuzz fuzz/corpus \
+            -max_total_time=10800 -max_len=65536 -timeout=10 \
+            -artifact_prefix=artifacts/ -print_final_stats=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crashes-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: ignore

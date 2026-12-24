@@ -1,0 +1,4 @@
+# Triage profile: crash and sample triage for artefacts already collected.
+capa| |capa -j sample.bin > capa.json
+loki| |loki --noexec .
+zlint| |zlint cert.pem

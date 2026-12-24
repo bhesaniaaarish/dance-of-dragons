@@ -1,0 +1,11 @@
+{
+  "_tool": "claude-osint",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh claude-osint -- <command>.",
+  "_install_hint": "See assets/tools/claude-osint/REFERENCE.md and the upstream README.",
+  "_forbidden": "No collection against individuals, no credential use, no doxxing."
+}

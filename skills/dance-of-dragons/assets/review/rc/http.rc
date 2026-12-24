@@ -1,0 +1,16 @@
+db_status
+workspace -a FINDING
+use auxiliary/scanner/http/http_version
+set RHOSTS 127.0.0.1
+set RPORT 8080
+set THREADS 1
+run
+use auxiliary/scanner/http/options
+set RHOSTS 127.0.0.1
+set RPORT 8080
+run
+use auxiliary/scanner/http/robots_txt
+set RHOSTS 127.0.0.1
+set RPORT 8080
+run
+exit

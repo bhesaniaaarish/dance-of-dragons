@@ -1,0 +1,11 @@
+{
+  "_tool": "trailofbits-skills",
+  "_transport": "skills",
+  "_gate": "G1",
+  "_tier": "skills",
+  "_licence": "CC-BY-SA-4.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh trailofbits-skills -- <command>.",
+  "_install_hint": "See assets/tools/trailofbits-skills/REFERENCE.md and the upstream README.",
+  "_forbidden": "No relicensing of CC-BY-SA material; attribution stays with the files."
+}

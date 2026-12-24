@@ -1,0 +1,11 @@
+{
+  "_tool": "seclists",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "MIT",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/tool-run.sh seclists -- <command>.",
+  "_install_hint": "See assets/tools/seclists/REFERENCE.md and the upstream README.",
+  "_forbidden": "Contract, law and the engagement's authorisation govern this tool. Inert data package, no attack capability by itself"
+}
