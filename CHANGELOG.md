@@ -15,6 +15,8 @@ versions follow Semantic Versioning. Each skill carries the same version as its
 - `tests/structure.py` checks the new skill, skips placeholder paths (`<slug>`, `*.rc`)
   in the SKILL.md asset check, and allows the placeholder-marker pattern words in the
   scanner pattern files that match them on purpose.
+- README: the full package, its halves (toolchain, review, hunt), the layout and the
+  2.22.0 version badge.
 
 ## [2.0.0] - 2026-12-21
 

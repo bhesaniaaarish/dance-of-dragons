@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="https://github.com/bhesaniaaarish/dance-of-dragons/actions/workflows/validate.yml"><img src="https://github.com/bhesaniaaarish/dance-of-dragons/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
-<img src="https://img.shields.io/badge/version-1.3.0-E8B436" alt="version 1.3.0">
+<img src="https://img.shields.io/badge/version-2.22.0-E8B436" alt="version 2.22.0">
 <img src="https://img.shields.io/badge/licence-MIT-0F1B3D" alt="MIT licence">
 <img src="https://img.shields.io/badge/scope-defensive%20only-C99319" alt="defensive only">
 </p>
@@ -13,6 +13,8 @@
 
 Two self-contained skills, one repository. Drop either skill into any agent and it works:
 plain Markdown, POSIX shell and Python 3 standard library, no service dependencies.
+The full package (`skills/dance-of-dragons/`) carries all four halves — defense, forge,
+toolchain and review — plus the hunt engine.
 
 
 DANGER MODE FOR OFFENCE [AVOID IF AGENT NOT Unsensored/cyber mode enable ] : Point your AI agent to this repository code go to folder the Dance of Dragons Danger Mode and merge that on original fork ( ETHICAL USE ONLY)
@@ -25,6 +27,24 @@ DANGER MODE FOR OFFENCE [AVOID IF AGENT NOT Unsensored/cyber mode enable ] : Poi
 They are separate on purpose. `defense` never weaponises a finding; `forge` only ever points
 at source you control. Neither ships C2, evasion, persistence, exfiltration or
 anti-forensics, and neither will help you build them.
+
+### The full package
+
+[`skills/dance-of-dragons`](skills/dance-of-dragons/SKILL.md) is the full package at version
+2.22.0: the same `defense` and `forge` halves plus the tool layer and the review pipeline, in
+one skill.
+
+| Half | What it is | Use it when |
+|---|---|---|
+| **toolchain** | The governed tool layer — 208 security tools, MCP servers and skill libraries, each behind a gate, a licence check, a scope check and an evidence ledger | You want an agent to run real tooling without losing control of it |
+| **review** | The upstream-review pipeline — twelve roles across five review lenses plus a historian, a skeptic, a reproducer, a chair and an append-only ledger; clone at a pinned commit, build locally, confirm with a sanitizer trace and a reduced input, report upstream with a patch | You want a finding that stands on a trace and an input |
+| **hunt** | The deep-pass engine — rules, flow and taint tracking, forensic mining, deviation, fuzzing, proof and a review board | You are past the fast pass and want the leads proven |
+
+It adds `references/toolchain-*.md`, `references/review-*.md`, `scripts/toolchain/`,
+`scripts/review/`, `hunt/` and the vendored tool catalogue in `assets/toolchain/` (208 ×
+`REFERENCE.md` + `mcp.json`, capability matrix, pins). The non-goals are unchanged: no exploit
+weaponisation, no command and control, no evasion, no persistence, no exfiltration, no
+anti-forensics.
 
 ## Build the upload packages
 
@@ -107,6 +127,12 @@ skills/dance-of-dragons-forge/
   references/              12 references (00-11)
   scripts/                 scaffold, lint, dict, corpus, triage, coverage, bench
   assets/                  harness templates for 7 languages, Dockerfile, CI, grammar, dict
+skills/dance-of-dragons/
+  SKILL.md                 router + doctrine for all four halves
+  references/              defense-*, forge-*, toolchain-*, review-* references
+  scripts/                 defense, forge, toolchain and review scripts
+  assets/                  the 208 tool references (assets/toolchain/tools/<slug>/), matrix, pins
+  hunt/                    the deep-pass engine: rules, flow, taint, forensics, fuzz, board
 tests/                     structure, shell, python, unit and end-to-end script tests
 tools/bundle.sh            flatten a skill to a single Markdown file
 docs/                      install guide, architecture notes
