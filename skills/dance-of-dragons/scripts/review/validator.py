@@ -52,7 +52,7 @@ def validate(msg: str) -> tuple[bool, str]:
     if len(hits) < 2:
         return False, f"only {len(hits)} receipt(s)"
 
-    for cmd, code, nbytes in hits:
+    for cmd, _code, nbytes in hits:
         head = cmd.split()[0] if cmd.split() else ""
         if head not in WHITELIST:
             return False, f"off-whitelist: {cmd}"

@@ -210,7 +210,7 @@ class Source:
             if re.search(r"\b(?:class|interface|enum|record|trait|namespace|object)\s+\w", h) or re.search(r"->\s*$|=>\s*$", h):
                 return None
         d = 0
-        for i, c in enumerate(h):
+        for _i, c in enumerate(h):
             if c == "=" and d == 0:
                 return None
             d += (c == "(") - (c == ")")

@@ -158,7 +158,7 @@ def load_sources(repo, everything):
         if not everything and GENERATED.search(text[:600]):
             acc["generated"].append(rel); continue
         try:
-            s = Source(p, rel, lang, text); s.funcs
+            s = Source(p, rel, lang, text); _ = s.funcs
             src.append(s); acc["read"].append(rel)
         except RecursionError:
             acc["parse-error"].append(rel)
@@ -166,7 +166,8 @@ def load_sources(repo, everything):
 
 
 def fp(rule, rel, fn, text, n=0):
-    return hashlib.sha256(f"{rule}|{rel}|{fn}|{re.sub(r'\s+', '', text)}|{n}".encode()).hexdigest()[:10]
+    norm = re.sub(r'\s+', '', text)
+    return hashlib.sha256(f"{rule}|{rel}|{fn}|{norm}|{n}".encode()).hexdigest()[:10]
 
 
 def weights():
@@ -309,7 +310,8 @@ def reading(sources, leads):
             kinds = [k for k, rx in SINK.items() if rx.search(b)]
             branches = len(re.findall(r"\b(?:if|for|while|case|catch|except|match|goto)\b", b))
             sc = 9 * len(kinds) + min(24, branches) + 18 * bool(INPUT.search(b)) + min(8, b.count("\n") // 25) + 5 * min(3, hit[(s.rel, f.name)])
-            rows.append(dict(key=f"{s.rel}::{f.name}:{hashlib.sha256(re.sub(r'\s+', '', b).encode()).hexdigest()[:8]}", file=s.rel, func=f.name, line=s.line(f.sig_start), end=s.line(f.end),
+            digest = hashlib.sha256(re.sub(r'\s+', '', b).encode()).hexdigest()[:8]
+            rows.append(dict(key=f"{s.rel}::{f.name}:{digest}", file=s.rel, func=f.name, line=s.line(f.sig_start), end=s.line(f.end),
                              score=sc, kinds=kinds, risk="high" if sc >= 45 else "medium" if sc >= 22 else "low"))
     rows.sort(key=lambda r: -r["score"])
     return rows

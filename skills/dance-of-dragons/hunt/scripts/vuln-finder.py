@@ -55,8 +55,8 @@ def imported(paths, repo):
                 t = r.get("tool", {}).get("driver", {}).get("name", "sarif")
                 for x in r.get("results", []):
                     try:
-                        l = x["locations"][0]["physicalLocation"]
-                        rows.append((t, x.get("ruleId", "?"), l["artifactLocation"]["uri"], l.get("region", {}).get("startLine", 1), x["message"].get("text", "")))
+                        loc = x["locations"][0]["physicalLocation"]
+                        rows.append((t, x.get("ruleId", "?"), loc["artifactLocation"]["uri"], loc.get("region", {}).get("startLine", 1), x["message"].get("text", "")))
                     except (KeyError, IndexError):
                         continue
         else:

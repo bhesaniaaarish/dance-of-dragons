@@ -170,7 +170,7 @@ python3 "$HERE/vuln-finder.py" "$TMP/demo" --out "$TMP/out-all" --dracarys --all
 grep -q 'tests/t.c' "$TMP/out-all/leads.md" && ok "--all keeps test paths" || bad "--all did not keep test paths"
 [ -f "$TMP/out/learning.md" ] && ok "learning.md written (--learn)" || bad "learning.md missing"
 grep -q "uncovered CWEs" "$TMP/out/learning.md" && ok "learning.md lists uncovered CWEs" || bad "learning.md gap list missing"
-cd - >/dev/null 2>&1
+cd - >/dev/null 2>&1 || exit 1
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" = "0" ]

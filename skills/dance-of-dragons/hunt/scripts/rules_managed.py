@@ -462,7 +462,7 @@ def _mcppin(src, f, ctx):
         return
     if re.search(r"mcpServers|\"command\"", src.raw):
         for m in re.finditer(r"[\"']([\w@/.-]+@latest|[\w@/.-]+@main|[\w@/.-]+@master)[\"']|\"(?:npx|uvx)\"[^]]*?[\"']-y[\"']", src.raw):
-            seg = src.raw[m.start():m.start() + 120]
+            src.raw[m.start():m.start() + 120]
             if "@latest" in m.group(0) or "@main" in m.group(0) or "@master" in m.group(0):
                 yield m.start(), f"unpinned reference: `{m.group(0)[:40]}`"
 

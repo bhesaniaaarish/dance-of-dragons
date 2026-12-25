@@ -39,7 +39,7 @@ PY
 }
 
 # shellcheck disable=SC2086
-have_pkg() { apt-cache $APT_OPTS policy "$1" 2>/dev/null | grep -q "Candidate: [0-9]"; }
+have_pkg() { grep -q "Candidate: [0-9]" <<< "$(apt-cache $APT_OPTS policy "$1" 2>/dev/null)"; }
 
 list_mode=0; only=()
 for a in "$@"; do

@@ -17,7 +17,7 @@ SAN = [("AddressSanitizer: ([\\w-]+)", "asan"), ("MemorySanitizer: ([\\w-]+)", "
 
 def refuse_remote(cmd):
     """Exit 3 when the command names a remote address or a network client."""
-    for i, a in enumerate(cmd):
+    for _i, a in enumerate(cmd):
         base = a.rsplit("/", 1)[-1]
         u = re.search(r"\b[a-z][a-z0-9+.-]*://(?:[^/@\s]*@)?\[?([^/:\]\s]+)", a)
         ip = re.search(r"(?<![\d.])(\d{1,3}(?:\.\d{1,3}){3})(?![\d.])", a)

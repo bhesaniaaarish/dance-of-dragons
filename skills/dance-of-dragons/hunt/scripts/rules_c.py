@@ -108,7 +108,7 @@ def lit(src, a, b):
 def _copy(src, f, ctx):
     loc = arrays(src, f, ctx)
     s = src.flow
-    for n, o, a, e in calls(s, ["strcpy", "strcat", "stpcpy", "sprintf", "vsprintf", "wcscpy", "wcscat", "lstrcpy"], f.start, f.end):
+    for n, o, a, _e in calls(s, ["strcpy", "strcat", "stpcpy", "sprintf", "vsprintf", "wcscpy", "wcscat", "lstrcpy"], f.start, f.end):
         if len(a) < 2:
             continue
         dst = s[a[0][0]:a[0][1]]
@@ -152,7 +152,7 @@ def _copy(src, f, ctx):
       'void f(void){ char b[16]; scanf("%s", b); }', 'void f(void){ char b[16]; scanf("%15s", b); }')
 def _gets(src, f, ctx):
     s = src.flow
-    for n, o, a, e in calls(s, ["gets", "scanf", "fscanf", "sscanf", "vsscanf"], f.start, f.end):
+    for n, o, a, _e in calls(s, ["gets", "scanf", "fscanf", "sscanf", "vsscanf"], f.start, f.end):
         if n == "gets" and len(a) == 1:
             yield o, "gets() cannot be bounded"; continue
         if n == "gets":
@@ -231,7 +231,7 @@ def _fixedcopy(src, f, ctx):
     s = src.flow
     loc = arrays(src, f, ctx)
     ps = set(re.findall(r"(\w+)\s*(?:,|\)|$)", f.sig[f.sig.find("(") + 1:]))
-    for n, o, a, e in calls(s, ["memcpy", "memmove", "bcopy", "strncpy", "strncat"], f.start, f.end):
+    for n, o, a, _e in calls(s, ["memcpy", "memmove", "bcopy", "strncpy", "strncat"], f.start, f.end):
         if len(a) != 3:
             continue
         d = s[a[1 if n == "bcopy" else 0][0]:a[1 if n == "bcopy" else 0][1]]
@@ -250,7 +250,7 @@ def _readnul(src, f, ctx):
     s = src.flow
     loc = arrays(src, f, ctx)
     for m in re.finditer(r"(\w+)\s*=\s*(?:TEMP_FAILURE_RETRY\s*\(\s*)?(read|recv|recvfrom|readlink|fread|pread)\s*\(", s[f.start:f.end]):
-        o = f.start + m.start(2)
+        f.start + m.start(2)
         a, e = args_at(s, f.start + m.end() - 1)
         if len(a) < 3:
             continue
@@ -362,7 +362,7 @@ def _szp(src, f, ctx):
     s = src.flow
     loc = arrays(src, f, ctx)
     text = f.sig + ";" + s[f.start:f.end]
-    for n, o, a, e in calls(s, ["memset", "memcpy", "memmove", "strncpy", "snprintf", "strlcpy", "strlcat", "fgets", "bzero", "read", "recv"], f.start, f.end):
+    for n, o, a, _e in calls(s, ["memset", "memcpy", "memmove", "strncpy", "snprintf", "strlcpy", "strlcat", "fgets", "bzero", "read", "recv"], f.start, f.end):
         for x in a[1:]:
             m = re.fullmatch(r"\s*sizeof\s*\(?\s*(\w+)\s*\)?\s*", s[x[0]:x[1]])
             if not m:
@@ -431,7 +431,7 @@ def _ign(src, f, ctx):
       'void f(const char*s){ char b[64]; b[0]=0; strncat(b, s, sizeof(b) - strlen(b) - 1); }')
 def _snc(src, f, ctx):
     s = src.flow
-    for n, o, a, e in calls(s, ["strncat"], f.start, f.end):
+    for _n, o, a, _e in calls(s, ["strncat"], f.start, f.end):
         if len(a) == 3:
             d, L = norm(s[a[0][0]:a[0][1]]), norm(s[a[2][0]:a[2][1]])
             if re.fullmatch(r"sizeof\(?" + re.escape(d) + r"\)?", L) or re.fullmatch(r"sizeof\(?" + re.escape(d) + r"\)?-strlen\(" + re.escape(d) + r"\)", L):
@@ -486,7 +486,7 @@ def _after_free(src, f, dbl):
         if re.match(r"(?:if|else|for|while|case|default)\b", pre) or pre.endswith(":"):
             continue
         end = block_end(s, a, f.end)
-        depth, i = 0, a
+        depth, _i = 0, a
         root = v.split("->")[0].split(".")[0]
         for k in re.finditer(r"[{}]|" + word(v) + r"|(?<![\w.>])" + re.escape(root) + r"\s*=(?!=)|\b(?:return|goto|break|continue|exit|abort)\b|\b\w+\s*:(?!:)", s[a:end]):
             t, p = k.group(0), a + k.start()
@@ -614,7 +614,7 @@ def _retloc(src, f, ctx):
     s = src.flow
     if "*" not in f.sig.split("(")[0]:
         return
-    for a, (z, o) in arrays(src, f, ctx).items():
+    for a, (_z, o) in arrays(src, f, ctx).items():
         if "static" in s[stmt_start(s, o):o]:
             continue
         m = re.search(r"\breturn\s+" + a + r"\s*;", s[f.start:f.end])
@@ -695,7 +695,7 @@ def _narrow(src, f, ctx):
 def _mul(src, f, ctx):
     s = src.flow
     ps = set(re.findall(r"(\w+)\s*(?:,|\)|$)", f.sig[f.sig.find("(") + 1:]))
-    for n, o, a, e in calls(s, ["malloc", "alloca", "kmalloc", "xmalloc", "realloc"], f.start, f.end):
+    for n, o, a, _e in calls(s, ["malloc", "alloca", "kmalloc", "xmalloc", "realloc"], f.start, f.end):
         if not a:
             continue
         x = s[a[-1 if n == "realloc" else 0][0]:a[-1 if n == "realloc" else 0][1]]
@@ -772,7 +772,7 @@ def _same(src, f, ctx):
       'int f(char*a,char*b){ if (memcmp(a, b, 16) == 0) return 1; return 0; }')
 def _cp(src, f, ctx):
     s = src.flow
-    for n, o, a, e in calls(s, ["memcmp", "strncmp", "strncasecmp", "memcpy", "memset", "read", "write", "recv", "malloc"], f.start, f.end):
+    for n, o, a, _e in calls(s, ["memcmp", "strncmp", "strncasecmp", "memcpy", "memset", "read", "write", "recv", "malloc"], f.start, f.end):
         if a and re.search(r"(?:==|!=|<|>)\s*(?:0|NULL|-1)\s*$", s[a[-1][0]:a[-1][1]]):
             yield o, f"comparison inside the last argument of {n}"
 
@@ -782,7 +782,7 @@ def _cp(src, f, ctx):
       'void f(char*p){ memset(p, sizeof(int), 0); }', 'void f(char*p){ memset(p, 0, sizeof(int)); }')
 def _ms(src, f, ctx):
     s = src.flow
-    for n, o, a, e in calls(s, ["memset"], f.start, f.end):
+    for _n, o, a, _e in calls(s, ["memset"], f.start, f.end):
         if len(a) == 3 and norm(s[a[2][0]:a[2][1]]) == "0" and norm(s[a[1][0]:a[1][1]]) not in ("0", "'\\0'"):
             yield o, "memset length is 0"
 
@@ -805,7 +805,7 @@ def _szm(src, f, ctx):
       'int f(char*p){ return isspace(*p); }', 'int f(char*p){ return isspace((unsigned char)*p); }')
 def _ct(src, f, ctx):
     s = src.flow
-    for n, o, a, e in calls(s, ["isalpha", "isdigit", "isspace", "isalnum", "isupper", "islower", "isprint", "ispunct", "isxdigit", "toupper", "tolower"], f.start, f.end):
+    for n, o, a, _e in calls(s, ["isalpha", "isdigit", "isspace", "isalnum", "isupper", "islower", "isprint", "ispunct", "isxdigit", "toupper", "tolower"], f.start, f.end):
         x = s[a[0][0]:a[0][1]].strip() if a else ""
         m = re.fullmatch(r"\*\s*(\w+)(?:\+\+)?|(\w+)\s*\[[^\]]*\]", x)
         v = m and (m.group(1) or m.group(2))
@@ -820,7 +820,7 @@ def _ct(src, f, ctx):
 def _fmt(src, f, ctx):
     s = src.flow
     P = {"printf": 0, "fprintf": 1, "sprintf": 1, "snprintf": 2, "syslog": 1, "err": 1, "errx": 1, "warn": 0, "warnx": 0, "dprintf": 1, "asprintf": 1}
-    for n, o, a, e in calls(s, list(P), f.start, f.end):
+    for n, o, a, _e in calls(s, list(P), f.start, f.end):
         i = P[n]
         if len(a) != i + 1:
             continue
@@ -861,7 +861,7 @@ def _use(src, f, ctx):
       'void f(void){ system("ls /tmp"); }')
 def _sys(src, f, ctx):
     s = src.flow
-    for n, o, a, e in calls(s, ["system", "popen", "wordexp"], f.start, f.end):
+    for n, o, a, _e in calls(s, ["system", "popen", "wordexp"], f.start, f.end):
         if a and lit(src, *a[0]) is None and s[a[0][0]:a[0][1]].strip() not in ("NULL", "0"):
             yield o, f"{n}({s[a[0][0]:a[0][1]].strip()[:50]})"
 
@@ -885,7 +885,7 @@ def _toctou(src, f, ctx):
       "Use mkstemp or O_CREAT|O_EXCL in a private directory.",
       'void f(void){ char *n = tmpnam(0); fopen(n, "w"); }', 'void f(void){ char n[] = "/tmp/xXXXXXX"; int d = mkstemp(n); (void)d; }')
 def _tmp(src, f, ctx):
-    for n, o, a, e in calls(src.flow, ["tmpnam", "tempnam", "mktemp"], f.start, f.end):
+    for n, o, _a, _e in calls(src.flow, ["tmpnam", "tempnam", "mktemp"], f.start, f.end):
         yield o, f"{n}()"
 
 
@@ -927,7 +927,7 @@ def _lock(src, f, ctx):
       'int f(const char*mac,const char*expected_mac){ return CRYPTO_memcmp(mac, expected_mac, 32) == 0; }')
 def _tim(src, f, ctx):
     s = src.flow
-    for n, o, a, e in calls(s, ["memcmp", "strcmp", "strncmp", "bcmp"], f.start, f.end):
+    for n, o, a, _e in calls(s, ["memcmp", "strcmp", "strncmp", "bcmp"], f.start, f.end):
         x = " ".join(s[p:q] for p, q in a[:2])
         if re.search(r"(?i)\b\w*(?:hmac|_mac|mac_|digest|signature|passw|secret|token|auth_?tag)\w*\b", x) and not re.search(r"(?i)mac_?addr|mac_?os|token_?(?:type|name)|digest_?name|_name\b|macro", x) \
                 and not any(lit(src, *y) is not None or re.fullmatch(r"\s*&?[A-Z][A-Z0-9_]+\s*", s[y[0]:y[1]]) for y in a[:2]):
@@ -939,7 +939,7 @@ def _tim(src, f, ctx):
       'void f(char*session_key){ session_key[0] = rand(); }', 'void f(char*session_key){ getrandom(session_key, 16, 0); }')
 def _rand(src, f, ctx):
     s = src.flow
-    for n, o, a, e in calls(s, ["rand", "random", "rand_r", "lrand48", "drand48"], f.start, f.end):
+    for n, o, _a, e in calls(s, ["rand", "random", "rand_r", "lrand48", "drand48"], f.start, f.end):
         st = s[stmt_start(s, o):e]
         if re.search(r"(?i)key|token|nonce|salt|secret|passw|session|cookie|\biv\b|otp|challenge", st + " " + f.name):
             yield o, f"{n}() for a security value in `{f.name}`"

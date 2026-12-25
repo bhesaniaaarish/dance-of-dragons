@@ -165,7 +165,7 @@ def cmd_failalloc(a, cmd):
         print("no working C compiler"); return 3
     found = {}
     for k in range(1, a.max + 1):
-        env = dict(os.environ, LD_PRELOAD=so, FAIL_AT=str(k))
+        dict(os.environ, LD_PRELOAD=so, FAIL_AT=str(k))
         try:
             r = subprocess.run(["env", "LD_PRELOAD=" + so, "FAIL_AT=" + str(k)] + cmd if not isolated(["x"])[:-1] else isolated(["env", "LD_PRELOAD=" + so, "FAIL_AT=" + str(k)] + cmd),
                                capture_output=True, timeout=a.timeout)

@@ -39,10 +39,10 @@ def binary(p):
     re_ = shutil.which("readelf") or shutil.which("llvm-readelf")
     if not re_: return [("?", p, "readelf is not installed")]
     o = lambda *a: subprocess.run([re_, *a, p], capture_output=True, text=True, errors="replace").stdout  # noqa: E731
-    h, l, d, s = o("-hW"), o("-lW"), o("-dW"), o("-sW")
+    h, lw, d, s = o("-hW"), o("-lW"), o("-dW"), o("-sW")
     if "ELF" not in h: return [("?", p, "not an ELF file")]
-    t = [("position independent", "DYN" in h), ("non-executable stack", bool(re.search(r"GNU_STACK.*RW\s", l))), ("RELRO", "GNU_RELRO" in l), ("immediate binding", bool(re.search(r"BIND_NOW|FLAGS.*NOW", d))),
-         ("stack canary", "__stack_chk_fail" in s), ("fortified libc calls", bool(re.search(r"__\w+_chk\b", s.replace("__stack_chk_fail", "")))), ("no RPATH or RUNPATH", not re.search(r"R(?:UN)?PATH", d)), ("no writable and executable segment", not re.search(r"LOAD.*RWE", l))]
+    t = [("position independent", "DYN" in h), ("non-executable stack", bool(re.search(r"GNU_STACK.*RW\s", lw))), ("RELRO", "GNU_RELRO" in lw), ("immediate binding", bool(re.search(r"BIND_NOW|FLAGS.*NOW", d))),
+         ("stack canary", "__stack_chk_fail" in s), ("fortified libc calls", bool(re.search(r"__\w+_chk\b", s.replace("__stack_chk_fail", "")))), ("no RPATH or RUNPATH", not re.search(r"R(?:UN)?PATH", d)), ("no writable and executable segment", not re.search(r"LOAD.*RWE", lw))]
     return [("ok" if v else "GAP", p, k) for k, v in t]
 
 

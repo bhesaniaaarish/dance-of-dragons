@@ -35,7 +35,7 @@ def parse(raw):
         if x.get("Status") in ("Deprecated", "Obsolete"): continue
         langs = [y.get("Name") or y.get("Class") for y in x.iter(ns + "Language")]
         tech = [y.get("Class") or y.get("Name") for y in x.iter(ns + "Technology")]
-        w["CWE-" + x.get("ID")] = dict(name=x.get("Name"), level=x.get("Abstraction"), langs=[l for l in langs if l], tech=[t for t in tech if t], desc=re.sub(r"\s+", " ", (x.findtext(ns + "Description") or ""))[:240])
+        w["CWE-" + x.get("ID")] = dict(name=x.get("Name"), level=x.get("Abstraction"), langs=[v for v in langs if v], tech=[t for t in tech if t], desc=re.sub(r"\s+", " ", (x.findtext(ns + "Description") or ""))[:240])
     return dict(version=root.get("Version"), date=root.get("Date"), weaknesses=w)
 
 

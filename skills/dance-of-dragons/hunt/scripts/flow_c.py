@@ -212,7 +212,7 @@ class Tracker:
         if key in self.seen or self.steps > 4_000_000: return None
         self.seen.add(key)
         st = {}
-        for i, p in enumerate(self.params(f)):
+        for _i, p in enumerate(self.params(f)):
             st[p[0]] = V(ptr=p[1], elem=p[2], narrow=p[3])
             if facts and p[0] in facts: st[p[0]].update(facts[p[0]])
         for x, v in (facts or {}).items():
@@ -275,7 +275,7 @@ class Tracker:
                         v.pop("null", None); v.pop("freed", None); v.pop("unset", None)
             elif k == "if":
                 a, b = it[1]; c = s.flow[a:b]; n = norm(c)
-                if TRUE.match(n): 
+                if TRUE.match(n):
                     z = self.walk(s, [it[2]], st, maybe, via, depth, ret)
                     if z: return z
                     continue
@@ -322,7 +322,7 @@ class Tracker:
 
     def span(self, it):
         if it is None: return 0, 0
-        if it[0] == "b": 
+        if it[0] == "b":
             r = [self.span(x) for x in it[1]]
         elif it[0] in ("s", "label"): return it[1], it[2]
         elif it[0] == "if": r = [it[1], self.span(it[2]), self.span(it[3])]
@@ -383,7 +383,7 @@ class Tracker:
             if (m and m.group(2) in st) or (e and (e.group(1) or e.group(4)) in st):
                 name = m.group(2) if m else e.group(1) or e.group(4)
                 nonnull = (not m.group(1)) if m else (e.group(2) or e.group(3)) == "!="
-                if whole: 
+                if whole:
                     st[name].pop("maybe_null", None); st[name].pop("null", None); continue
                 if nonnull == truth: st[name].pop("null", None); st[name].pop("maybe_null", None)
                 elif st[name].ptr: st[name]["null"] = "tested"; st[name].pop("maybe_null", None)
@@ -569,7 +569,7 @@ class Tracker:
             n, p = key(r[a:b]), ps[k][0]
             if n in ("NULL", "nullptr"): facts[p] = V(null="argument"); continue
             byref = n.startswith("&"); n = n.lstrip("&")
-            if not re.fullmatch(PATH, n): 
+            if not re.fullmatch(PATH, n):
                 z = self.num(n, st)
                 if z is not None and re.search(r"\d", n): facts[p] = V(val=z)
                 continue
@@ -690,7 +690,7 @@ class Tracker:
                 v = st.get(x)
                 if v is None: continue
                 if v.freed and c not in self.fn: self.hit("flow-use-after-free", s, o, f"`{x}` passed to {c} after release at line {v.freed}", 72, maybe or v.some, via); v.pop("freed")
-                if v.unset and not x.startswith("&") and (c in derefs or c not in self.fn and not c.isupper() and not re.search(r"(?i)foreach|init|set|get|read|for_each", c) and not v.ptr is None and c in ("printf", "printIntLine", "printLongLine", "printDoubleLine", "printLongLongLine")): self.hit("flow-uninit", s, o, f"`{x}` read by {c} before it is set", 62, maybe, via); v.pop("unset")
+                if v.unset and not x.startswith("&") and (c in derefs or c not in self.fn and not c.isupper() and not re.search(r"(?i)foreach|init|set|get|read|for_each", c) and v.ptr is not None and c in ("printf", "printIntLine", "printLongLine", "printDoubleLine", "printLongLongLine")): self.hit("flow-uninit", s, o, f"`{x}` read by {c} before it is set", 62, maybe, via); v.pop("unset")
                 if c in derefs and i < (2 if c not in ("fgets", "fread", "fwrite") else 4):
                     if v.null and v.null != "tested": self.hit("flow-null", s, o, f"`{x}` is NULL (line {v.null}) when {c} uses it", 74, maybe or v.some, via); v.pop("null")
                     elif v.maybe_null: self.hit("flow-unchecked-result", s, o, f"`{x}` from line {v.maybe_null} used by {c} with no NULL test", 48, maybe or v.some, via); v.pop("maybe_null")

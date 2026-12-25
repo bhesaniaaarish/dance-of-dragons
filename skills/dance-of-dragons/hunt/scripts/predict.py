@@ -48,7 +48,7 @@ def signals(rows, now):
 
 def score(sig, static):
     """Weighted sum of ranks, so that no signal dominates through its scale."""
-    names = [x for x in static if x in sig] or list(static)
+    [x for x in static if x in sig] or list(static)
     out = collections.Counter()
     cols = dict(churn=(2.0, lambda x: sig[x]["churn"] if x in sig else 0), fixes=(3.0, lambda x: sig[x]["fixes"] if x in sig else 0), authors=(1.0, lambda x: len(sig[x]["authors"]) if x in sig else 0),
                 size=(2.0, lambda x: static[x]["branches"]), inputs=(1.5, lambda x: static[x]["inputs"]), untested=(0.5, lambda x: static[x]["untested"]))

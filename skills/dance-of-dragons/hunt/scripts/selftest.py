@@ -128,7 +128,7 @@ def main():
     json.dump(lr, open(tmp + "/l.json", "w")); ok(run(VF, "learn", "--file", tmp + "/l.json").returncode == 0, "a rule with working examples is learned")
     json.dump(dict(lr, id="learned-bad", good=lr["bad"]), open(tmp + "/l2.json", "w")); ok(run(VF, "learn", "--file", tmp + "/l2.json").returncode == 1, "a rule that fires on its fixed example is rejected")
     open(os.path.join(repo, "b.py"), "w").write("def f():\n    dangerous_call(1)\n"); run(VF, "scan", repo); ok(any(q["rule"] == "learned-demo" for q in E.jload(repo + "-hunt/leads.json", {}).get("leads", [])), "the learned rule fires on the next scan")
-    pg = tmp + "/page.md"; h2 = dict(os.environ, DOD_HOME=tmp + "/home2"); two = lambda *a: subprocess.run([sys.executable, VF, *a], capture_output=True, text=True, env=h2)
+    pg = tmp + "/page.md"; h2 = dict(os.environ, DOD_HOME=tmp + "/home2"); two = lambda *a: subprocess.run([sys.executable, VF, *a], capture_output=True, text=True, env=h2)  # noqa: E731
     ok(run(VF, "learn", "--export", pg).returncode == 0 and "````json" in open(pg).read(), "learning is written as a page")
     ok(two("learn", "--import", pg).returncode == 0 and E.jload(tmp + "/home2/learned-rules.json", []) == E.jload(tmp + "/home/learned-rules.json", None) and E.jload(tmp + "/home2/rule-stats.json", 1) == E.jload(tmp + "/home/rule-stats.json", {}), "a fresh machine gets the same learning back from the page")
     two("learn", "--export", tmp + "/again.md"); ok(open(tmp + "/again.md").read() == open(pg).read(), "a second round trip changes nothing")

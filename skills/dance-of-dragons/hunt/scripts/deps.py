@@ -38,7 +38,7 @@ def inventory(repo):
             for k, v in (d.get("packages") or {}).items():
                 if "node_modules/" in k: add("npm", v.get("name") or k.split("node_modules/")[-1], v.get("version"), rel)
             if "packages" not in d:
-                def walk(x):
+                def walk(x, rel=rel):
                     for n, v in (x or {}).items(): add("npm", n, v.get("version"), rel); walk(v.get("dependencies"))
                 walk(d.get("dependencies"))
         elif b == "yarn.lock":
@@ -60,7 +60,7 @@ def inventory(repo):
             pr = dict(re.findall(r"<([\w.-]+)>([^<>$]+)</\1>", t))
             for m in re.finditer(r"<dependency>\s*(.*?)</dependency>", t, re.S):
                 g, a, v = (re.search(rf"<{k}>\s*([^<]+?)\s*</{k}>", m.group(1)) for k in ("groupId", "artifactId", "version"))
-                if g and a and v: add("Maven", f"{g.group(1)}:{a.group(1)}", re.sub(r"\$\{([^}]+)\}", lambda q: pr.get(q.group(1), ""), v.group(1)), rel)
+                if g and a and v: add("Maven", f"{g.group(1)}:{a.group(1)}", re.sub(r"\$\{([^}]+)\}", lambda q, pr=pr: pr.get(q.group(1), ""), v.group(1)), rel)
     return out
 
 

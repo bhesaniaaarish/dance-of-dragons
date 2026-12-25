@@ -17,6 +17,9 @@ versions follow Semantic Versioning. Each skill carries the same version as its
   scanner pattern files that match them on purpose.
 - README: the full package, its halves (toolchain, review, hunt), the layout and the
   2.22.0 version badge.
+- CI: the two Python 3.9-invalid f-strings in `hunt/scripts/engine.py`, the remaining
+  ruff findings in the hunt and review scanners, and two shellcheck warnings are fixed;
+  `pyproject.toml` ignores E701/E702 for the compact one-line scanners.
 
 ## [2.0.0] - 2026-12-21
 
