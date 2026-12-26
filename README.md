@@ -11,10 +11,12 @@
 
 **Author:** Aarish Bhesania · **Whitepaper:** [Markdown](docs/whitepaper.md) · [PDF](docs/whitepaper.pdf)
 
-Two self-contained skills, one repository. Drop either skill into any agent and it works:
+Three self-contained parts, one repository, super-army edition. Drop any part into any
+agent and it works, or integrate the whole package via skill, MCP, CLI or prompt:
 plain Markdown, POSIX shell and Python 3 standard library, no service dependencies.
-The full package (`skills/dance-of-dragons/`) carries all four halves — defense, forge,
-toolchain and review — plus the hunt engine.
+The full package (`skills/dance-of-dragons/`) carries defense, forge, toolchain and
+review, plus the hunt engine, 39-class taxonomy matrix, prediction intelligence,
+208 governed tools, MCP server, and DRACARYS and forensic modes.
 
 
 DANGER MODE FOR OFFENCE [AVOID IF AGENT NOT Unsensored/cyber mode enable ] : Point your AI agent to this repository code go to folder the Dance of Dragons Danger Mode and merge that on original fork ( ETHICAL USE ONLY)
@@ -128,7 +130,7 @@ skills/dance-of-dragons-forge/
   scripts/                 scaffold, lint, dict, corpus, triage, coverage, bench
   assets/                  harness templates for 7 languages, Dockerfile, CI, grammar, dict
 skills/dance-of-dragons/
-  SKILL.md                 router + doctrine for all four halves
+  SKILL.md                 router + doctrine for all parts and modes
   references/              defense-*, forge-*, toolchain-*, review-* references
   scripts/                 defense, forge, toolchain and review scripts
   assets/                  the 208 tool references (assets/toolchain/tools/<slug>/), matrix, pins

@@ -1,6 +1,6 @@
 <p align="right"><img src="../assets/brand-v2/logo-128.png" width="56" alt="Dance of Dragons"></p>
 
-# Installing either skill in any agent
+# Installing any part in any agent
 
 A skill here is a directory with a `SKILL.md` at its root. `SKILL.md` carries YAML
 frontmatter (`name`, `description`, `license`, `version`) and a body that acts as a router:
@@ -139,7 +139,7 @@ on the first failure.
 | `nmap`, `jq`, `tcpdump` | inventory, telemetry | optional, detected at runtime |
 | PyYAML | `scope.py` | optional; a built-in parser is used when absent |
 
-Nothing in either skill phones home, and no script requires network access except the
+Nothing in any part phones home, and no script requires network access except the
 optional installer.
 
 ## Super-army enhancement (2026-12-26)

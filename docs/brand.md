@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/brand-v2/logo-512.png" width="260" alt="Dance of Dragons emblem"></p>
+<p align="right"><img src="../assets/brand-v2/logo-512.png" width="128" alt="Dance of Dragons emblem"></p>
 
 # Brand
 
 ## Emblem
 
-Two winged dragons, one black and one green, face each other inside a gold ring on black. The pair stands for the two skills, defense and forge, working on one target; the golden spark between them is the asset both protect.
+Two winged dragons, one black and one green, face each other inside a gold ring on black. The pair stands for the super-army parts, defense, forge, toolchain and review, working on one target; the golden spark between them is the asset they protect.
 
 | File | Size | Use |
 |---|---|---|

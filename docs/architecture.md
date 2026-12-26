@@ -2,9 +2,9 @@
 
 # Architecture
 
-## Two skills, one shape
+## Three parts, one shape
 
-Both skills follow the same contract so that an agent which learns one can drive the other:
+All three parts (defense/forge, toolchain, review/hunt) follow the same contract so that an agent which learns one can drive the others:
 
 ```
 SKILL.md          frontmatter, doctrine, router table, contract, definition of done
