@@ -27,6 +27,18 @@ class PackagedSelftests(unittest.TestCase):
         )
         self.assertIn(expect, result.stdout)
 
+    def test_defense(self):
+        self.check(
+            ["bash", os.path.join(PKG, "scripts/defense/selftest.sh")],
+            "36 passed, 0 failed",
+        )
+
+    def test_forge(self):
+        self.check(
+            ["bash", os.path.join(PKG, "scripts/forge/selftest.sh")],
+            "27 passed, 0 failed",
+        )
+
     def test_toolchain(self):
         self.check(
             ["bash", os.path.join(PKG, "scripts/toolchain/selftest.sh")],

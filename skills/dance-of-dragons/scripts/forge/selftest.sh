@@ -51,7 +51,7 @@ python3 "$SCRIPTS_DIR/harness-lint.py" "$TMP/good.c" --quiet >/dev/null 2>&1
 expect_rc 0 $? "clean harness passes"
 python3 "$SCRIPTS_DIR/harness-lint.py" "$TMP/bad.c" --quiet >/dev/null 2>&1
 expect_rc 1 $? "flawed harness fails"
-COUNT="$(python3 python3 "$SCRIPTS_DIR/harness-lint.py" "$TMP/bad.c" --json 2>/dev/null \
+COUNT="$(python3 "$SCRIPTS_DIR/harness-lint.py" "$TMP/bad.c" --json 2>/dev/null \
   | python3 -c 'import json,sys;print(len(json.load(sys.stdin)["findings"]))')"
 if [ "${COUNT:-0}" -ge 3 ]; then ok "bad harness reports $COUNT findings"; else bad "lint found only $COUNT issues"; fi
 

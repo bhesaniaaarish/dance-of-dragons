@@ -147,7 +147,7 @@ python3 "$SCRIPTS_DIR/dedupe.py" --dir "$EVIDENCE_DIR/findings" --check >/dev/nu
 expect_rc 0 $? "no duplicates remain"
 
 step "6. scoring"
-SCORE="$(python3 python3 "$SCRIPTS_DIR/score.py" --vector 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H' 2>/dev/null)"
+SCORE="$(python3 "$SCRIPTS_DIR/score.py" --vector 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H' 2>/dev/null)"
 case "$SCORE" in
   *'"base_score": 9.8'*) ok "CVSS vector scores 9.8" ;;
   *) bad "CVSS scoring wrong: $SCORE" ;;
