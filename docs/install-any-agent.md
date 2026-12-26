@@ -35,7 +35,7 @@ Build them with `tools/pack.sh`. One archive per skill, no wrapping folder:
 
 ```
 dance-of-dragons.zip            <- the combined package, 91 files
-├── SKILL.md                    <- one router, both halves, at the archive root
+├── SKILL.md                    <- one router, all parts, at the archive root
 ├── references/                 <- defense-00..12.md, forge-00..11.md
 ├── scripts/defense/            <- 17 files, executable
 ├── scripts/forge/              <- 11 files, executable
@@ -55,7 +55,7 @@ dance-of-dragons-defense.zip
 
 | Target | Upload | Notes |
 |---|---|---|
-| Indus / Sarvam skill upload | `dance-of-dragons.zip` | one archive, one `SKILL.md` at the root, both halves inside |
+| Indus / Sarvam skill upload | `dance-of-dragons.zip` | one archive, one `SKILL.md` at the root, all parts inside |
 | Any one-skill-per-archive host | `dance-of-dragons.zip` | same archive; the router picks the half from the task |
 | Host that wants one skill per upload, separately | `<skill>.zip` | the defense and forge zips, uploaded individually |
 | Claude Code, Cursor, Codex | `<skill>.zip`, unzip into the skills dir | or copy the folder directly |

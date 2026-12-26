@@ -172,7 +172,7 @@ Each skill is plain Markdown, POSIX shell and the Python 3 standard library, wit
 | Cursor, Codex CLI, Gemini CLI, Windsurf, Cline, Roo | append the bundle to the host's instruction file |
 | MCP-only hosts | serve the folder from a filesystem MCP server |
 
-`tools/pack.sh --check` builds one upload archive per skill with `SKILL.md` at the archive root, a combined archive with both halves, single-file bundles and a checksum file.
+`tools/pack.sh --check` builds one upload archive per skill with `SKILL.md` at the archive root, a combined archive with all parts, single-file bundles and a checksum file.
 
 ## 7. Verification
 
