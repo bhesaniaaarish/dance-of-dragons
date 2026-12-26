@@ -82,13 +82,13 @@ esac
 
 DROPPED="$(lab_count)"
 if telemetry_running; then
-  "$SCRIPTS_DIR/telemetry.sh" stop || warn "telemetry stop reported a problem"
+  bash "$SCRIPTS_DIR/telemetry.sh" stop || warn "telemetry stop reported a problem"
 fi
 if [ "$DROPPED" -gt 0 ]; then
   for f in "$EVIDENCE_DIR"/lab/state/*.json; do
     [ -e "$f" ] || continue
     NAME="$(json_get "$f" name 2>/dev/null || true)"
-    [ -n "$NAME" ] && "$SCRIPTS_DIR/lab.sh" drop "$NAME" || true
+    [ -n "$NAME" ] && bash "$SCRIPTS_DIR/lab.sh" drop "$NAME" || true
   done
 fi
 # Only this engagement's scratch: dod-<engagement>-*, never another engagement's dod-*
@@ -97,7 +97,7 @@ find "${TMPDIR:-/tmp}" -maxdepth 1 -name "$PURGE_GLOB" -mtime +0 -exec rm -rf {}
 action cleanup.apply "telemetry=stopped" "lab=cleared"
 
 if [ ! -f "$EVIDENCE_DIR/MANIFEST.sha256" ]; then
-  "$SCRIPTS_DIR/evidence.sh" hash || warn "hashing failed"
+  bash "$SCRIPTS_DIR/evidence.sh" hash || warn "hashing failed"
 fi
 
 REPORT="$EVIDENCE_DIR/teardown-report.md"

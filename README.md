@@ -44,7 +44,7 @@ What it does:
 - MCP server (`mcp/server.py`, stdio, standard library only): super_army_plan,
   completeness_gate, prediction_queue, taxonomy, dracarys_checklist,
   forensic_checklist, finding_note_template, for any MCP agent.
-- Self-tests: hunt 278, defense 36, forge 27, toolchain 35, all passing.
+- Self-tests: hunt 278, defense 36, forge 27, toolchain 28, all passing.
 - Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army",
   "dracarys", "forensic mode".
 
@@ -60,12 +60,15 @@ Install routes, pick one:
    your agent skills path.
 2. Folder skill: `git clone https://github.com/bhesaniaaarish/dance-of-dragons.git`
    then copy `skills/dance-of-dragons/` into the agent skills directory.
+   Scripts run through their interpreter (`bash script.sh`, `python3 script.py`)
+   so a fresh clone works without the executable bit; `chmod +x` on the
+   scripts is optional for direct invocation.
 3. MCP: `claude mcp add dance-of-dragons -- python3 /path/to/dance-of-dragons/mcp/server.py`
    or generic stdio config with command `python3`, args `["/path/to/dance-of-dragons/mcp/server.py"]`.
    Verify: `printf '%s\n%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | python3 mcp/server.py`
 4. CLI: run scripts directly, each has `--help`. Defense: `scripts/doctor.sh`,
    `scripts/scope-init.sh`, `scripts/scope.py validate`. Forge: `scripts/doctor.sh`,
-   `scripts/forge-init.sh`. Gate: `super-army-gate.py MATRIX.csv`.
+   `scripts/forge-init.sh`. Gate: `python3 skills/dance-of-dragons/hunt/scripts/super-army-gate.py skills/dance-of-dragons/hunt/assets/super-army-matrix.csv`.
 5. Prompt: paste the master preamble and role prompts from
    the super-army protocol in [`docs/super-army.md`](docs/super-army.md) into any agent.
 
@@ -95,7 +98,7 @@ Step-by-step run:
 Outputs: findings pack, evidence ledger with hashes, matrix with coverage,
 prediction queue, noise report, forensic timeline, patch and regression test.
 
-Self-tests: hunt 278, defense 36, forge 27, toolchain 35, all passing.
+Self-tests: hunt 278, defense 36, forge 27, toolchain 28, all passing.
 
 
 | Skill | What it is | Use it when |
@@ -261,7 +264,7 @@ MIT. See [`LICENSE`](LICENSE).
 | [Architecture](docs/architecture.md) | the shared skill shape, data flows, failure modes the design assumes |
 | [Install in any agent](docs/install-any-agent.md) | per-agent table, upload packages, single-file bundles |
 | [Brand](docs/brand.md) | logo files, colours, type and usage |
-| [Design: Opaline 2](docs/design-opaline.md) | palette, glass components, typography, banners, diagrams, whitepaper PDF |
+| [Design: Opaline 3](docs/design-opaline.md) | palette, glass components, typography, banners, diagrams, whitepaper PDF |
 | [Security policy](SECURITY.md) | responsible use, the boundary, legal note |
 | [Contributing](CONTRIBUTING.md) | how to propose changes |
 | [Changelog](CHANGELOG.md) | release history |
@@ -286,7 +289,7 @@ Dance of Dragons now runs a super-army protocol by default on "find 0 day" and "
 
 Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army", "dracarys", "forensic mode".
 
-Self-test results, 2026-12-26: review selftest 278 passed, 0 failed; defense 36 passed; forge 27 passed; toolchain 35 passed. Gate on a blank matrix: INCOMPLETE, 39 cells unchecked, non-zero exit, as designed.
+Self-test results, 2026-12-26: review selftest 278 passed, 0 failed; defense 36 passed; forge 27 passed; toolchain 28 passed. Gate on a blank matrix: INCOMPLETE, 39 cells unchecked, non-zero exit, as designed.
 
 Full detail: [docs/super-army.md](docs/super-army.md), and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
 
