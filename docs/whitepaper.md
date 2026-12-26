@@ -11,7 +11,24 @@ A branded PDF edition sits beside this file: [`whitepaper.pdf`](whitepaper.pdf).
 
 ## Abstract
 
-AI agents can now run shell commands, read cloud configuration and write code for hours without a person at the keyboard. Security work is where that autonomy is most useful and most dangerous: the same agent that can inventory an estate can also step outside it, and the same agent that can write a fuzz harness can also chase a crash into an exploit. Dance of Dragons answers with three self-contained parts, super-army edition, that any agent can load via skill, MCP, CLI or prompt, with a 39-class taxonomy matrix, prediction intelligence, 208 governed tools, and DRACARYS and forensic modes. `dance-of-dragons-defense` turns an authorised security assessment into a scoped, reversible, logged and verifiable procedure. `dance-of-dragons-forge` builds deterministic, sanitizer-instrumented fuzzing harnesses for code the operator owns. Both enforce their limits in code rather than in prose: a command that touches a target refuses to run until the scope file validates, and a lab change refuses to run until rollback has been proven. The result is an assessment a third party can verify from the evidence directory alone, without rerunning anything.
+Dance of Dragons, super-army edition, by Aarish Bhesania, is a defensive security
+review harness for AI agents working on code the operator owns or is authorised
+to test. Three self-contained parts carry defense (scoped, reversible,
+evidence-grade assessment), forge (deterministic sanitizer-instrumented fuzzing),
+toolchain (208 governed tools behind gates, licence and scope checks and an
+evidence ledger) and review (upstream-review role army: coordinator, reviewers
+A to E, Historian, Skeptic, Reproducer, Chair, Scribe, Reporter), plus a hunt
+engine with rules, taint tracking and forensic mining. The super-army protocol
+runs 10 fronts against a 39-class taxonomy matrix with a completeness gate,
+prediction intelligence ranks likely weakness locations before audit, DRACARYS
+mode fires a second wave when a run finds zero, and noise and forensic modes
+process rejected leads, scanner output and evidence with chain of custody. Any
+agent can integrate via skill folder, MCP server, CLI or plain prompt; plain
+Markdown, POSIX shell and Python 3 standard library, no service dependencies.
+Limits are enforced in code: scope must validate before a target command runs,
+rollback must be proven before a lab change, and a finding stands only with a
+local reproduction, raw output and file:line evidence. Self-tests: hunt 278,
+defense 36, forge 27, toolchain 35, all passing.
 
 ## 1. The problem
 
@@ -29,7 +46,7 @@ Instructions alone do not fix any of these. An agent reading "stay in scope" sti
 
 ## 2. Design principle: the harness contract
 
-Both skills share one definition. A harness makes a surface **exercisable, observable, reversible and safe**, and it has seven properties:
+All parts share one definition. A harness makes a surface **exercisable, observable, reversible and safe**, and it has seven properties:
 
 | Property | Defense | Forge |
 |---|---|---|

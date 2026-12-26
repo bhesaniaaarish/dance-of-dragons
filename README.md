@@ -11,15 +11,43 @@
 
 **Author:** Aarish Bhesania · **Whitepaper:** [Markdown](docs/whitepaper.md) · [PDF](docs/whitepaper.pdf)
 
-Three self-contained parts, one repository, super-army edition. Drop any part into any
-agent and it works, or integrate the whole package via skill, MCP, CLI or prompt:
+## About
+
+Dance of Dragons, super-army edition, by Aarish Bhesania, is a defensive security
+review harness for AI agents. It finds, proves and helps fix weaknesses in code you
+own or are authorised to test, locally, with evidence a third party can verify.
+
+Three self-contained parts, one repository. Drop any part into any agent and it
+works, or integrate the whole package via skill, MCP server, CLI or plain prompt:
 plain Markdown, POSIX shell and Python 3 standard library, no service dependencies.
-The full package (`skills/dance-of-dragons/`) carries defense, forge, toolchain and
-review, plus the hunt engine, 39-class taxonomy matrix, prediction intelligence,
-208 governed tools, MCP server, and DRACARYS and forensic modes.
 
+What it does:
+- Defense: scoped, reversible, evidence-grade security assessment. Scope enforced
+  in code, rollback proven before change, hashed evidence, clean teardown.
+- Forge: deterministic, sanitizer-instrumented fuzzing harnesses for your own code,
+  with corpus, dictionary, triage and CI.
+- Toolchain: 208 governed security tools, MCP servers and skill libraries, each
+  behind a gate, licence check, scope check and evidence ledger. 24 bundled
+  digest-verified.
+- Review: upstream-review role army. Coordinator, reviewers A to E, Historian,
+  Skeptic, Reproducer, Chair, Scribe, Reporter. Pinned commit, local build,
+  sanitizer trace, reduced input, patch and regression test.
+- Hunt engine: rules, taint tracking, forensic mining, deviation, fuzzing, proof,
+  review board.
+- Super-army protocol: 10 fronts by attack surface, 39-class taxonomy matrix,
+  completeness gate, prediction intelligence ranking likely weakness first,
+  all languages, all devices and platforms.
+- Modes: DRACARYS second wave when a run finds zero, noise forensics on rejected
+  leads and scanner output, forensic mode with timeline, preservation and custody.
+- MCP server (`mcp/server.py`, stdio, standard library only): super_army_plan,
+  completeness_gate, prediction_queue, taxonomy, dracarys_checklist,
+  forensic_checklist, finding_note_template, for any MCP agent.
+- Self-tests: hunt 278, defense 36, forge 27, toolchain 35, all passing.
+- Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army",
+  "dracarys", "forensic mode".
 
-DANGER MODE FOR OFFENCE [AVOID IF AGENT NOT Unsensored/cyber mode enable ] : Point your AI agent to this repository code go to folder the Dance of Dragons Danger Mode and merge that on original fork ( ETHICAL USE ONLY)
+Defensive only, authorised work only. No exploit weaponisation, command and
+control, evasion, persistence, exfiltration or anti-forensics.
 
 | Skill | What it is | Use it when |
 |---|---|---|
@@ -33,10 +61,10 @@ anti-forensics, and neither will help you build them.
 ### The full package
 
 [`skills/dance-of-dragons`](skills/dance-of-dragons/SKILL.md) is the full package at version
-2.22.0: the same `defense` and `forge` halves plus the tool layer and the review pipeline, in
-one skill.
+2.22.0: defense and forge plus the tool layer, review pipeline, hunt engine, prediction
+engine and MCP server, in one package.
 
-| Half | What it is | Use it when |
+| Part | What it is | Use it when |
 |---|---|---|
 | **toolchain** | The governed tool layer — 208 security tools, MCP servers and skill libraries, each behind a gate, a licence check, a scope check and an evidence ledger | You want an agent to run real tooling without losing control of it |
 | **review** | The upstream-review pipeline — twelve roles across five review lenses plus a historian, a skeptic, a reproducer, a chair and an append-only ledger; clone at a pinned commit, build locally, confirm with a sanitizer trace and a reduced input, report upstream with a patch | You want a finding that stands on a trace and an input |
@@ -56,7 +84,7 @@ tools/pack.sh --check      # builds dist/ and verifies every archive
 
 | Artefact | Use |
 |---|---|
-| `dist/dance-of-dragons.zip` | **one zip, both halves**, single `SKILL.md` at the archive root — the upload for Indus and any one-skill-per-archive host |
+| `dist/dance-of-dragons.zip` | **one zip, all parts**, single `SKILL.md` at the archive root — the upload for Indus and any one-skill-per-archive host |
 | `dist/dance-of-dragons-defense.zip` | the defense skill alone, `SKILL.md` at the archive root |
 | `dist/dance-of-dragons-forge.zip` | same, for the forge skill |
 | `dist/dance-of-dragons-<version>.zip` | the whole repository, for `git init` or a fresh clone |
