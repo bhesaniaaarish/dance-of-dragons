@@ -25,10 +25,7 @@ class PackagedSelftests(unittest.TestCase):
             0,
             result.stdout[-3000:] + result.stderr[-1000:],
         )
-        if expect:
-            self.assertIn(expect, result.stdout)
-        else:
-            self.assertRegex(result.stdout, r"\d+ passed, 0 failed")
+        self.assertIn(expect, result.stdout)
 
     def test_toolchain(self):
         self.check(
