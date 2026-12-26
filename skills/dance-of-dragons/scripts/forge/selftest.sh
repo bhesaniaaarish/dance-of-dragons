@@ -22,7 +22,7 @@ expect_rc() {
 }
 
 step "1. doctor"
-"$SCRIPTS_DIR/doctor.sh" --quiet >/dev/null 2>&1
+bash "$SCRIPTS_DIR/doctor.sh" --quiet >/dev/null 2>&1
 RC=$?
 if [ "$RC" -le 1 ]; then ok "doctor runs (rc=$RC)"; else bad "doctor failed to run (rc=$RC)"; fi
 
@@ -51,12 +51,12 @@ python3 "$SCRIPTS_DIR/harness-lint.py" "$TMP/good.c" --quiet >/dev/null 2>&1
 expect_rc 0 $? "clean harness passes"
 python3 "$SCRIPTS_DIR/harness-lint.py" "$TMP/bad.c" --quiet >/dev/null 2>&1
 expect_rc 1 $? "flawed harness fails"
-COUNT="$(python3 "$SCRIPTS_DIR/harness-lint.py" "$TMP/bad.c" --json 2>/dev/null \
+COUNT="$(python3 python3 "$SCRIPTS_DIR/harness-lint.py" "$TMP/bad.c" --json 2>/dev/null \
   | python3 -c 'import json,sys;print(len(json.load(sys.stdin)["findings"]))')"
 if [ "${COUNT:-0}" -ge 3 ]; then ok "bad harness reports $COUNT findings"; else bad "lint found only $COUNT issues"; fi
 
 step "3. scaffold"
-OUT_DIR="$TMP/fuzz" "$SCRIPTS_DIR/forge-init.sh" c parse_thing "$TMP/good.c" >/dev/null 2>&1
+OUT_DIR="$TMP/fuzz" bash "$SCRIPTS_DIR/forge-init.sh" c parse_thing "$TMP/good.c" >/dev/null 2>&1
 expect_rc 0 $? "forge-init scaffolds"
 for f in "$TMP/fuzz/parse_thing_fuzz.c" "$TMP/fuzz/parse_thing.dict" "$TMP/fuzz/ANALYSIS.md" \
          "$TMP/fuzz/README.md" "$TMP/fuzz/Dockerfile.fuzz" "$TMP/fuzz/env.sh"; do
@@ -65,7 +65,7 @@ done
 [ -d "$TMP/fuzz/corpus" ] && ok "corpus directory" || bad "corpus directory missing"
 python3 "$SCRIPTS_DIR/harness-lint.py" "$TMP/fuzz/parse_thing_fuzz.c" --quiet >/dev/null 2>&1
 expect_rc 0 $? "scaffolded harness lints clean"
-OUT_DIR="$TMP/fuzz" "$SCRIPTS_DIR/forge-init.sh" c parse_thing "$TMP/good.c" >/dev/null 2>&1
+OUT_DIR="$TMP/fuzz" bash "$SCRIPTS_DIR/forge-init.sh" c parse_thing "$TMP/good.c" >/dev/null 2>&1
 expect_rc 1 $? "scaffold refuses to overwrite"
 
 step "4. dictionary"
@@ -123,7 +123,7 @@ GROUP_COUNT="$(grep -c '"group":' "$TMP/triage.json")"
 [ "$GROUP_COUNT" = "2" ] && ok "3 crashes grouped into 2 bugs" || bad "expected 2 groups, got $GROUP_COUNT"
 
 step "8. benchmark"
-"$SCRIPTS_DIR/bench.sh" --runs 2 --max-variance 200 -- python3 -c 'print("ok")' >/dev/null 2>&1
+bash "$SCRIPTS_DIR/bench.sh" --runs 2 --max-variance 200 -- python3 -c 'print("ok")' >/dev/null 2>&1
 expect_rc 0 $? "bench reports a stable run"
 
 step "9. coverage gate"
@@ -135,9 +135,9 @@ DA:3,0
 DA:4,0
 end_of_record
 LCOV
-"$SCRIPTS_DIR/cov-report.sh" --lcov "$TMP/cov.info" --threshold 40 >/dev/null 2>&1
+bash "$SCRIPTS_DIR/cov-report.sh" --lcov "$TMP/cov.info" --threshold 40 >/dev/null 2>&1
 expect_rc 0 $? "coverage above threshold passes"
-"$SCRIPTS_DIR/cov-report.sh" --lcov "$TMP/cov.info" --threshold 80 >/dev/null 2>&1
+bash "$SCRIPTS_DIR/cov-report.sh" --lcov "$TMP/cov.info" --threshold 80 >/dev/null 2>&1
 expect_rc 1 $? "coverage below threshold fails"
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"

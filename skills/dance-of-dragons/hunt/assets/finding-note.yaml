@@ -1,0 +1,80 @@
+# Dance of Dragons Part 3: Finding Note Template
+# Author: Aarish Bhesania
+# Scope: Authorised local review only. One finding per file. Copy, fill every
+# required field, pin the revision, and keep the test runnable from repo root.
+#
+# VALIDATION RULES (reject the note if any rule fails):
+#   R1 Required, non-empty: id, repo, sha, lens, file, line, function, flow,
+#      breaks_at, what_goes_wrong, impact, test, reachability, enabling,
+#      siblings, evidence_refs, status. No null, empty, or placeholder values.
+#   R2 sha: full pinned commit SHA of the reviewed tree (40 hex for SHA-1,
+#      64 hex for SHA-256). Reject branch names, tags alone, "HEAD", short SHA.
+#   R3 lens: exactly one of A | B | C | D | E | H | front.
+#   R4 file: repo-relative path that exists at sha. Reject absolute paths,
+#      ".." escapes, and generated/vendored paths unless that is the subject.
+#   R5 line: positive integer, 1-based, within file length at sha, and the
+#      cited line is not blank, not only a comment, and not only a brace.
+#      Reject missing, zero, negative, non-integer, out-of-range, blank line.
+#   R6 flow: ordered list, minimum 2 hops, entry to sink in execution order.
+#      Each hop has file, line, symbol (all required, same rules as R4/R5;
+#      symbol is the enclosing function/method or named construct).
+#      First hop is the entry point; last hop is where it breaks (breaks_at
+#      must match the last hop file/line). Reject <2 hops, unordered hops,
+#      hops without file/line/symbol, and a flow that is prose only.
+#   R7 breaks_at: exact file:line:symbol of the invariant failure. Required.
+#      Reject vague locations ("in parser", "somewhere in handler").
+#   R8 test: exact, runnable command (single command line, run from repo
+#      root at sha, no placeholders). Must state expected result in
+#      test_expected. Reject missing test, prose instead of a command,
+#      non-runnable test (missing binary/fixture, unresolved <...>/ $VAR,
+#      network access, destructive commands, "run the tests" with no target).
+#      A test that cannot fail on the unfixed code and pass after the fix
+#      (or the inverse for a reproducer) is not evidence; mark inconclusive.
+#   R9 reachability: DEFAULT | NON-DEFAULT. NON-DEFAULT requires enabling
+#      to name the exact flag/config/build option and its default value.
+#      DEFAULT requires enabling: "none (default path)".
+#   R10 siblings: list every sibling site checked (same pattern elsewhere),
+#       each with file, line, verdict (affected | not-affected | unchecked).
+#       Use [] only with siblings_note stating the search that found none.
+#       Reject silent omission; unchecked siblings block confirmed status.
+#   R11 evidence_refs: at least one ref (ledger evidence id, artefact path
+#       with SHA-256, or log excerpt location). Reject bare claims.
+#   R12 status: open | challenged | testing | confirmed | not-a-bug |
+#       stalled | inconclusive. Transitions are recorded in the ledger as
+#       new rows; never edit history to change a past status.
+#   R13 No secrets, credentials, personal data, or third-party target data
+#       in any field. Local, authorised material only.
+
+id: "F-0000"                      # Stable, unique. Never reuse after closure.
+repo: ""                          # Repo name or repo-relative identifier.
+sha: ""                           # Pinned full commit SHA reviewed.
+lens: ""                          # A | B | C | D | E | H | front
+file: ""                          # Repo-relative path of the primary site.
+line: 0                           # 1-based line at sha; non-blank (R5).
+function: ""                      # Enclosing function/method at file:line.
+
+flow:                             # Ordered hops, entry to sink, minimum 2.
+  - file: ""                      # Hop 1: entry point.
+    line: 0
+    symbol: ""
+    note: ""                      # What crosses this hop (value/state/control).
+  - file: ""                      # Hop 2: sink / break point (add hops as needed).
+    line: 0
+    symbol: ""
+    note: ""
+
+breaks_at: ""                     # "path:line:symbol", equals last flow hop.
+what_goes_wrong: ""               # Invariant violated, in one or two sentences.
+impact: ""                        # Concrete effect if reached; no severity inflation.
+
+test: ""                          # Exact runnable command from repo root.
+test_expected: ""                 # Expected output/exit code, before and after fix.
+
+reachability: ""                  # DEFAULT | NON-DEFAULT
+enabling: ""                      # "none (default path)" or exact flag/config + default.
+
+siblings: []                      # [{file, line, verdict}] or [] with note below.
+siblings_note: ""                 # Search performed if siblings is empty.
+
+evidence_refs: []                 # Ledger evidence ids / artefact path+sha256.
+status: "open"                    # See R12. Ledger is the source of truth.

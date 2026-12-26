@@ -1,0 +1,4 @@
+entry_point,trust_level,taxonomy_classes_checked,status,evidence_ref
+example: POST /login,unauthenticated,authn-fail-open;timing-lockout;unbounded-collections,unchecked,
+example: peer message handler,member,gossip-discovery;echo-amplification;stream-limits,unchecked,
+example: config update,admin,config-admission;empty-zero-overflow;parser-differential,unchecked,

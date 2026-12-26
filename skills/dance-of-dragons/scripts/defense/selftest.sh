@@ -31,11 +31,11 @@ export SCOPE_FILE="$TMP/scope.yaml"
 export ENGAGEMENT="selftest"
 
 step "1. doctor"
-"$SCRIPTS_DIR/doctor.sh" --quiet >/dev/null 2>&1
+bash "$SCRIPTS_DIR/doctor.sh" --quiet >/dev/null 2>&1
 expect_rc 0 $? "required tooling present"
 
 step "2. scope lifecycle"
-"$SCRIPTS_DIR/scope-init.sh" acme selftest >/dev/null 2>&1
+bash "$SCRIPTS_DIR/scope-init.sh" acme selftest >/dev/null 2>&1
 expect_rc 0 $? "scope-init writes a scope file"
 [ -f "$SCOPE_FILE" ] && ok "scope file exists" || bad "scope file missing"
 
@@ -106,38 +106,38 @@ python3 "$SCRIPTS_DIR/scope.py" --scope "$TMP/deny-cidr.yaml" validate >/dev/nul
 expect_rc 11 $? "bad deny cidr is rejected"
 
 step "3. guard"
-"$SCRIPTS_DIR/scope-guard.sh" check api.example.test >/dev/null 2>&1
+bash "$SCRIPTS_DIR/scope-guard.sh" check api.example.test >/dev/null 2>&1
 expect_rc 0 $? "guard check allows"
-"$SCRIPTS_DIR/scope-guard.sh" check out-of-scope.test >/dev/null 2>&1
+bash "$SCRIPTS_DIR/scope-guard.sh" check out-of-scope.test >/dev/null 2>&1
 expect_rc 10 $? "guard check denies"
-SCOPE_TARGETS="out-of-scope.test" "$SCRIPTS_DIR/scope-guard.sh" exec -- true >/dev/null 2>&1
+SCOPE_TARGETS="out-of-scope.test" bash "$SCRIPTS_DIR/scope-guard.sh" exec -- true >/dev/null 2>&1
 expect_rc 10 $? "guard exec refuses out-of-scope command"
-SCOPE_TARGETS="api.example.test" "$SCRIPTS_DIR/scope-guard.sh" exec -- true >/dev/null 2>&1
+SCOPE_TARGETS="api.example.test" bash "$SCRIPTS_DIR/scope-guard.sh" exec -- true >/dev/null 2>&1
 expect_rc 0 $? "guard exec runs in-scope command"
 [ -f "$EVIDENCE_DIR/scope.log" ] && ok "scope decisions logged" || bad "scope.log missing"
 
 step "4. checkpoint and burn-down"
-"$SCRIPTS_DIR/checkpoint.sh" init --window 2d >/dev/null 2>&1
+bash "$SCRIPTS_DIR/checkpoint.sh" init --window 2d >/dev/null 2>&1
 expect_rc 0 $? "checkpoint init"
-"$SCRIPTS_DIR/checkpoint.sh" phase baseline >/dev/null 2>&1
-"$SCRIPTS_DIR/checkpoint.sh" require baseline >/dev/null 2>&1
+bash "$SCRIPTS_DIR/checkpoint.sh" phase baseline >/dev/null 2>&1
+bash "$SCRIPTS_DIR/checkpoint.sh" require baseline >/dev/null 2>&1
 expect_rc 0 $? "require passes for a recorded phase"
-"$SCRIPTS_DIR/checkpoint.sh" require restore >/dev/null 2>&1
+bash "$SCRIPTS_DIR/checkpoint.sh" require restore >/dev/null 2>&1
 expect_rc 1 $? "require blocks an unrecorded phase"
-"$SCRIPTS_DIR/checkpoint.sh" status >/dev/null 2>&1
+bash "$SCRIPTS_DIR/checkpoint.sh" status >/dev/null 2>&1
 expect_rc 0 $? "status reports remaining time"
 
 step "5. findings"
-"$SCRIPTS_DIR/finding.sh" new --title "Missing object authorisation" \
+bash "$SCRIPTS_DIR/finding.sh" new --title "Missing object authorisation" \
   --asset api.example.test --category api1-bola --severity high >/dev/null 2>&1
 expect_rc 0 $? "finding created"
 FID="$(find "$EVIDENCE_DIR/findings" -maxdepth 1 -type d -name 'F-*' -printf '%f\n' | head -n1)"
 [ -n "$FID" ] && ok "finding id assigned ($FID)" || bad "no finding id"
 echo "request" >"$EVIDENCE_DIR/findings/$FID/repro/request.http"
-"$SCRIPTS_DIR/finding.sh" update "$FID" --add-evidence "repro/request.http" >/dev/null 2>&1
-"$SCRIPTS_DIR/finding.sh" validate >/dev/null 2>&1
+bash "$SCRIPTS_DIR/finding.sh" update "$FID" --add-evidence "repro/request.http" >/dev/null 2>&1
+bash "$SCRIPTS_DIR/finding.sh" validate >/dev/null 2>&1
 expect_rc 0 $? "finding validates with evidence"
-"$SCRIPTS_DIR/finding.sh" new --title "Missing object authorisation" \
+bash "$SCRIPTS_DIR/finding.sh" new --title "Missing object authorisation" \
   --asset api.example.test --category api1-bola --severity high >/dev/null 2>&1
 python3 "$SCRIPTS_DIR/dedupe.py" --dir "$EVIDENCE_DIR/findings" --check >/dev/null 2>&1
 expect_rc 1 $? "duplicate detected"
@@ -147,7 +147,7 @@ python3 "$SCRIPTS_DIR/dedupe.py" --dir "$EVIDENCE_DIR/findings" --check >/dev/nu
 expect_rc 0 $? "no duplicates remain"
 
 step "6. scoring"
-SCORE="$(python3 "$SCRIPTS_DIR/score.py" --vector 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H' 2>/dev/null)"
+SCORE="$(python3 python3 "$SCRIPTS_DIR/score.py" --vector 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H' 2>/dev/null)"
 case "$SCORE" in
   *'"base_score": 9.8'*) ok "CVSS vector scores 9.8" ;;
   *) bad "CVSS scoring wrong: $SCORE" ;;
@@ -156,20 +156,20 @@ python3 "$SCRIPTS_DIR/score.py" --dir "$EVIDENCE_DIR/findings" >/dev/null 2>&1
 expect_rc 0 $? "score table renders"
 
 step "7. evidence"
-"$SCRIPTS_DIR/evidence.sh" record selftest.run "note=selftest" >/dev/null 2>&1
+bash "$SCRIPTS_DIR/evidence.sh" record selftest.run "note=selftest" >/dev/null 2>&1
 expect_rc 0 $? "event recorded"
-"$SCRIPTS_DIR/evidence.sh" hash >/dev/null 2>&1
+bash "$SCRIPTS_DIR/evidence.sh" hash >/dev/null 2>&1
 expect_rc 0 $? "manifest written"
-"$SCRIPTS_DIR/evidence.sh" verify >/dev/null 2>&1
+bash "$SCRIPTS_DIR/evidence.sh" verify >/dev/null 2>&1
 expect_rc 0 $? "manifest verifies"
 echo "tamper" >>"$EVIDENCE_DIR/actions.log"
-"$SCRIPTS_DIR/evidence.sh" verify >/dev/null 2>&1
+bash "$SCRIPTS_DIR/evidence.sh" verify >/dev/null 2>&1
 expect_rc 1 $? "tamper detected"
-"$SCRIPTS_DIR/evidence.sh" hash >/dev/null 2>&1
+bash "$SCRIPTS_DIR/evidence.sh" hash >/dev/null 2>&1
 
 step "8. report"
-"$SCRIPTS_DIR/report.sh" init Acme selftest >/dev/null 2>&1
-"$SCRIPTS_DIR/report.sh" build >/dev/null 2>&1
+bash "$SCRIPTS_DIR/report.sh" init Acme selftest >/dev/null 2>&1
+bash "$SCRIPTS_DIR/report.sh" build >/dev/null 2>&1
 expect_rc 0 $? "report builds"
 if [ -s "$EVIDENCE_DIR/report.md" ] && grep -q "$FID" "$EVIDENCE_DIR/report.md"; then
   ok "report contains the finding"
@@ -178,7 +178,7 @@ else
 fi
 
 step "9. teardown"
-"$SCRIPTS_DIR/cleanup.sh" --check >/dev/null 2>&1
+bash "$SCRIPTS_DIR/cleanup.sh" --check >/dev/null 2>&1
 expect_rc 0 $? "cleanup check passes on a clean tree"
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"

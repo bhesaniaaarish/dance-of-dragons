@@ -179,7 +179,7 @@ Author: Aarish Bhesania. Additive only; nothing removed.
 - Added tool inventory and authorised pentest catalog by class, vendored versus external.
 - Added all-languages and all-devices coverage packs and missing-coverage sweep.
 - Added DRACARYS MODE on zero findings, noise forensics and forensic mode agents.
-- Updated README, whitepaper, architecture and install documents with the enhancement, invoke phrases and test results: review 278, defense 36, forge 27, toolchain 35, all passing.
+- Updated README, whitepaper, architecture and install documents with the enhancement, invoke phrases and test results: review 278, defense 36, forge 27, toolchain 28, all passing.
 
 ## MCP integration and agent integration (2026-12-26)
 
@@ -200,3 +200,13 @@ tools/list and one call per tool passed locally.
 - Added `mcp/README.md` integration guide for MCP and non-MCP agents.
 - Documentation updated: README, whitepaper, architecture, install guide, super-army doc.
 - CI fixes: placeholder wording and relative documentation links corrected.
+
+
+## Unreleased
+
+- Fresh-clone fixes: packaged scripts invoke each other through `bash`/`python3`
+  so selftests pass without the executable bit; super-army references, gate
+  script and matrix assets added to the packaged skill; toolchain selftest
+  treats the vendor tree as optional in a lean clone (28 checks); whitepaper
+  PDF synced with `docs/whitepaper.md` in the Opaline v3 design with the
+  original two-dragons logo; stray December 21 zip folder left in place as archive.
