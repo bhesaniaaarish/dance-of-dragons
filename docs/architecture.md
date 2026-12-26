@@ -19,7 +19,7 @@ enforces the two-way link: every routed file exists, every file is routed.
 
 ## The harness contract
 
-A harness, in both skills, is a thing that makes a surface **exercisable, observable,
+A harness, in all parts, is a thing that makes a surface **exercisable, observable,
 reversible and safe**. The seven properties:
 
 | Property | defense | forge |
@@ -114,7 +114,7 @@ Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army", "
 
 Self-test results, 2026-12-26: review selftest 278 passed, 0 failed; defense 36 passed; forge 27 passed; toolchain 35 passed. Gate on a blank matrix: INCOMPLETE, 39 cells unchecked, non-zero exit, as designed.
 
-Full detail: [super-army.md](super-army.md) where present, and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
+Full detail: [super-army.md](super-army.md), and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
 
 ## MCP integration and agent integration (2026-12-26)
 
