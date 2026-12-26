@@ -167,3 +167,16 @@ versions follow Semantic Versioning. Each skill carries the same version as its
 
 - Deliberate non-goals, stated in both skills: no exploit weaponisation, no command and
   control, no evasion, no persistence, no exfiltration tooling, no anti-forensics.
+
+## Super-army enhancement, 2026-12-26
+
+Author: Aarish Bhesania. Additive only; nothing removed.
+
+- Added super-army protocol: 10 fronts, coordinator, deduplication, sceptic board, completeness gate, second wave.
+- Added 39-class attack taxonomy matrix with invariant, proof pattern and severity guide per class.
+- Added prediction intelligence engine: 12 signals, ranked hunt queue, live re-scoring, calibration.
+- Added upstream-review role army A to E, Historian, Skeptic, Reproducer, Chair rubric, Scribe ledger, Reporter, review loop and stage runbook.
+- Added tool inventory and authorised pentest catalog by class, vendored versus external.
+- Added all-languages and all-devices coverage packs and missing-coverage sweep.
+- Added DRACARYS MODE on zero findings, noise forensics and forensic mode agents.
+- Updated README, whitepaper, architecture and install documents with the enhancement, invoke phrases and test results: review 278, defense 36, forge 27, toolchain 35, all passing.
