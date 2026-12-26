@@ -261,6 +261,7 @@ MIT. See [`LICENSE`](LICENSE).
 | [Architecture](docs/architecture.md) | the shared skill shape, data flows, failure modes the design assumes |
 | [Install in any agent](docs/install-any-agent.md) | per-agent table, upload packages, single-file bundles |
 | [Brand](docs/brand.md) | logo files, colours, type and usage |
+| [Design: Opaline 2](docs/design-opaline.md) | palette, glass components, typography, banners, diagrams, whitepaper PDF |
 | [Security policy](SECURITY.md) | responsible use, the boundary, legal note |
 | [Contributing](CONTRIBUTING.md) | how to propose changes |
 | [Changelog](CHANGELOG.md) | release history |

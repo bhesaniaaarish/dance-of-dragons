@@ -16,5 +16,6 @@ The whitepaper covers the problem, the harness contract, all parts, the safety m
 - [Install in any agent](install-any-agent.md)
 - [Architecture](architecture.md)
 - [Brand](brand.md)
+- [Design: Opaline 2 presentation layer](design-opaline.md)
 
 Repository: [Dance of Dragons](../README.md) · [Security policy](../SECURITY.md) · [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md)
