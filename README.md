@@ -17,6 +17,8 @@ Dance of Dragons, super-army edition, by Aarish Bhesania, is a defensive securit
 review harness for AI agents. It finds, proves and helps fix weaknesses in code you
 own or are authorised to test, locally, with evidence a third party can verify.
 
+**Whitepaper:** [Read the whitepaper (Markdown)](docs/whitepaper.md) · [Download the whitepaper (PDF)](docs/whitepaper.pdf)
+
 Three self-contained parts, one repository. Drop any part into any agent and it
 works, or integrate the whole package via skill, MCP server, CLI or plain prompt:
 plain Markdown, POSIX shell and Python 3 standard library, no service dependencies.
@@ -50,6 +52,8 @@ Defensive only, authorised work only. No exploit weaponisation, command and
 control, evasion, persistence, exfiltration or anti-forensics.
 
 ## How to do and use
+
+Before you run it, read the [whitepaper (Markdown)](docs/whitepaper.md) or [whitepaper (PDF)](docs/whitepaper.pdf): problem, harness contract, all parts, safety model, verification. Full documentation index: [docs/README.md](docs/README.md).
 
 Install routes, pick one:
 1. Skill zip: download the complete package, unzip, load all three parts into
@@ -252,6 +256,7 @@ MIT. See [`LICENSE`](LICENSE).
 
 | Document | What it covers |
 |---|---|
+| [Documentation index](docs/README.md) | every document, starting with the whitepaper |
 | [Whitepaper](docs/whitepaper.md) ([PDF](docs/whitepaper.pdf)) | the problem, the harness contract, all parts, safety model, verification |
 | [Architecture](docs/architecture.md) | the shared skill shape, data flows, failure modes the design assumes |
 | [Install in any agent](docs/install-any-agent.md) | per-agent table, upload packages, single-file bundles |
