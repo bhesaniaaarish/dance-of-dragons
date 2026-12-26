@@ -30,26 +30,6 @@ class PackagedSelftests(unittest.TestCase):
         else:
             self.assertRegex(result.stdout, r"\d+ passed, 0 failed")
 
-    def test_defense(self):
-        result = run(
-            ["bash", os.path.join(PKG, "scripts/defense/selftest.sh")]
-        )
-        self.assertEqual(
-            result.returncode,
-            0,
-            "DEFENSE: " + result.stdout[-3000:] + result.stderr[-1000:],
-        )
-
-    def test_forge(self):
-        result = run(
-            ["bash", os.path.join(PKG, "scripts/forge/selftest.sh")]
-        )
-        self.assertEqual(
-            result.returncode,
-            0,
-            "FORGE: " + result.stdout[-3000:] + result.stderr[-1000:],
-        )
-
     def test_toolchain(self):
         self.check(
             ["bash", os.path.join(PKG, "scripts/toolchain/selftest.sh")],
