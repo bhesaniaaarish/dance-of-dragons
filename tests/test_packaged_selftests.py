@@ -4,7 +4,6 @@ Scripts are invoked through their interpreter (bash/python3) so the
 executable bit is not required. Author: Aarish Bhesania.
 """
 import os
-import re
 import subprocess
 import unittest
 
