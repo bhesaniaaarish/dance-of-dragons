@@ -180,3 +180,23 @@ Author: Aarish Bhesania. Additive only; nothing removed.
 - Added all-languages and all-devices coverage packs and missing-coverage sweep.
 - Added DRACARYS MODE on zero findings, noise forensics and forensic mode agents.
 - Updated README, whitepaper, architecture and install documents with the enhancement, invoke phrases and test results: review 278, defense 36, forge 27, toolchain 35, all passing.
+
+## MCP integration and agent integration (2026-12-26)
+
+Author: Aarish Bhesania. Any MCP-capable agent can integrate Dance of Dragons
+through `mcp/server.py`: Python 3 standard library only, stdio JSON-RPC, no
+dependencies, no network port. Tools: `super_army_plan`,
+`completeness_gate`, `prediction_queue`, `taxonomy`, `dracarys_checklist`,
+`forensic_checklist`, `finding_note_template`. Prompts: `super_army_audit`,
+`dracarys`. Resources: `dod://taxonomy`, `dod://finding-template`.
+Configuration for generic stdio clients, Claude Code, Cursor and VS Code,
+plus non-MCP routes (skill zip, folder skill, plain prompt preamble, CLI,
+HTTP bridge note) are in `mcp/README.md`. Verified 2026-12-26: initialize,
+tools/list and one call per tool passed locally.
+
+## 2026-12-26 MCP integration
+
+- Added `mcp/server.py` MCP server with seven tools, two prompts, two resources.
+- Added `mcp/README.md` integration guide for MCP and non-MCP agents.
+- Documentation updated: README, whitepaper, architecture, install guide, super-army doc.
+- CI fixes: placeholder wording and relative documentation links corrected.
