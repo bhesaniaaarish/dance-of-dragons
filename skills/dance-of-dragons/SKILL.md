@@ -478,6 +478,12 @@ rg -n 'int main\s*\(|LLVMFuzzerTestOneInput' -tsrc .        # input surface
 | Hunt engine — method, review board with CISO chair, invariants, taxonomy, fuzzing | `hunt/references/method.md`, `hunt/references/board.md`, `hunt/references/invariants.md`, `hunt/references/taxonomy.md`, `hunt/references/fuzzing.md` |
 | Hunt scripts — rules, flow, taint, forensics, deviation, prediction, coverage, fuzz, dracarys, harden | `hunt/scripts/*.py` (selftest: `python3 hunt/scripts/selftest.py`) |
 | Forensic playbook — history-driven sweep, incomplete-fix hunting, stream army, per-language recipes for Go/C/C++/Rust/Python/Java/JS/PHP/Ruby/C#/Swift/SQL/shell, lessons (HLF run) | `references/review-09-forensic-playbook.md` |
+| Super-army protocol: 10 fronts, 39-class matrix, completeness gate, DRACARYS, forensic mode | `references/super-army.md` |
+| Coverage universe: all languages, devices, platforms, attack surfaces | `references/coverage-universe.md` |
+| Upstream-review role army: Coordinator, Reviewers A-E, Historian, Skeptic, Reproducer, Chair, Scribe | `references/upstream-review.md` |
+| DRACARYS second wave and noise forensics | `references/dracarys-forensics.md` |
+| Prediction engine: 12 signals, ranked hunt queue, calibration | `references/prediction-engine.md` |
+| Tool inventory by weakness class, vendored versus external | `references/tool-inventory.md` |
 
 **The two halves complement each other.** `scripts/review/` is the fast pass: the validator, the
 pattern sweep, the CWE index, the learning log. `hunt/` is the deep pass: rules with tested
@@ -533,10 +539,12 @@ renamed or nested without editing anything.
 ## Verify the package
 
 ```bash
-scripts/defense/selftest.sh      # 31 checks, no network, no targets touched
-scripts/forge/selftest.sh        # 27 checks, throwaway project
-scripts/toolchain/selftest.sh    # 25 checks, no network, refusals and ledger
-scripts/review/selftest.sh       # validator accept/reject paths, schemas
+bash scripts/defense/selftest.sh      # 36 checks, no network, no targets touched
+bash scripts/forge/selftest.sh        # 27 checks, throwaway project
+bash scripts/toolchain/selftest.sh    # 28 checks, no network, refusals and ledger; vendor tree optional
+bash scripts/review/selftest.sh       # validator accept/reject paths, schemas
+python3 hunt/scripts/selftest.py       # 278 checks, hunt engine
+python3 hunt/scripts/super-army-gate.py hunt/assets/super-army-matrix.csv  # INCOMPLETE on blank matrix, exit 1
 ```
 
-All three run entirely in a temporary directory and exit non-zero if any check fails.
+All run entirely in a temporary directory and exit non-zero if any check fails.
