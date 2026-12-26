@@ -61,9 +61,9 @@ The Markdown whitepaper is the source. Regenerate the PDF with Opaline styling:
 Until that build is run, the existing PDF stays untouched and the Markdown remains authoritative.
 
 
-## Whitepaper v3
+## Whitepaper v4
 
-The current whitepaper PDF (`docs/whitepaper.pdf`) is the Opaline v3 edition:
+The current whitepaper PDF (`docs/whitepaper.pdf`) is the Opaline v4 edition:
 navy deep-glass cover and conclusion, silk lines on first and last pages, glass
 cards, stat chips, flow and matrix diagrams, designed tables, code on near-black
 cards, footers with page numbers, and the original two-dragons logo unchanged.

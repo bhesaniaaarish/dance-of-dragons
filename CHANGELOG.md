@@ -208,5 +208,5 @@ tools/list and one call per tool passed locally.
   so selftests pass without the executable bit; super-army references, gate
   script and matrix assets added to the packaged skill; toolchain selftest
   treats the vendor tree as optional in a lean clone (28 checks); whitepaper
-  PDF synced with `docs/whitepaper.md` in the Opaline v3 design with the
+  PDF synced with `docs/whitepaper.md` in the Opaline v4 design with the
   original two-dragons logo; stray December 21 zip folder left in place as archive.
