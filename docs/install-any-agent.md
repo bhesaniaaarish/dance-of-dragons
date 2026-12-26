@@ -1,6 +1,6 @@
 <p align="right"><img src="../assets/brand-v2/logo-128.png" width="56" alt="Dance of Dragons"></p>
 
-# Installing either skill in any agent
+# Installing any part in any agent
 
 A skill here is a directory with a `SKILL.md` at its root. `SKILL.md` carries YAML
 frontmatter (`name`, `description`, `license`, `version`) and a body that acts as a router:
@@ -35,7 +35,7 @@ Build them with `tools/pack.sh`. One archive per skill, no wrapping folder:
 
 ```
 dance-of-dragons.zip            <- the combined package, 91 files
-├── SKILL.md                    <- one router, both halves, at the archive root
+├── SKILL.md                    <- one router, all parts, at the archive root
 ├── references/                 <- defense-00..12.md, forge-00..11.md
 ├── scripts/defense/            <- 17 files, executable
 ├── scripts/forge/              <- 11 files, executable
@@ -55,7 +55,7 @@ dance-of-dragons-defense.zip
 
 | Target | Upload | Notes |
 |---|---|---|
-| Indus / Sarvam skill upload | `dance-of-dragons.zip` | one archive, one `SKILL.md` at the root, both halves inside |
+| Indus / Sarvam skill upload | `dance-of-dragons.zip` | one archive, one `SKILL.md` at the root, all parts inside |
 | Any one-skill-per-archive host | `dance-of-dragons.zip` | same archive; the router picks the half from the task |
 | Host that wants one skill per upload, separately | `<skill>.zip` | the defense and forge zips, uploaded individually |
 | Claude Code, Cursor, Codex | `<skill>.zip`, unzip into the skills dir | or copy the folder directly |
@@ -139,7 +139,7 @@ on the first failure.
 | `nmap`, `jq`, `tcpdump` | inventory, telemetry | optional, detected at runtime |
 | PyYAML | `scope.py` | optional; a built-in parser is used when absent |
 
-Nothing in either skill phones home, and no script requires network access except the
+Nothing in any part phones home, and no script requires network access except the
 optional installer.
 
 ## Super-army enhancement (2026-12-26)
@@ -162,7 +162,7 @@ Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army", "
 
 Self-test results, 2026-12-26: review selftest 278 passed, 0 failed; defense 36 passed; forge 27 passed; toolchain 35 passed. Gate on a blank matrix: INCOMPLETE, 39 cells unchecked, non-zero exit, as designed.
 
-Full detail: [super-army.md](super-army.md) where present, and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
+Full detail: [super-army.md](super-army.md), and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
 
 ## MCP integration and agent integration (2026-12-26)
 

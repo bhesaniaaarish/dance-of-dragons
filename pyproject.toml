@@ -1,7 +1,7 @@
 [project]
 name = "dance-of-dragons"
 version = "2.22.0"
-description = "Two self-contained skills: a reversible security assessment harness, and a fuzzing harness engineering skill."
+description = "Dance of Dragons super-army edition: three parts, defense, forge, toolchain and review, 39-class matrix, prediction engine, 208 governed tools, MCP server, DRACARYS and forensic modes."
 requires-python = ">=3.9"
 license = { text = "MIT" }
 

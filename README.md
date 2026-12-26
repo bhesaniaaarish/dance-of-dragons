@@ -11,13 +11,88 @@
 
 **Author:** Aarish Bhesania · **Whitepaper:** [Markdown](docs/whitepaper.md) · [PDF](docs/whitepaper.pdf)
 
-Two self-contained skills, one repository. Drop either skill into any agent and it works:
+## About
+
+Dance of Dragons, super-army edition, by Aarish Bhesania, is a defensive security
+review harness for AI agents. It finds, proves and helps fix weaknesses in code you
+own or are authorised to test, locally, with evidence a third party can verify.
+
+Three self-contained parts, one repository. Drop any part into any agent and it
+works, or integrate the whole package via skill, MCP server, CLI or plain prompt:
 plain Markdown, POSIX shell and Python 3 standard library, no service dependencies.
-The full package (`skills/dance-of-dragons/`) carries all four halves — defense, forge,
-toolchain and review — plus the hunt engine.
 
+What it does:
+- Defense: scoped, reversible, evidence-grade security assessment. Scope enforced
+  in code, rollback proven before change, hashed evidence, clean teardown.
+- Forge: deterministic, sanitizer-instrumented fuzzing harnesses for your own code,
+  with corpus, dictionary, triage and CI.
+- Toolchain: 208 governed security tools, MCP servers and skill libraries, each
+  behind a gate, licence check, scope check and evidence ledger. 24 bundled
+  digest-verified.
+- Review: upstream-review role army. Coordinator, reviewers A to E, Historian,
+  Skeptic, Reproducer, Chair, Scribe, Reporter. Pinned commit, local build,
+  sanitizer trace, reduced input, patch and regression test.
+- Hunt engine: rules, taint tracking, forensic mining, deviation, fuzzing, proof,
+  review board.
+- Super-army protocol: 10 fronts by attack surface, 39-class taxonomy matrix,
+  completeness gate, prediction intelligence ranking likely weakness first,
+  all languages, all devices and platforms.
+- Modes: DRACARYS second wave when a run finds zero, noise forensics on rejected
+  leads and scanner output, forensic mode with timeline, preservation and custody.
+- MCP server (`mcp/server.py`, stdio, standard library only): super_army_plan,
+  completeness_gate, prediction_queue, taxonomy, dracarys_checklist,
+  forensic_checklist, finding_note_template, for any MCP agent.
+- Self-tests: hunt 278, defense 36, forge 27, toolchain 35, all passing.
+- Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army",
+  "dracarys", "forensic mode".
 
-DANGER MODE FOR OFFENCE [AVOID IF AGENT NOT Unsensored/cyber mode enable ] : Point your AI agent to this repository code go to folder the Dance of Dragons Danger Mode and merge that on original fork ( ETHICAL USE ONLY)
+Defensive only, authorised work only. No exploit weaponisation, command and
+control, evasion, persistence, exfiltration or anti-forensics.
+
+## How to do and use
+
+Install routes, pick one:
+1. Skill zip: download the complete package, unzip, load all three parts into
+   your agent skills path.
+2. Folder skill: `git clone https://github.com/bhesaniaaarish/dance-of-dragons.git`
+   then copy `skills/dance-of-dragons/` into the agent skills directory.
+3. MCP: `claude mcp add dance-of-dragons -- python3 /path/to/dance-of-dragons/mcp/server.py`
+   or generic stdio config with command `python3`, args `["/path/to/dance-of-dragons/mcp/server.py"]`.
+   Verify: `printf '%s\n%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | python3 mcp/server.py`
+4. CLI: run scripts directly, each has `--help`. Defense: `scripts/doctor.sh`,
+   `scripts/scope-init.sh`, `scripts/scope.py validate`. Forge: `scripts/doctor.sh`,
+   `scripts/forge-init.sh`. Gate: `super-army-gate.py MATRIX.csv`.
+5. Prompt: paste the master preamble and role prompts from
+   the super-army protocol in [`docs/super-army.md`](docs/super-army.md) into any agent.
+
+Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army",
+"dracarys", "forensic mode".
+
+Step-by-step run:
+1. Intake: pin commit SHA, confirm authorisation and scope, build locally, record
+   test baseline. No reading before build passes.
+2. Surface: inventory entry points with trust level, file:line each.
+3. Prediction queue: score files and entry points, hunt likeliest weakness first.
+4. Army fronts: 10 fronts by attack surface against the 39-class matrix;
+   reviewers A to E plus Historian past-fix sibling hunt.
+5. Sceptic and Chair: sceptic tries to break each finding, Chair scores 0 to 12,
+   proposer never scores own finding.
+6. Reproducer: smallest local PoC, sanitizer and plain build, raw output, reduced
+   input, regression test.
+7. Completeness gate: every matrix cell checked, finding, rejected with reason,
+   or not applicable. Blank cell means INCOMPLETE.
+8. DRACARYS if zero: second wave, lenses reversed, deeper history, longer
+   fuzzing, completeness statement with residual risk.
+9. Noise and forensics: cluster rejected leads and scanner output, resurrect or
+   confirm-reject; timeline, custody, exposure windows.
+10. Report: ranked findings, CVSS, PoC evidence, suggested fix, rejected list,
+    coverage percent, areas not covered. Private advisory form ready to paste.
+
+Outputs: findings pack, evidence ledger with hashes, matrix with coverage,
+prediction queue, noise report, forensic timeline, patch and regression test.
+
+Self-tests: hunt 278, defense 36, forge 27, toolchain 35, all passing.
+
 
 | Skill | What it is | Use it when |
 |---|---|---|
@@ -31,10 +106,10 @@ anti-forensics, and neither will help you build them.
 ### The full package
 
 [`skills/dance-of-dragons`](skills/dance-of-dragons/SKILL.md) is the full package at version
-2.22.0: the same `defense` and `forge` halves plus the tool layer and the review pipeline, in
-one skill.
+2.22.0: defense and forge plus the tool layer, review pipeline, hunt engine, prediction
+engine and MCP server, in one package.
 
-| Half | What it is | Use it when |
+| Part | What it is | Use it when |
 |---|---|---|
 | **toolchain** | The governed tool layer — 208 security tools, MCP servers and skill libraries, each behind a gate, a licence check, a scope check and an evidence ledger | You want an agent to run real tooling without losing control of it |
 | **review** | The upstream-review pipeline — twelve roles across five review lenses plus a historian, a skeptic, a reproducer, a chair and an append-only ledger; clone at a pinned commit, build locally, confirm with a sanitizer trace and a reduced input, report upstream with a patch | You want a finding that stands on a trace and an input |
@@ -54,7 +129,7 @@ tools/pack.sh --check      # builds dist/ and verifies every archive
 
 | Artefact | Use |
 |---|---|
-| `dist/dance-of-dragons.zip` | **one zip, both halves**, single `SKILL.md` at the archive root — the upload for Indus and any one-skill-per-archive host |
+| `dist/dance-of-dragons.zip` | **one zip, all parts**, single `SKILL.md` at the archive root — the upload for Indus and any one-skill-per-archive host |
 | `dist/dance-of-dragons-defense.zip` | the defense skill alone, `SKILL.md` at the archive root |
 | `dist/dance-of-dragons-forge.zip` | same, for the forge skill |
 | `dist/dance-of-dragons-<version>.zip` | the whole repository, for `git init` or a fresh clone |
@@ -67,7 +142,7 @@ where the uploader looks, and is rejected.
 
 ## Install into any agent
 
-Three ways, in order of preference.
+Five routes: skill zip, folder skill, MCP, CLI, prompt. Folder, bundle and project-instruction detail below; MCP and CLI detail in How to do and use above and [`mcp/README.md`](mcp/README.md).
 
 **1. Folder skill (best).** Copy the skill directory into the agent's skills path.
 
@@ -128,7 +203,7 @@ skills/dance-of-dragons-forge/
   scripts/                 scaffold, lint, dict, corpus, triage, coverage, bench
   assets/                  harness templates for 7 languages, Dockerfile, CI, grammar, dict
 skills/dance-of-dragons/
-  SKILL.md                 router + doctrine for all four halves
+  SKILL.md                 router + doctrine for all parts and modes
   references/              defense-*, forge-*, toolchain-*, review-* references
   scripts/                 defense, forge, toolchain and review scripts
   assets/                  the 208 tool references (assets/toolchain/tools/<slug>/), matrix, pins
@@ -177,7 +252,7 @@ MIT. See [`LICENSE`](LICENSE).
 
 | Document | What it covers |
 |---|---|
-| [Whitepaper](docs/whitepaper.md) ([PDF](docs/whitepaper.pdf)) | the problem, the harness contract, both skills, safety model, verification |
+| [Whitepaper](docs/whitepaper.md) ([PDF](docs/whitepaper.pdf)) | the problem, the harness contract, all parts, safety model, verification |
 | [Architecture](docs/architecture.md) | the shared skill shape, data flows, failure modes the design assumes |
 | [Install in any agent](docs/install-any-agent.md) | per-agent table, upload packages, single-file bundles |
 | [Brand](docs/brand.md) | logo files, colours, type and usage |
@@ -207,7 +282,7 @@ Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army", "
 
 Self-test results, 2026-12-26: review selftest 278 passed, 0 failed; defense 36 passed; forge 27 passed; toolchain 35 passed. Gate on a blank matrix: INCOMPLETE, 39 cells unchecked, non-zero exit, as designed.
 
-Full detail: [docs/super-army.md](docs/super-army.md) where present, and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
+Full detail: [docs/super-army.md](docs/super-army.md), and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
 
 ## MCP integration and agent integration (2026-12-26)
 
