@@ -49,6 +49,52 @@ What it does:
 Defensive only, authorised work only. No exploit weaponisation, command and
 control, evasion, persistence, exfiltration or anti-forensics.
 
+## How to do and use
+
+Install routes, pick one:
+1. Skill zip: download the complete package, unzip, load all three parts into
+   your agent skills path.
+2. Folder skill: `git clone https://github.com/bhesaniaaarish/dance-of-dragons.git`
+   then copy `skills/dance-of-dragons/` into the agent skills directory.
+3. MCP: `claude mcp add dance-of-dragons -- python3 /path/to/dance-of-dragons/mcp/server.py`
+   or generic stdio config with command `python3`, args `["/path/to/dance-of-dragons/mcp/server.py"]`.
+   Verify: `printf '%s\n%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | python3 mcp/server.py`
+4. CLI: run scripts directly, each has `--help`. Defense: `scripts/doctor.sh`,
+   `scripts/scope-init.sh`, `scripts/scope.py validate`. Forge: `scripts/doctor.sh`,
+   `scripts/forge-init.sh`. Gate: `super-army-gate.py MATRIX.csv`.
+5. Prompt: paste the master preamble and role prompts from
+   [`docs/upstream-review.md`](docs/upstream-review.md) or the super-army protocol
+   in [`docs/super-army.md`](docs/super-army.md) into any agent.
+
+Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army",
+"dracarys", "forensic mode".
+
+Step-by-step run:
+1. Intake: pin commit SHA, confirm authorisation and scope, build locally, record
+   test baseline. No reading before build passes.
+2. Surface: inventory entry points with trust level, file:line each.
+3. Prediction queue: score files and entry points, hunt likeliest weakness first.
+4. Army fronts: 10 fronts by attack surface against the 39-class matrix;
+   reviewers A to E plus Historian past-fix sibling hunt.
+5. Sceptic and Chair: sceptic tries to break each finding, Chair scores 0 to 12,
+   proposer never scores own finding.
+6. Reproducer: smallest local PoC, sanitizer and plain build, raw output, reduced
+   input, regression test.
+7. Completeness gate: every matrix cell checked, finding, rejected with reason,
+   or not applicable. Blank cell means INCOMPLETE.
+8. DRACARYS if zero: second wave, lenses reversed, deeper history, longer
+   fuzzing, completeness statement with residual risk.
+9. Noise and forensics: cluster rejected leads and scanner output, resurrect or
+   confirm-reject; timeline, custody, exposure windows.
+10. Report: ranked findings, CVSS, PoC evidence, suggested fix, rejected list,
+    coverage percent, areas not covered. Private advisory form ready to paste.
+
+Outputs: findings pack, evidence ledger with hashes, matrix with coverage,
+prediction queue, noise report, forensic timeline, patch and regression test.
+
+Self-tests: hunt 278, defense 36, forge 27, toolchain 35, all passing.
+
+
 | Skill | What it is | Use it when |
 |---|---|---|
 | [`dance-of-dragons-defense`](skills/dance-of-dragons-defense/SKILL.md) | A repeatable, reversible, evidence-grade **security assessment harness** | You are assessing an estate you own or are contractually authorised to test, and you need scope enforcement, a disposable lab, telemetry, inventory, evidence, a report, and a clean teardown |
@@ -97,7 +143,7 @@ where the uploader looks, and is rejected.
 
 ## Install into any agent
 
-Three ways, in order of preference.
+Five routes: skill zip, folder skill, MCP, CLI, prompt. Folder, bundle and project-instruction detail below; MCP and CLI detail in How to do and use above and [`mcp/README.md`](mcp/README.md).
 
 **1. Folder skill (best).** Copy the skill directory into the agent's skills path.
 
