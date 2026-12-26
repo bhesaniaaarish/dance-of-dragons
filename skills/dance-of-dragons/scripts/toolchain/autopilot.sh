@@ -74,11 +74,11 @@ step_doctor() {
   STEP=doctor
   info "step 1/4 — tool layer"
   mkdir -p "$EVIDENCE_DIR/toolchain"
-  "$SCRIPTS_DIR/tool-doctor.sh" --md >"$EVIDENCE_DIR/toolchain/doctor.md" 2>&1 || true
+  bash "$SCRIPTS_DIR/tool-doctor.sh" --md >"$EVIDENCE_DIR/toolchain/doctor.md" 2>&1 || true
   if grep -q MISSING "$EVIDENCE_DIR/toolchain/doctor.md" 2>/dev/null; then
     info "  materialising pinned sources (one verified fetch per tool)"
-    "$SCRIPTS_DIR/tool-fetch.sh" --all || info "  some sources unavailable; the plan will skip them"
-    "$SCRIPTS_DIR/tool-doctor.sh" --md >"$EVIDENCE_DIR/toolchain/doctor.md" 2>&1 || true
+    bash "$SCRIPTS_DIR/tool-fetch.sh" --all || info "  some sources unavailable; the plan will skip them"
+    bash "$SCRIPTS_DIR/tool-doctor.sh" --md >"$EVIDENCE_DIR/toolchain/doctor.md" 2>&1 || true
   fi
   action autopilot.step "step=doctor" "rc=0"
 }
@@ -94,7 +94,7 @@ step_matrix() {
 
 tool_ready() {
   # present, or waived: anything else is skipped rather than run
-  "$SCRIPTS_DIR/tool-doctor.sh" "$1" >/dev/null 2>&1
+  bash "$SCRIPTS_DIR/tool-doctor.sh" "$1" >/dev/null 2>&1
 }
 
 run_plan() {
@@ -114,7 +114,7 @@ run_plan() {
     cmd="${cmd//%TARGET%/$first}"
     cmd="${cmd//%TARGETS%/$targets}"
     info "  [$n] $slug  targets=${targets:-none}"
-    SCOPE_TARGETS="$targets" "$SCRIPTS_DIR/tool-run.sh" "$slug" -- $cmd
+    SCOPE_TARGETS="$targets" bash "$SCRIPTS_DIR/tool-run.sh" "$slug" -- $cmd
     rc=$?
     action autopilot.step "step=plan" "tool=$slug" "rc=$rc" "plan=${file##*/}"
     case "$rc" in
@@ -135,9 +135,9 @@ step_seal() {
   local defense="${DEFENSE_DIR:-$SKILL_DIR/../dance-of-dragons-defense}"
   [ -d "$defense" ] || defense="$SKILL_DIR/../scripts/defense"
   if [ -x "$defense/scripts/evidence.sh" ]; then
-    EVIDENCE_DIR="$EVIDENCE_DIR" "$defense/scripts/evidence.sh" hash || warn "hashing failed"
+    EVIDENCE_DIR="$EVIDENCE_DIR" bash "$defense/scripts/evidence.sh" hash || warn "hashing failed"
   elif [ -x "$defense/evidence.sh" ]; then
-    EVIDENCE_DIR="$EVIDENCE_DIR" "$defense/evidence.sh" hash || warn "hashing failed"
+    EVIDENCE_DIR="$EVIDENCE_DIR" bash "$defense/evidence.sh" hash || warn "hashing failed"
   else
     warn "defense half not beside this skill; ledger left unsealed"
   fi

@@ -28,7 +28,7 @@ Markdown, POSIX shell and Python 3 standard library, no service dependencies.
 Limits are enforced in code: scope must validate before a target command runs,
 rollback must be proven before a lab change, and a finding stands only with a
 local reproduction, raw output and file:line evidence. Self-tests: hunt 278,
-defense 36, forge 27, toolchain 35, all passing.
+defense 36, forge 27, toolchain 28, all passing.
 
 ## 1. The problem
 
@@ -230,7 +230,7 @@ Dance of Dragons now runs a super-army protocol by default on "find 0 day" and "
 
 Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army", "dracarys", "forensic mode".
 
-Self-test results, 2026-12-26: review selftest 278 passed, 0 failed; defense 36 passed; forge 27 passed; toolchain 35 passed. Gate on a blank matrix: INCOMPLETE, 39 cells unchecked, non-zero exit, as designed.
+Self-test results, 2026-12-26: review selftest 278 passed, 0 failed; defense 36 passed; forge 27 passed; toolchain 28 passed. Gate on a blank matrix: INCOMPLETE, 39 cells unchecked, non-zero exit, as designed.
 
 Full detail: [super-army.md](super-army.md), and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
 

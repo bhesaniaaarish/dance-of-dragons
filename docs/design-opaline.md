@@ -1,8 +1,8 @@
-# Design: Opaline 2 presentation layer
+# Design: Opaline 3 presentation layer
 
 Author: Aarish Bhesania
 
-Dance of Dragons documents use Opaline 2 with neutral branding. The emblem, colours and type in [Brand](brand.md) stay as they are. Opaline governs layout, glass components, diagrams and document structure around them.
+Dance of Dragons documents use Opaline 3 with neutral branding. The emblem, colours and type in [Brand](brand.md) stay as they are. Opaline governs layout, glass components, diagrams and document structure around them.
 
 ## Palette
 
@@ -59,3 +59,14 @@ The Markdown whitepaper is the source. Regenerate the PDF with Opaline styling:
 4. Replace `docs/whitepaper.pdf` only when the build ends with nothing to look at and cover plus densest pages pass visual review.
 
 Until that build is run, the existing PDF stays untouched and the Markdown remains authoritative.
+
+
+## Whitepaper v3
+
+The current whitepaper PDF (`docs/whitepaper.pdf`) is the Opaline v3 edition:
+navy deep-glass cover and conclusion, silk lines on first and last pages, glass
+cards, stat chips, flow and matrix diagrams, designed tables, code on near-black
+cards, footers with page numbers, and the original two-dragons logo unchanged.
+It is generated from `docs/whitepaper.md`, which remains the content source;
+the PDF and Markdown carry the same sections, including the super-army
+enhancement and MCP integration sections. Neutral branding only.
