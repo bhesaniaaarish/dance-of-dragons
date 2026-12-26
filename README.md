@@ -63,8 +63,7 @@ Install routes, pick one:
    `scripts/scope-init.sh`, `scripts/scope.py validate`. Forge: `scripts/doctor.sh`,
    `scripts/forge-init.sh`. Gate: `super-army-gate.py MATRIX.csv`.
 5. Prompt: paste the master preamble and role prompts from
-   [`docs/upstream-review.md`](docs/upstream-review.md) or the super-army protocol
-   in [`docs/super-army.md`](docs/super-army.md) into any agent.
+   the super-army protocol in [`docs/super-army.md`](docs/super-army.md) into any agent.
 
 Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army",
 "dracarys", "forensic mode".
@@ -253,7 +252,7 @@ MIT. See [`LICENSE`](LICENSE).
 
 | Document | What it covers |
 |---|---|
-| [Whitepaper](docs/whitepaper.md) ([PDF](docs/whitepaper.pdf)) | the problem, the harness contract, both skills, safety model, verification |
+| [Whitepaper](docs/whitepaper.md) ([PDF](docs/whitepaper.pdf)) | the problem, the harness contract, all parts, safety model, verification |
 | [Architecture](docs/architecture.md) | the shared skill shape, data flows, failure modes the design assumes |
 | [Install in any agent](docs/install-any-agent.md) | per-agent table, upload packages, single-file bundles |
 | [Brand](docs/brand.md) | logo files, colours, type and usage |
@@ -283,7 +282,7 @@ Invoke: "Dance of Dragons, find 0 day in <target>", "full army", "super army", "
 
 Self-test results, 2026-12-26: review selftest 278 passed, 0 failed; defense 36 passed; forge 27 passed; toolchain 35 passed. Gate on a blank matrix: INCOMPLETE, 39 cells unchecked, non-zero exit, as designed.
 
-Full detail: [docs/super-army.md](docs/super-army.md) where present, and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
+Full detail: [docs/super-army.md](docs/super-army.md), and the skill references `super-army.md`, `coverage-universe.md`, `upstream-review.md`, `dracarys-forensics.md`, `prediction-engine.md`, `tool-inventory.md`.
 
 ## MCP integration and agent integration (2026-12-26)
 
