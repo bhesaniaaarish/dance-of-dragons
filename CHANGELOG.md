@@ -6,6 +6,13 @@ versions follow Semantic Versioning. Each skill carries the same version as its
 
 ## [Unreleased]
 
+### Added
+
+- `skills/dance-of-dragons/scripts/selftest.sh`: one entry point that runs the
+  defense, forge, toolchain, review and hunt selftests in turn and prints a single
+  total (402 checks). It closes the gap that made `tools/pack.sh --check` fail with
+  `scripts/selftest.sh missing or not executable`.
+
 ### Removed
 
 - The two stray root-level `Dance of dragon danger mode for Uncensored` folders

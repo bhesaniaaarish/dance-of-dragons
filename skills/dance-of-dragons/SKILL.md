@@ -522,6 +522,7 @@ upstream with no severity claim.
 SKILL.md                  this file: three routers
 references/               defense-00..12, forge-00..11, toolchain-00..12, review-00..04
 scripts/defense/          scope, lab, telemetry, inventory, findings, evidence, report, teardown
+scripts/selftest.sh       runs the defense, forge, toolchain, review and hunt selftests in turn
 scripts/forge/            scaffold, lint, dict, corpus, triage, coverage, bench
 scripts/toolchain/        doctor, run, fetch, matrix, selftest
 assets/defense/           scope.yaml, lab.conf, finding schema, RoE plus pre-flight checklist,
@@ -539,6 +540,7 @@ renamed or nested without editing anything.
 ## Verify the package
 
 ```bash
+bash scripts/selftest.sh               # every half in turn: 402 checks, one total
 bash scripts/defense/selftest.sh      # 36 checks, no network, no targets touched
 bash scripts/forge/selftest.sh        # 27 checks, throwaway project
 bash scripts/toolchain/selftest.sh    # 28 checks, no network, refusals and ledger; vendor tree optional
