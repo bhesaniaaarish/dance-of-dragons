@@ -4,6 +4,14 @@ All notable changes to this repository. Format follows Keep a Changelog;
 versions follow Semantic Versioning. Each skill carries the same version as its
 `SKILL.md` frontmatter and this file.
 
+## [Unreleased]
+
+### Removed
+
+- The two stray root-level `Dance of dragon danger mode for Uncensored` folders
+  (the 2.4.0 zips and the v5.0 offensive document) are deleted, and with them the
+  `tests/structure.py` walk exclusion that skipped those directories.
+
 ## [2.22.0] - 2026-12-25
 
 ### Added
