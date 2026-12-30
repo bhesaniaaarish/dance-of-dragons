@@ -40,7 +40,7 @@ recipient can verify before opening.
 
 ## 3. The finding schema
 
-`assets/finding.schema.json` is the contract. Required fields:
+`assets/defense/finding.schema.json` is the contract. Required fields:
 
 | Field | Type | Notes |
 |---|---|---|
@@ -51,7 +51,7 @@ recipient can verify before opening.
 | `severity` | enum | `critical`, `high`, `medium`, `low`, `info` |
 | `status` | enum | `open`, `fixed`, `accepted`, `false-positive`, `duplicate` |
 | `summary` | string | three sentences: what, so what, what now |
-| `impact` | string | per `03-validation.md` §5 |
+| `impact` | string | per `defense-03-validation.md` §5 |
 | `evidence` | array | relative paths inside the finding directory |
 | `remediation` | string | specific, actionable, with the standard reference |
 | `cvss` | string | optional CVSS v3.1 vector |
@@ -93,7 +93,7 @@ it, and the report says which context was used.
 
 ## 6. Report structure
 
-`assets/report-template.md`, rendered by `report.sh build`:
+`assets/defense/report-template.md`, rendered by `report.sh build`:
 
 1. **Cover** — client, engagement, window, classification, version.
 2. **Executive summary** — one page, no jargon, five sections: what we did, what we found,
@@ -116,8 +116,8 @@ another appendix:
 
 | Document | Template | When |
 |---|---|---|
-| Vendor advisory | `assets/advisory-template.md` | the finding belongs to a vendor or an open-source project, not the client |
-| Client debrief | `assets/debrief-template.md` | 30-45 minutes with the client's technical owners, after the report is sent |
+| Vendor advisory | `assets/defense/advisory-template.md` | the finding belongs to a vendor or an open-source project, not the client |
+| Client debrief | `assets/defense/debrief-template.md` | 30-45 minutes with the client's technical owners, after the report is sent |
 
 The advisory describes the defect, the root cause at `file:line`, a minimal reproduction
 and the fix. It carries no working payload: the reproduction proves the bug, and a
@@ -141,11 +141,11 @@ each blind spot from the coverage matrix.
 ## 8. Verification before sending
 
 ```bash
-scripts/dedupe.py --check
-scripts/coverage.sh summary
-scripts/report.sh build
-scripts/evidence.sh hash
-scripts/evidence.sh verify
+scripts/defense/dedupe.py --check
+scripts/defense/coverage.sh summary
+scripts/defense/report.sh build
+scripts/defense/evidence.sh hash
+scripts/defense/evidence.sh verify
 grep -rn "TBD\|placeholder\|lorem" evidence/report.md && echo "unfinished text in report"
 grep -n "{{" evidence/report.md && echo "unfilled placeholder in report"
 ```

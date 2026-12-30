@@ -81,7 +81,7 @@ Never write "could lead to full compromise" without a chain you have evidence fo
 ## 7. Recording the result
 
 ```bash
-scripts/finding.sh new --title "Object authorisation missing on /v1/invoices/{id}" \
+scripts/defense/finding.sh new --title "Object authorisation missing on /v1/invoices/{id}" \
   --asset api.acme.test --category access-control --severity high
 # writes evidence/findings/F-0001/finding.json and repro/
 ```

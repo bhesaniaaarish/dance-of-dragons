@@ -9,7 +9,7 @@
 #   autopilot.sh run --plan FILE            # your own plan
 #   autopilot.sh profiles                   # list the bundled profiles
 #
-# A profile is a plan: one "slug|targets|command" per line in assets/plans/<name>.plan.
+# A profile is a plan: one "slug|targets|command" per line in assets/toolchain/plans/<name>.plan.
 # `auto` picks them from scope.yaml — hosts in scope turn on recon and web, binaries or
 # repositories turn on code and triage, and detection always runs last.
 #
@@ -76,7 +76,7 @@ step_doctor() {
   mkdir -p "$EVIDENCE_DIR/toolchain"
   bash "$SCRIPTS_DIR/tool-doctor.sh" --md >"$EVIDENCE_DIR/toolchain/doctor.md" 2>&1 || true
   if grep -q MISSING "$EVIDENCE_DIR/toolchain/doctor.md" 2>/dev/null; then
-    info "  materialising pinned sources (one verified fetch per tool)"
+    info "  unpacking bundled sources (local; no network)"
     bash "$SCRIPTS_DIR/tool-fetch.sh" --all || info "  some sources unavailable; the plan will skip them"
     bash "$SCRIPTS_DIR/tool-doctor.sh" --md >"$EVIDENCE_DIR/toolchain/doctor.md" 2>&1 || true
   fi
@@ -132,16 +132,12 @@ run_plan() {
 step_seal() {
   STEP=seal
   info "step 4/4 — seal"
-  local defense="${DEFENSE_DIR:-$SKILL_DIR/../dance-of-dragons-defense}"
-  [ -d "$defense" ] || defense="$SKILL_DIR/../scripts/defense"
-  if [ -x "$defense/scripts/evidence.sh" ]; then
-    EVIDENCE_DIR="$EVIDENCE_DIR" bash "$defense/scripts/evidence.sh" hash || warn "hashing failed"
-  elif [ -x "$defense/evidence.sh" ]; then
-    EVIDENCE_DIR="$EVIDENCE_DIR" bash "$defense/evidence.sh" hash || warn "hashing failed"
-  else
-    warn "defense half not beside this skill; ledger left unsealed"
-  fi
-  action autopilot.step "step=seal" "rc=0"
+  local ev="${DEFENSE_DIR:+$DEFENSE_DIR/scripts/evidence.sh}"
+  [ -n "$ev" ] && [ -f "$ev" ] || ev="$SKILL_DIR/scripts/defense/evidence.sh"
+  # Every ledger line is written before the hash: the manifest covers actions.log.
+  action autopilot.step "step=seal"
+  action autopilot.done "evidence=$EVIDENCE_DIR"
+  EVIDENCE_DIR="$EVIDENCE_DIR" bash "$ev" hash || die "sealing failed; the bundle has no valid manifest" 28
 }
 
 case "$MODE" in
@@ -152,7 +148,7 @@ case "$MODE" in
     printf '  1 doctor    tool-doctor --md, then tool-fetch --all if anything is missing\n'
     printf '  2 matrix    matrix.py --check, then --md into evidence\n'
     printf '  3 plan      %s  (or --profile NAME / --profile auto)\n' "${PLAN:-$PLANS/<profile>.plan}"
-    printf '  4 seal      evidence.sh hash from the defense half, if present\n\n'
+    printf '  4 seal      evidence.sh hash\n\n'
     printf 'profiles:\n'; list_profiles | sed 's/^/  /'
     printf '\nStops on: scope denial, closed gate, missing licence, required-step failure.\n'
     [ -n "$PLAN" ] && [ -f "$PLAN" ] && { printf '\ncurrent plan:\n'; sed 's/^/  /' "$PLAN"; }
@@ -189,4 +185,3 @@ fi
 
 step_seal
 info "autopilot finished; bundle in $EVIDENCE_DIR"
-action autopilot.done "evidence=$EVIDENCE_DIR"

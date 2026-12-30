@@ -11,7 +11,7 @@ usage() {
   cat <<'USAGE'
 usage: cleanup.sh [--apply|--check]
 
-Walks the teardown checklist in references/09-cleanup.md:
+Walks the teardown checklist in references/defense-09-cleanup.md:
 telemetry, lab containers, test accounts, cloud resources, credentials,
 local temp, evidence seal, retention, signature.
 

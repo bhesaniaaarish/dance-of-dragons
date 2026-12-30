@@ -2,12 +2,12 @@
 
 # Dance of Dragons: Harness Engineering for Autonomous Security Agents
 
-**Whitepaper, version 1.3.0, 20 December 2026**
+**Whitepaper, version 1.4.0, 30 December 2026**
 **Author:** Aarish Bhesania
 **Licence:** MIT
 **Status:** Public
 
-A branded PDF edition sits beside this file: [`whitepaper.pdf`](whitepaper.pdf).
+A branded PDF edition of version 1.3.0 sits beside this file: [`whitepaper.pdf`](whitepaper.pdf).
 
 ## Abstract
 
@@ -15,10 +15,11 @@ Dance of Dragons, super-army edition, by Aarish Bhesania, is a defensive securit
 review harness for AI agents working on code the operator owns or is authorised
 to test. Three self-contained parts carry defense (scoped, reversible,
 evidence-grade assessment), forge (deterministic sanitizer-instrumented fuzzing),
-toolchain (208 governed tools behind gates, licence and scope checks and an
+toolchain (237 governed tools behind gates, licence and scope checks and an
 evidence ledger) and review (upstream-review role army: coordinator, reviewers
 A to E, Historian, Skeptic, Reproducer, Chair, Scribe, Reporter), plus a hunt
-engine with rules, taint tracking and forensic mining. The super-army protocol
+engine with value analysis across files, mined siblings and past fixes, checks for
+agents and MCP servers, sealed proofs and a learning loop. The super-army protocol
 runs 10 fronts against a 39-class taxonomy matrix with a completeness gate,
 prediction intelligence ranks likely weakness locations before audit, DRACARYS
 mode fires a second wave when a run finds zero, and noise and forensic modes
@@ -27,8 +28,8 @@ agent can integrate via skill folder, MCP server, CLI or plain prompt; plain
 Markdown, POSIX shell and Python 3 standard library, no service dependencies.
 Limits are enforced in code: scope must validate before a target command runs,
 rollback must be proven before a lab change, and a finding stands only with a
-local reproduction, raw output and file:line evidence. Self-tests: hunt 278,
-defense 36, forge 27, toolchain 28, all passing.
+local reproduction, raw output and file:line evidence. Self-tests:
+648 checks in the full package, all passing.
 
 ## 1. The problem
 

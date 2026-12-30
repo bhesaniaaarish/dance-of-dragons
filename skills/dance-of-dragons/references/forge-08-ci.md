@@ -25,7 +25,7 @@ A single long job in the PR pipeline gets disabled within a month. Split it.
 - name: regression corpus is clean
   run: ./build/fuzz_parse fuzz/regression -runs=0 -timeout=10
 - name: lint the harness
-  run: scripts/harness-lint.py fuzz/*.c
+  run: scripts/forge/harness-lint.py fuzz/*.c
 ```
 
 ## 3. Nightly job

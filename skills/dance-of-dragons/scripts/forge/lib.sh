@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helpers for dance-of-dragons-forge. Sourced, never executed.
+# Shared helpers for Dance of Dragons part 1 (forge). Sourced, never executed.
 # shellcheck shell=bash
 
 # Resolve the skill root by walking up until SKILL.md is found, and take the

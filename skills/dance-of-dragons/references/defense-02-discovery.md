@@ -23,8 +23,8 @@ Every active command goes through the guard:
 
 ```bash
 printf '%s\n' api.acme.test app.acme.test \
-  | scripts/scope-guard.sh filter \
-  | scripts/inventory.sh hosts --source active
+  | scripts/defense/scope-guard.sh filter \
+  | scripts/defense/inventory.sh hosts --source active
 ```
 
 Rules:

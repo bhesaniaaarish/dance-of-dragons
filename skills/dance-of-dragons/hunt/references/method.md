@@ -11,7 +11,7 @@ vulnerability only with a local proof. Work ends with a fix, a clean retest and 
 | 2. Scan | `vuln-finder.py scan REPO --history` | leads.md written, skipped files understood |
 | 3. Recheck | `vuln-finder.py recheck REPO` | every lead marked stands, strengthened, weakened or gone |
 | 4. Read leads | tier A, then B; read the whole function and its callers | each lead has a verdict from reviewer one |
-| 5. Prove | `vuln-finder.py prove REPO ID -- ./program input` | evidence file with trace and hash |
+| 5. Prove | `vuln-finder.py prove REPO ID [--oracle KIND] -- ./program input` | evidence file with trace, hash, oracle and provenance |
 | 6. Second reviewer | a different agent or person, who sees code and evidence but not the first reason | verdicts agree; a third reviewer settles a split |
 | 7. Fix | smallest change at the cause; then every sibling and caller of the same shape | the diff removes the cause and not the symptom |
 | 8. Retest | `prove --after-fix` with the same input; add it as a regression test | clean run recorded |

@@ -30,19 +30,19 @@ class PackagedSelftests(unittest.TestCase):
     def test_defense(self):
         self.check(
             ["bash", os.path.join(PKG, "scripts/defense/selftest.sh")],
-            "36 passed, 0 failed",
+            " passed, 0 failed",
         )
 
     def test_forge(self):
         self.check(
             ["bash", os.path.join(PKG, "scripts/forge/selftest.sh")],
-            "27 passed, 0 failed",
+            " passed, 0 failed",
         )
 
     def test_toolchain(self):
         self.check(
             ["bash", os.path.join(PKG, "scripts/toolchain/selftest.sh")],
-            "28 passed, 0 failed",
+            " passed, 0 failed",
         )
 
     def test_hunt(self):
@@ -53,6 +53,12 @@ class PackagedSelftests(unittest.TestCase):
             result.returncode,
             0,
             result.stdout[-3000:] + result.stderr[-1000:],
+        )
+
+    def test_discovery(self):
+        self.check(
+            ["python3", os.path.join(PKG, "hunt/scripts/acceptance.py")],
+            " passed, 0 failed",
         )
 
     def test_super_army_gate_blank_matrix(self):

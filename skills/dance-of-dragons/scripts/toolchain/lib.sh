@@ -1,11 +1,8 @@
 #!/usr/bin/env bash
-# Shared helpers for dance-of-dragons-toolchain. Sourced, never executed.
+# Shared helpers for Dance of Dragons part 2 (toolchain). Sourced, never executed.
 # shellcheck shell=bash
-#
-# Layouts this file must survive:
-#   repo          skills/dance-of-dragons-toolchain/scripts/  (+ sibling defense skill)
-#   skill zip     <skill>/scripts/                            (defense absent)
-#   single-file   scripts/toolchain/                          (defense at scripts/defense/)
+# The skill root is found by walking up to SKILL.md. The scope guard, lab and evidence
+# scripts are bundled at scripts/defense/, so this part runs without part 1.
 _scripts_dir() { cd "$(dirname "${BASH_SOURCE[0]}")" && pwd; }
 _find_skill_dir() {
   local dir
@@ -36,6 +33,9 @@ else
   VENDOR_DIR="$SKILL_DIR/vendor"
 fi
 export VENDOR_DIR
+# Unpacked and fetched sources live outside the skill: a saved skill is a read-only copy.
+TOOLS_DIR="${DOD_TOOLS_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/dance-of-dragons/tools}"
+export TOOLS_DIR
 ENGAGEMENT="${ENGAGEMENT:-}"
 
 have() { command -v "$1" >/dev/null 2>&1; }
@@ -44,14 +44,12 @@ info() { printf '[%s] %s\n' "$(now_utc)" "$*" >&2; }
 warn() { printf '[%s] warn: %s\n' "$(now_utc)" "$*" >&2; }
 die()  { printf '[%s] error: %s\n' "$(now_utc)" "$1" >&2; exit "${2:-1}"; }
 
-# scope.py lives in the defense skill. Find it wherever this package was assembled.
+# The bundled scope guard; DEFENSE_DIR overrides it.
 scope_py() {
   local c
   for c in \
     "${DEFENSE_DIR:-}/scripts/scope.py" \
-    "$SKILL_DIR/../dance-of-dragons-defense/scripts/scope.py" \
     "$SKILL_DIR/scripts/defense/scope.py" \
-    "$SKILL_DIR/../scripts/defense/scope.py" \
     "$SKILL_DIR/scripts/scope.py"
   do
     [ -n "$c" ] && [ -f "$c" ] && { printf '%s\n' "$c"; return 0; }

@@ -68,6 +68,14 @@ Useful framework mappings: CWE for weakness classes, CAPEC for attack patterns, 
 - **Kernel module signature bypass**
 - **Local DoS via resource exhaustion** (CWE-400)
 
+**Platform-specific host seams** (tag by exact OS/build; see `references/os-ai-coverage.md`)
+
+- **Windows**: service/driver and registry ACL drift; named-pipe/COM impersonation boundaries; reparse-point and installer/updater races; application-control policy gaps.
+- **Linux/Unix/BSD**: capabilities, PAM/sudo/polkit and service-manager differences; jail/zone/namespace boundaries; package-maintainer/update paths; platform-specific ACL and filesystem semantics.
+- **macOS**: launchd job trust and permissions; TCC/entitlement scope; signing/notarization and Gatekeeper policy; app sandbox and update/recovery boundaries.
+- **iOS/Android**: device/app evidence separation; signing, permissions and IPC; boot/update provenance; backup, storage and lifecycle boundaries. Cross-reference section 20 rather than duplicating its existing mobile classes.
+- **Unknown/legacy**: unsupported configuration or proprietary format is a coverage gap, not a clean result. Firmware and hardware claims require the corresponding evidence.
+
 ## 4. Memory safety (memory corruption)
 
 - **Stack buffer overflow** (CWE-121)
@@ -618,6 +626,19 @@ conversation state: all of them attacker-influenceable in the wrong design.
 - **Config launches an arbitrary command**: `command`/`args` from a repo file (CWE-829)
 - **Secret in the MCP config**: token in `.mcp.json` committed to the repo (CWE-798)
 
+**Protocol, authorization and state-machine gaps** (validate against the target's exact MCP revision)
+
+- **JSON-RPC framing/correlation defects**: malformed or duplicate fields, notification/response confusion, request-ID reuse, schema differentials or parser disagreement.
+- **Capability/version confusion**: downgrade, unsafe fallback, stale capability cache, or a feature invoked without the expected negotiated boundary.
+- **Resource and roots authorization**: server reads outside the granted roots; URI normalization, scheme or symlink/reparse behavior differs between validation and use.
+- **Sampling/elicitation authority**: server-initiated model calls or user-input requests exceed the approved task, expose hidden context, or bypass per-action consent.
+- **Consent and delegated-identity defects**: approval not bound to exact client, tool, version, arguments, resource, target or expiry; stale approval replay; per-client consent omitted.
+- **OAuth flow defects**: redirect mismatch, state/CSRF failure, audience confusion, token passthrough or consent-cookie cross-client bleed.
+- **Session and tool-state races**: cross-tenant/session reuse, concurrent approval changes, cancellation/retry/idempotency bugs, replay or stale tool-definition execution.
+- **Transport boundary gaps**: missing HTTP origin/host validation or authentication, unsafe local stdio command/environment resolution, or unauthenticated remote trust.
+- **Audit/provenance loss**: tool/server/schema/model version changes or delegated identity absent from the record, blocking independent reconstruction.
+- **Resource and output boundary failures**: unbounded prompts/tool results, recursion/fan-out, unsafe rendering, error leakage, or sensitive context sent to an unapproved sink.
+
 
 ## 28. Correctness bugs: no CWE required
 
@@ -658,6 +679,14 @@ in the review-05 table: a lead here is valid with **no CWE**, and the engine kee
 - TODO / FIXME / XXX left on a path that matters
 - Test asserts the buggy behaviour, so the fix breaks the suite
 - Unused variable that was meant to be the check
+
+**Platform-conditional correctness**
+
+- Path separator, normalization, case-folding, Unicode and environment expansion differ across OS/filesystem.
+- Symlink, hardlink and Windows reparse-point semantics; atomic replacement, locking and permission inheritance vary by platform.
+- Platform API error/return values, service lifecycle, signals, cancellation and restart ordering diverge.
+- Locale, timezone, clock, 32/64-bit width, alignment and endianness assumptions fail on one supported build.
+- Policy/configuration precedence differs among defaults, environment, registry/profile, service manager, build flags and package scripts.
 
 
 ## 29. Unknown patterns: hunting what has no name

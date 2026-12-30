@@ -1,5 +1,5 @@
 # Telemetry plan. Copy to telemetry-plan.yaml and edit.
-# scripts/telemetry.sh reads the environment; this file is the record of what
+# scripts/defense/telemetry.sh reads the environment; this file is the record of what
 # you intended to capture, which the report cites in the appendix.
 
 engagement: ENGAGEMENT_NAME

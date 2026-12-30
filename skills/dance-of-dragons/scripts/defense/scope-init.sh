@@ -9,7 +9,7 @@ usage() {
   cat <<'USAGE'
 usage: scope-init.sh CLIENT ENGAGEMENT [--force] [-o FILE]
 
-Writes a scope file (default ./scope.yaml) from assets/scope.yaml.example with
+Writes a scope file (default ./scope.yaml) from assets/defense/scope.yaml.example with
 client and engagement filled in. Refuses to overwrite an existing file unless
 --force is given.
 USAGE
@@ -48,4 +48,4 @@ PY
 chmod 600 "$OUT" 2>/dev/null || true
 action scope.init "file=$OUT" "client=$CLIENT" "engagement=$ENG"
 info "wrote $OUT"
-info "next: edit allow/deny/windows, then scripts/scope.py --scope $OUT validate"
+info "next: edit allow/deny/windows, then scripts/defense/scope.py --scope $OUT validate"

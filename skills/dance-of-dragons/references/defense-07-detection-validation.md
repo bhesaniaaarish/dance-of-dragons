@@ -60,10 +60,10 @@ T1595,edge-firewall,yes,yes,184,fw-deny-rule,network-team
 T1078,idp-test-account,no,no,,,identity-team
 ```
 
-`scripts/coverage.sh record TECHNIQUE HOST EXECUTED DETECTED [MTTD] [RULE] [OWNER]`
+`scripts/defense/coverage.sh record TECHNIQUE HOST EXECUTED DETECTED [MTTD] [RULE] [OWNER]`
 appends a row, `coverage.sh summary` prints tests, detection rate, median MTTD and the
 untested count, and `coverage.sh gaps` lists every row that is `not-run` or `missed` with
-the owner to chase. `assets/purple-coverage.csv` is the starting file.
+the owner to chase. `assets/defense/purple-coverage.csv` is the starting file.
 
 Three rules keep the matrix honest:
 
@@ -73,7 +73,7 @@ Three rules keep the matrix honest:
 | `executed: no` rows stay in the file | the untested set is the most useful column in the report |
 | The matrix is the denominator | a detection rate without its test list is not a measurement |
 
-`assets/mitre-map.csv` maps each technique this skill can test safely to a
+`assets/defense/mitre-map.csv` maps each technique this skill can test safely to a
 permitted test class and a reference file. If a technique is not on that map, it is not
 testable under this skill's rules — write it in the report as "not tested, by design".
 

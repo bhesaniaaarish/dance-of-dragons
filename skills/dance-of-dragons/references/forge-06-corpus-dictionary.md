@@ -40,7 +40,7 @@ kw2="trailer"
 Build it from the binary and the source:
 
 ```bash
-scripts/dict-build.py ./build/fuzzer -o fuzz/parse.dict --min-len 3 --max 4096
+scripts/forge/dict-build.py ./build/fuzzer -o fuzz/parse.dict --min-len 3 --max 4096
 ```
 
 What to include: magic values, version strings, field names, protocol keywords, error strings
@@ -59,7 +59,7 @@ structure instead.
 | Token-level mutation | libFuzzer dictionary | low |
 | Custom mutator | `LLVMFuzzerCustomMutator` | medium |
 | Grammar | `libprotobuf-mutator`, `domato`, `Nautilus` | high |
-| Seed generator | `scripts/seed-gen.py` with a grammar file | low-medium |
+| Seed generator | `scripts/forge/seed-gen.py` with a grammar file | low-medium |
 | Round-trip | encode(parse(x)) then fuzz the encoder | low |
 
 Minimal grammar file for `seed-gen.py`:

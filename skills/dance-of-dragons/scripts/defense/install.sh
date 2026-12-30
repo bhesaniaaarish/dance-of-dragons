@@ -7,7 +7,7 @@
 #   DRY_RUN=1 install.sh --profile cloud
 set -uo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
-. "$(dirname "${BASH_SOURCE[0]}")/install/_lib.sh"
+. "$(dirname "${BASH_SOURCE[0]}")/install/lib.sh"
 
 GROUPS_DIR="$SCRIPTS_DIR/install/groups"
 
@@ -25,8 +25,8 @@ Groups: base, network, http, cloud, container, docs
   docs       pandoc, graphviz
 
 Every group is idempotent. DRY_RUN=1 prints what would happen.
-Versions are pinned in scripts/install/groups/<group>.txt and mirrored in
-references/10-tooling.md.
+Versions are pinned in scripts/defense/install/groups/<group>.txt and mirrored in
+references/defense-10-tooling.md.
 USAGE
 }
 

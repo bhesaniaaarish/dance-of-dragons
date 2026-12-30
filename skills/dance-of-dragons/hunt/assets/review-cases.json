@@ -1,0 +1,1376 @@
+[
+ {
+  "name": "py_async_fstring_sql",
+  "cwe": [
+   89
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from fastapi import FastAPI, Depends\nimport asyncio, os, httpx\napp = FastAPI()\n@app.get('/u')\nasync def u(name: str, db=Depends(get_db)):\n    return await db.fetch(f\"select * from u where n = '{name}'\")\n"
+  },
+  "good": {
+   "app.py": "from fastapi import FastAPI, Depends\nimport asyncio, os, httpx\napp = FastAPI()\n@app.get('/u')\nasync def u(name: str, db=Depends(get_db)):\n    return await db.fetch('select * from u where n = $1', name)\n"
+  }
+ },
+ {
+  "name": "py_depends_cmd",
+  "cwe": [
+   78,
+   77
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from fastapi import FastAPI, Depends\nimport asyncio, os, httpx\napp = FastAPI()\ndef params(host: str = ''):\n    return {'host': host}\n@app.get('/p')\nasync def p(q: dict = Depends(params)):\n    r = await asyncio.create_subprocess_shell('ping -c1 ' + q['host'])\n    return await r.wait()\n"
+  },
+  "good": {
+   "app.py": "from fastapi import FastAPI, Depends\nimport asyncio, os, httpx\napp = FastAPI()\ndef params(host: str = ''):\n    return {'host': host}\n@app.get('/p')\nasync def p(q: dict = Depends(params)):\n    r = await asyncio.create_subprocess_exec('ping', '-c1', '--', q['host'])\n    return await r.wait()\n"
+  }
+ },
+ {
+  "name": "py_class_attr_path",
+  "cwe": [
+   22,
+   73
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\nclass Store:\n    root = '/srv/data/'\n    def __init__(self, n): self.n = n\n    def read(self): return open(self.root + self.n).read()\n@app.route('/f')\ndef f():\n    return Store(request.args['n']).read()\n"
+  },
+  "good": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\nclass Store:\n    root = '/srv/data/'\n    def __init__(self, n): self.n = os.path.basename(n)\n    def read(self): return open(self.root + self.n).read()\n@app.route('/f')\ndef f():\n    return Store(request.args['n']).read()\n"
+  }
+ },
+ {
+  "name": "py_decode_after_check",
+  "cwe": [
+   22,
+   73,
+   180
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\nfrom urllib.parse import unquote\n@app.route('/f')\ndef f():\n    n = request.args['n']\n    if '..' in n or n.startswith('/'):\n        return 'no', 400\n    return open('/srv/' + unquote(n)).read()\n"
+  },
+  "good": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\nfrom urllib.parse import unquote\n@app.route('/f')\ndef f():\n    p = os.path.realpath('/srv/' + unquote(request.args['n']))\n    if not p.startswith('/srv/'):\n        return 'no', 400\n    return open(p).read()\n"
+  }
+ },
+ {
+  "name": "py_ssrf_walrus",
+  "cwe": [
+   918
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    if (u := request.json.get('url')):\n        return requests.get(u, timeout=3).text\n    return ''\n"
+  },
+  "good": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\nHOSTS = {'a': 'https://a.example.com/', 'b': 'https://b.example.com/'}\n@app.route('/x')\ndef x():\n    if (u := HOSTS.get(request.json.get('url'))):\n        return requests.get(u, timeout=3).text\n    return ''\n"
+  }
+ },
+ {
+  "name": "py_open_redirect",
+  "cwe": [
+   601
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\n@app.route('/login')\ndef login():\n    nxt = request.values.get('next') or '/'\n    return redirect(nxt)\n"
+  },
+  "good": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\n@app.route('/login')\ndef login():\n    nxt = request.values.get('next') or '/'\n    if nxt not in ('/', '/home'):\n        nxt = '/'\n    return redirect(nxt)\n"
+  }
+ },
+ {
+  "name": "py_decorator_cmd",
+  "cwe": [
+   78,
+   77
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\ndef with_name(fn):\n    def w(*a, **k):\n        return fn(request.args.get('name', ''), *a, **k)\n    return w\n@app.route('/d')\n@with_name\ndef d(name):\n    return subprocess.check_output(f'id {name}', shell=True)\n"
+  },
+  "good": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\ndef with_name(fn):\n    def w(*a, **k):\n        return fn(request.args.get('name', ''), *a, **k)\n    return w\n@app.route('/d')\n@with_name\ndef d(name):\n    return subprocess.check_output(['id', '--', name])\n"
+  }
+ },
+ {
+  "name": "py_ssti_format",
+  "cwe": [
+   94,
+   95,
+   1336,
+   79
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\nfrom flask import render_template_string\n@app.route('/h')\ndef h():\n    return render_template_string('<p>Hi {}</p>'.format(request.args['n']))\n"
+  },
+  "good": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\nfrom flask import render_template_string\n@app.route('/h')\ndef h():\n    return render_template_string('<p>Hi {{ n }}</p>', n=request.args['n'])\n"
+  }
+ },
+ {
+  "name": "py_pickle_cookie",
+  "cwe": [
+   502
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\nimport base64, pickle\n@app.before_request\ndef load():\n    c = request.cookies.get('s')\n    if c: request.user = pickle.loads(base64.b64decode(c))\n"
+  },
+  "good": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\nimport base64, json\n@app.before_request\ndef load():\n    c = request.cookies.get('s')\n    if c: request.user = json.loads(base64.b64decode(c))\n"
+  }
+ },
+ {
+  "name": "py_idor",
+  "cwe": [
+   639,
+   862,
+   863
+  ],
+  "round": 1,
+  "bad": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\n@app.route('/inv/<int:i>')\n@login_required\ndef inv(i):\n    return Invoice.query.get(i).to_json()\n"
+  },
+  "good": {
+   "app.py": "from flask import Flask, request, redirect, session\nimport os, subprocess, requests, sqlite3\napp = Flask(__name__)\n@app.route('/inv/<int:i>')\n@login_required\ndef inv(i):\n    return Invoice.query.filter_by(id=i, owner_id=current_user.id).first_or_404().to_json()\n"
+  }
+ },
+ {
+  "name": "js_destructure_sql",
+  "cwe": [
+   89
+  ],
+  "round": 1,
+  "bad": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\napp.get('/u', async (req, res) => { const { query: { name = '' } } = req; const r = await pool.query(`select * from u where n = '${name}'`); res.json(r.rows); });\n"
+  },
+  "good": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\napp.get('/u', async (req, res) => { const { query: { name = '' } } = req; const r = await pool.query('select * from u where n = $1', [name]); res.json(r.rows); });\n"
+  }
+ },
+ {
+  "name": "js_router_cmd",
+  "cwe": [
+   78,
+   77
+  ],
+  "round": 1,
+  "bad": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\nconst router = express.Router();\nconst run = (h) => new Promise(ok => cp.exec(`dig ${h}`, (e, o) => ok(o)));\nrouter.post('/dig', async (req, res) => res.send(await run(req.body?.host)));\nmodule.exports = router;\n"
+  },
+  "good": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\nconst router = express.Router();\nconst run = (h) => new Promise(ok => cp.execFile('dig', ['--', h], (e, o) => ok(o)));\nrouter.post('/dig', async (req, res) => res.send(await run(req.body?.host)));\nmodule.exports = router;\n"
+  }
+ },
+ {
+  "name": "js_proto_merge",
+  "cwe": [
+   1321,
+   915
+  ],
+  "round": 1,
+  "bad": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\nfunction merge(t, s) { for (const k in s) { if (s[k] && typeof s[k] === 'object') { t[k] = merge(t[k] || {}, s[k]); } else { t[k] = s[k]; } } return t; }\napp.post('/c', (req, res) => { merge(conf, req.body); res.end(); });\n"
+  },
+  "good": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\nfunction merge(t, s) { for (const k of Object.keys(s)) { if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue; if (s[k] && typeof s[k] === 'object') { t[k] = merge(t[k] || {}, s[k]); } else { t[k] = s[k]; } } return t; }\napp.post('/c', (req, res) => { merge(conf, req.body); res.end(); });\n"
+  }
+ },
+ {
+  "name": "js_path_decode_after",
+  "cwe": [
+   22,
+   73,
+   180
+  ],
+  "round": 1,
+  "bad": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\napp.get('/f', (req, res) => { const n = req.query.n; if (n.includes('..')) return res.sendStatus(400); fs.readFile('/srv/' + decodeURIComponent(n), (e, d) => res.end(d)); });\n"
+  },
+  "good": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\napp.get('/f', (req, res) => { const p = path.resolve('/srv', decodeURIComponent(req.query.n)); if (!p.startsWith('/srv' + path.sep)) return res.sendStatus(400); fs.readFile(p, (e, d) => res.end(d)); });\n"
+  }
+ },
+ {
+  "name": "ts_ssrf_optional",
+  "cwe": [
+   918
+  ],
+  "round": 1,
+  "bad": {
+   "app.ts": "import express, { Request, Response } from 'express';\nconst app = express();\napp.post('/hook', async (req: Request, res: Response) => { const target: string = req.body?.cfg?.url ?? ''; const r = await fetch(target); res.send(await r.text()); });\n"
+  },
+  "good": {
+   "app.ts": "import express, { Request, Response } from 'express';\nconst app = express();\nconst OK: Record<string, string> = { a: 'https://a.example.com/h' };\napp.post('/hook', async (req: Request, res: Response) => { if (req.body?.k !== 'a') { res.sendStatus(400); return; } const r = await fetch(OK['a']); res.send(await r.text()); });\n"
+  }
+ },
+ {
+  "name": "js_xss_tpl",
+  "cwe": [
+   79
+  ],
+  "round": 1,
+  "bad": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\napp.get('/s', (req, res) => { const { q } = req.query; res.send(`<h1>Results for ${q}</h1>`); });\n"
+  },
+  "good": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\nconst esc = require('escape-html');\napp.get('/s', (req, res) => { const { q } = req.query; res.send(`<h1>Results for ${esc(q)}</h1>`); });\n"
+  }
+ },
+ {
+  "name": "js_redirect",
+  "cwe": [
+   601
+  ],
+  "round": 1,
+  "bad": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\napp.get('/out', (req, res) => res.redirect(req.query['to'] || '/'));\n"
+  },
+  "good": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\napp.get('/out', (req, res) => { const t = ['/a', '/b'].includes(req.query['to']) ? req.query['to'] : '/'; res.redirect(t); });\n"
+  }
+ },
+ {
+  "name": "js_nosql",
+  "cwe": [
+   943,
+   89
+  ],
+  "round": 1,
+  "bad": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\napp.post('/login', async (req, res) => { const u = await db.collection('u').findOne({ name: req.body.name, pw: req.body.pw }); res.json(!!u); });\n"
+  },
+  "good": {
+   "app.js": "const express = require('express'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');\nconst app = express(); app.use(express.json());\napp.post('/login', async (req, res) => { const u = await db.collection('u').findOne({ name: String(req.body.name), pw: String(req.body.pw) }); res.json(!!u); });\n"
+  }
+ },
+ {
+  "name": "java_spring_sql",
+  "cwe": [
+   89
+  ],
+  "round": 1,
+  "bad": {
+   "app.java": "import org.springframework.web.bind.annotation.*; import org.springframework.jdbc.core.JdbcTemplate; import java.nio.file.*; import java.io.*;\n@RestController\nclass C {\n  JdbcTemplate jdbc;\n  @GetMapping(\"/u\")\n  public Object u(@RequestParam String name) { return jdbc.queryForList(String.format(\"select * from u where n='%s'\", name)); }\n}\n"
+  },
+  "good": {
+   "app.java": "import org.springframework.web.bind.annotation.*; import org.springframework.jdbc.core.JdbcTemplate; import java.nio.file.*; import java.io.*;\n@RestController\nclass C {\n  JdbcTemplate jdbc;\n  @GetMapping(\"/u\")\n  public Object u(@RequestParam String name) { return jdbc.queryForList(\"select * from u where n=?\", name); }\n}\n"
+  }
+ },
+ {
+  "name": "java_spring_path",
+  "cwe": [
+   22,
+   73
+  ],
+  "round": 1,
+  "bad": {
+   "app.java": "import org.springframework.web.bind.annotation.*; import org.springframework.jdbc.core.JdbcTemplate; import java.nio.file.*; import java.io.*;\n@RestController\nclass C {\n  JdbcTemplate jdbc;\n  @GetMapping(\"/f/{n}\")\n  public byte[] f(@PathVariable(\"n\") String n) throws IOException { return Files.readAllBytes(Paths.get(\"/srv\", n)); }\n}\n"
+  },
+  "good": {
+   "app.java": "import org.springframework.web.bind.annotation.*; import org.springframework.jdbc.core.JdbcTemplate; import java.nio.file.*; import java.io.*;\n@RestController\nclass C {\n  JdbcTemplate jdbc;\n  @GetMapping(\"/f/{n}\")\n  public byte[] f(@PathVariable(\"n\") String n) throws IOException { Path b = Paths.get(\"/srv\"); Path p = b.resolve(n).normalize(); if (!p.startsWith(b)) throw new IOException(); return Files.readAllBytes(p); }\n}\n"
+  }
+ },
+ {
+  "name": "java_builder_cmd",
+  "cwe": [
+   78,
+   77
+  ],
+  "round": 1,
+  "bad": {
+   "app.java": "import org.springframework.web.bind.annotation.*; import org.springframework.jdbc.core.JdbcTemplate; import java.nio.file.*; import java.io.*;\n@RestController\nclass C {\n  JdbcTemplate jdbc;\n  @PostMapping(\"/z\")\n  public void z(@RequestBody java.util.Map<String,String> b) throws IOException { new ProcessBuilder(\"sh\", \"-c\", \"zip \" + b.get(\"n\")).start(); }\n}\n"
+  },
+  "good": {
+   "app.java": "import org.springframework.web.bind.annotation.*; import org.springframework.jdbc.core.JdbcTemplate; import java.nio.file.*; import java.io.*;\n@RestController\nclass C {\n  JdbcTemplate jdbc;\n  @PostMapping(\"/z\")\n  public void z(@RequestBody java.util.Map<String,String> b) throws IOException { new ProcessBuilder(\"zip\", \"--\", b.get(\"n\")).start(); }\n}\n"
+  }
+ },
+ {
+  "name": "java_xxe",
+  "cwe": [
+   611
+  ],
+  "round": 1,
+  "bad": {
+   "app.java": "import org.springframework.web.bind.annotation.*; import org.springframework.jdbc.core.JdbcTemplate; import java.nio.file.*; import java.io.*;\n@RestController\nclass C {\n  JdbcTemplate jdbc;\n  @PostMapping(\"/x\")\n  public void x(@RequestBody String b) throws Exception { javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new ByteArrayInputStream(b.getBytes())); }\n}\n"
+  },
+  "good": {
+   "app.java": "import org.springframework.web.bind.annotation.*; import org.springframework.jdbc.core.JdbcTemplate; import java.nio.file.*; import java.io.*;\n@RestController\nclass C {\n  JdbcTemplate jdbc;\n  @PostMapping(\"/x\")\n  public void x(@RequestBody String b) throws Exception { var f = javax.xml.parsers.DocumentBuilderFactory.newInstance(); f.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true); f.newDocumentBuilder().parse(new ByteArrayInputStream(b.getBytes())); }\n}\n"
+  }
+ },
+ {
+  "name": "c_mul_overflow",
+  "cwe": [
+   119,
+   120,
+   121,
+   122,
+   125,
+   787,
+   131,
+   190,
+   680,
+   129,
+   130,
+   193,
+   195,
+   789,
+   805,
+   20
+  ],
+  "round": 1,
+  "bad": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nstruct it { char b[64]; };\nstruct it *rd(int fd) { uint32_t n; if (read(fd, &n, 4) != 4) return 0; struct it *p = malloc(n * (uint32_t)sizeof(struct it)); if (!p) return 0; for (uint32_t i = 0; i < n; i++) if (read(fd, p[i].b, 64) != 64) break; return p; }\n"
+  },
+  "good": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nstruct it { char b[64]; };\nstruct it *rd(int fd) { uint32_t n; if (read(fd, &n, 4) != 4 || n > 1000) return 0; struct it *p = calloc(n, sizeof(struct it)); if (!p) return 0; for (uint32_t i = 0; i < n; i++) if (read(fd, p[i].b, 64) != 64) break; return p; }\n"
+  }
+ },
+ {
+  "name": "c_off_by_one",
+  "cwe": [
+   119,
+   120,
+   121,
+   122,
+   125,
+   787,
+   131,
+   190,
+   680,
+   129,
+   130,
+   193,
+   195,
+   789,
+   805,
+   20
+  ],
+  "round": 1,
+  "bad": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nvoid g(int s) { char b[32]; ssize_t n = recv(s, b, sizeof b, 0); if (n < 0) return; b[n] = 0; puts(b); }\n"
+  },
+  "good": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nvoid g(int s) { char b[32]; ssize_t n = recv(s, b, sizeof b - 1, 0); if (n < 0) return; b[n] = 0; puts(b); }\n"
+  }
+ },
+ {
+  "name": "c_uaf_field",
+  "cwe": [
+   416,
+   415
+  ],
+  "round": 1,
+  "bad": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nstruct conn { char *buf; int n; };\nvoid drop(struct conn *c) { free(c->buf); }\nint h(struct conn *c) { if (c->n > 9) drop(c); return c->buf[0]; }\n"
+  },
+  "good": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nstruct conn { char *buf; int n; };\nvoid drop(struct conn *c) { free(c->buf); c->buf = NULL; }\nint h(struct conn *c) { if (c->n > 9) { drop(c); return -1; } return c->buf[0]; }\n"
+  }
+ },
+ {
+  "name": "c_format",
+  "cwe": [
+   134
+  ],
+  "round": 1,
+  "bad": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nstatic void lg(const char *m) { fprintf(stderr, m); }\nvoid k(int s) { char b[128]; ssize_t n = recv(s, b, 127, 0); if (n < 0) return; b[n] = 0; lg(b); }\n"
+  },
+  "good": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nstatic void lg(const char *m) { fprintf(stderr, \"%s\", m); }\nvoid k(int s) { char b[128]; ssize_t n = recv(s, b, 127, 0); if (n < 0) return; b[n] = 0; lg(b); }\n"
+  }
+ },
+ {
+  "name": "c_signed_len",
+  "cwe": [
+   119,
+   120,
+   121,
+   122,
+   125,
+   787,
+   131,
+   190,
+   680,
+   129,
+   130,
+   193,
+   195,
+   789,
+   805,
+   20
+  ],
+  "round": 1,
+  "bad": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nint m(int s, char *in) { char out[64]; int n; if (recv(s, &n, 4, 0) != 4) return -1; if (n > 64) return -1; memcpy(out, in, n); return out[0]; }\n"
+  },
+  "good": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nint m(int s, char *in) { char out[64]; int n; if (recv(s, &n, 4, 0) != 4) return -1; if (n < 1 || n > 64) return -1; memcpy(out, in, n); return out[0]; }\n"
+  }
+ },
+ {
+  "name": "c_tlv_oob_read",
+  "cwe": [
+   119,
+   120,
+   121,
+   122,
+   125,
+   787,
+   131,
+   190,
+   680,
+   129,
+   130,
+   193,
+   195,
+   789,
+   805,
+   20
+  ],
+  "round": 1,
+  "bad": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nint t(const uint8_t *p, size_t len) { uint8_t o[256]; size_t i = 0; while (i + 2 <= len) { size_t l = p[i + 1]; memcpy(o, p + i + 2, l); i += 2 + l; } return o[0]; }\n"
+  },
+  "good": {
+   "app.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <unistd.h>\n#include <sys/socket.h>\nint t(const uint8_t *p, size_t len) { uint8_t o[256] = {0}; size_t i = 0; while (i + 2 <= len) { size_t l = p[i + 1]; if (l > len - i - 2) return -1; memcpy(o, p + i + 2, l); i += 2 + l; } return o[0]; }\n"
+  }
+ },
+ {
+  "name": "py_django_orderby_multi",
+  "cwe": [
+   89
+  ],
+  "round": 2,
+  "bad": {
+   "shop/repo.py": "from django.db import connection\nclass OrderRepo:\n    def search(self, sort):\n        with connection.cursor() as cur:\n            cur.execute('select id from orders order by %s' % sort)\n            return cur.fetchall()\n",
+   "shop/__init__.py": "",
+   "shop/views.py": "from django.http import HttpResponse, JsonResponse\nfrom django.views import View\nfrom .repo import OrderRepo\nclass OrderView(View):\n    def get(self, request, *args, **kw):\n        rows = OrderRepo().search(request.GET.get('sort', 'id'))\n        return JsonResponse({'rows': rows})\n"
+  },
+  "good": {
+   "shop/repo.py": "from django.db import connection\nCOLS = {'id': 'id', 'date': 'created_at'}\nclass OrderRepo:\n    def search(self, sort):\n        with connection.cursor() as cur:\n            cur.execute('select id from orders order by %s' % COLS.get(sort, 'id'))\n            return cur.fetchall()\n",
+   "shop/__init__.py": "",
+   "shop/views.py": "from django.http import HttpResponse, JsonResponse\nfrom django.views import View\nfrom .repo import OrderRepo\nclass OrderView(View):\n    def get(self, request, *args, **kw):\n        rows = OrderRepo().search(request.GET.get('sort', 'id'))\n        return JsonResponse({'rows': rows})\n"
+  }
+ },
+ {
+  "name": "py_template_method_upload",
+  "cwe": [
+   22,
+   73,
+   434
+  ],
+  "round": 2,
+  "bad": {
+   "a/base.py": "import os\nclass Base:\n    def __init__(self, root): self.root = root\n    def target(self, name): raise NotImplementedError\n    def save(self, name, data):\n        p = self.target(name)\n        with open(p, 'wb') as f: f.write(data)\n        return p\n",
+   "a/__init__.py": "",
+   "a/api.py": "from fastapi import FastAPI, UploadFile\nfrom .store import DiskStore\napp = FastAPI()\nstore = DiskStore('/srv/up')\n@app.post('/up')\nasync def up(file: UploadFile):\n    return {'at': store.save(file.filename, await file.read())}\n",
+   "a/store.py": "import os\nfrom .base import Base\nclass DiskStore(Base):\n    def target(self, name): return os.path.join(self.root, name)\n"
+  },
+  "good": {
+   "a/base.py": "import os\nclass Base:\n    def __init__(self, root): self.root = root\n    def target(self, name): raise NotImplementedError\n    def save(self, name, data):\n        p = self.target(name)\n        with open(p, 'wb') as f: f.write(data)\n        return p\n",
+   "a/__init__.py": "",
+   "a/api.py": "from fastapi import FastAPI, UploadFile\nfrom .store import DiskStore\napp = FastAPI()\nstore = DiskStore('/srv/up')\n@app.post('/up')\nasync def up(file: UploadFile):\n    return {'at': store.save(file.filename, await file.read())}\n",
+   "a/store.py": "import os, uuid\nfrom .base import Base\nclass DiskStore(Base):\n    def target(self, name): return os.path.join(self.root, uuid.uuid4().hex)\n"
+  },
+  "note": "The safe twin stores under a random name without a type check. A lead there is accepted."
+ },
+ {
+  "name": "py_tar_slip",
+  "cwe": [
+   22,
+   73
+  ],
+  "round": 2,
+  "bad": {
+   "app.py": "import tarfile\nfrom flask import Flask, request\napp = Flask(__name__)\n@app.post('/import')\ndef imp():\n    with tarfile.open(fileobj=request.files['f'].stream) as t:\n        t.extractall('/srv/in')\n    return 'ok'\n"
+  },
+  "good": {
+   "app.py": "import tarfile\nfrom flask import Flask, request\napp = Flask(__name__)\n@app.post('/import')\ndef imp():\n    with tarfile.open(fileobj=request.files['f'].stream) as t:\n        t.extractall('/srv/in', filter='data')\n    return 'ok'\n"
+  }
+ },
+ {
+  "name": "py_drf_allowany_delete",
+  "cwe": [
+   862,
+   306,
+   863,
+   285
+  ],
+  "round": 2,
+  "bad": {
+   "api/v.py": "from rest_framework.decorators import api_view, permission_classes\nfrom rest_framework.permissions import AllowAny\nfrom rest_framework.response import Response\nfrom .models import Account\n@api_view(['DELETE'])\n@permission_classes([AllowAny])\ndef drop(request, pk):\n    Account.objects.filter(pk=pk).delete()\n    return Response(status=204)\n"
+  },
+  "good": {
+   "api/v.py": "from rest_framework.decorators import api_view, permission_classes\nfrom rest_framework.permissions import IsAdminUser\nfrom rest_framework.response import Response\nfrom .models import Account\n@api_view(['DELETE'])\n@permission_classes([IsAdminUser])\ndef drop(request, pk):\n    Account.objects.filter(pk=pk).delete()\n    return Response(status=204)\n"
+  }
+ },
+ {
+  "name": "py_jwt_noverify",
+  "cwe": [
+   347,
+   345,
+   287
+  ],
+  "round": 2,
+  "bad": {
+   "s/app.py": "import jwt\nfrom fastapi import FastAPI, Header, HTTPException\nfrom .conf import KEY\napp = FastAPI()\ndef who(tok):\n    return jwt.decode(tok, options={'verify_signature': False})['sub']\n@app.get('/me')\ndef me(authorization: str = Header()):\n    return {'me': who(authorization)}\n"
+  },
+  "good": {
+   "s/app.py": "import jwt\nfrom fastapi import FastAPI, Header, HTTPException\nfrom .conf import KEY\napp = FastAPI()\ndef who(tok):\n    return jwt.decode(tok, KEY, algorithms=['HS256'])['sub']\n@app.get('/me')\ndef me(authorization: str = Header()):\n    return {'me': who(authorization)}\n"
+  }
+ },
+ {
+  "name": "py_mcp_tool_cmd",
+  "cwe": [
+   78,
+   77,
+   88
+  ],
+  "round": 2,
+  "bad": {
+   "srv.py": "import subprocess\nfrom mcp.server.fastmcp import FastMCP\nmcp = FastMCP('git')\n@mcp.tool()\ndef log(branch: str) -> str:\n    \"\"\"Show the log of a branch.\"\"\"\n    return subprocess.run(f'git log {branch}', shell=True, capture_output=True, text=True).stdout\n"
+  },
+  "good": {
+   "srv.py": "import subprocess\nfrom mcp.server.fastmcp import FastMCP\nmcp = FastMCP('git')\n@mcp.tool()\ndef log(branch: str) -> str:\n    \"\"\"Show the log of a branch.\"\"\"\n    return subprocess.run(['git', 'log', '--end-of-options', branch], capture_output=True, text=True).stdout\n"
+  }
+ },
+ {
+  "name": "py_llm_eval",
+  "cwe": [
+   94,
+   95
+  ],
+  "round": 2,
+  "bad": {
+   "bot.py": "from openai import OpenAI\nfrom flask import Flask, request\nimport math\napp = Flask(__name__)\ncli = OpenAI()\n@app.post('/calc')\ndef calc():\n    r = cli.chat.completions.create(model='m', messages=[{'role': 'user', 'content': request.json['q']}])\n    return {'v': eval(r.choices[0].message.content)}\n"
+  },
+  "good": {
+   "bot.py": "from openai import OpenAI\nfrom flask import Flask, request\nimport ast\napp = Flask(__name__)\ncli = OpenAI()\n@app.post('/calc')\ndef calc():\n    r = cli.chat.completions.create(model='m', messages=[{'role': 'user', 'content': request.json['q']}])\n    return {'v': ast.literal_eval(r.choices[0].message.content)}\n"
+  }
+ },
+ {
+  "name": "ts_nest_typeorm",
+  "cwe": [
+   89
+  ],
+  "round": 2,
+  "bad": {
+   "src/user.controller.ts": "import { Controller, Get, Query } from '@nestjs/common';\nimport { UserService } from './user.service';\n@Controller('users')\nexport class UserController {\n  constructor(private readonly users: UserService) {}\n  @Get()\n  find(@Query('name') name: string) { return this.users.byName(name); }\n}\n",
+   "src/user.service.ts": "import { Injectable } from '@nestjs/common';\nimport { DataSource } from 'typeorm';\n@Injectable()\nexport class UserService {\n  constructor(private readonly ds: DataSource) {}\n  byName(name: string) { return this.ds.query(`select * from users where name = '${name}'`); }\n}\n"
+  },
+  "good": {
+   "src/user.controller.ts": "import { Controller, Get, Query } from '@nestjs/common';\nimport { UserService } from './user.service';\n@Controller('users')\nexport class UserController {\n  constructor(private readonly users: UserService) {}\n  @Get()\n  find(@Query('name') name: string) { return this.users.byName(name); }\n}\n",
+   "src/user.service.ts": "import { Injectable } from '@nestjs/common';\nimport { DataSource } from 'typeorm';\n@Injectable()\nexport class UserService {\n  constructor(private readonly ds: DataSource) {}\n  byName(name: string) { return this.ds.query('select * from users where name = $1', [name]); }\n}\n"
+  }
+ },
+ {
+  "name": "js_koa_path",
+  "cwe": [
+   22,
+   73
+  ],
+  "round": 2,
+  "bad": {
+   "s.js": "const Koa = require('koa'); const Router = require('@koa/router'); const fsp = require('fs/promises'); const path = require('path');\nconst r = new Router();\nr.get('/doc/:name', async (ctx) => { ctx.body = await fsp.readFile(path.join('/srv/docs', ctx.params.name)); });\nnew Koa().use(r.routes()).listen(3000);\n"
+  },
+  "good": {
+   "s.js": "const Koa = require('koa'); const Router = require('@koa/router'); const fsp = require('fs/promises'); const path = require('path');\nconst r = new Router();\nr.get('/doc/:name', async (ctx) => { ctx.body = await fsp.readFile(path.join('/srv/docs', path.basename(ctx.params.name))); });\nnew Koa().use(r.routes()).listen(3000);\n"
+  }
+ },
+ {
+  "name": "js_fastify_cmd",
+  "cwe": [
+   78,
+   77
+  ],
+  "round": 2,
+  "bad": {
+   "s.js": "const fastify = require('fastify')(); const { execSync } = require('child_process');\nfastify.get('/convert', { schema: { querystring: { type: 'object', properties: { size: { type: 'string' } } } } }, async (request, reply) => {\n  const { size } = request.query;\n  return execSync('convert in.png -resize ' + size + ' out.png').toString();\n});\nfastify.listen({ port: 1 });\n"
+  },
+  "good": {
+   "s.js": "const fastify = require('fastify')(); const { execSync } = require('child_process');\nfastify.get('/convert', { schema: { querystring: { type: 'object', properties: { size: { type: 'integer' } } } } }, async (request, reply) => {\n  const { size } = request.query;\n  return execSync('convert in.png -resize ' + Number(size) + ' out.png').toString();\n});\nfastify.listen({ port: 1 });\n"
+  }
+ },
+ {
+  "name": "js_esm_ssrf_promise",
+  "cwe": [
+   918
+  ],
+  "round": 2,
+  "bad": {
+   "app.mjs": "import express from 'express';\nimport { preview } from './preview.js';\nconst app = express();\napp.get('/preview', (req, res, next) => preview(req.query.u).then((t) => res.json({ t })).catch(next));\napp.listen(1);\n",
+   "preview.js": "import axios from 'axios';\nexport const preview = (u) => axios.get(u).then(({ data }) => data.title);\n"
+  },
+  "good": {
+   "app.mjs": "import express from 'express';\nimport { preview } from './preview.js';\nconst app = express();\napp.get('/preview', (req, res, next) => preview(req.query.u).then((t) => res.json({ t })).catch(next));\napp.listen(1);\n",
+   "preview.js": "import axios from 'axios';\nconst HOSTS = new Set(['a.example.com']);\nexport const preview = async (u) => { const x = new URL(u); if (x.protocol !== 'https:' || !HOSTS.has(x.hostname)) throw new Error('host'); return axios.get(x.href, { maxRedirects: 0 }).then(({ data }) => data.title); };\n"
+  }
+ },
+ {
+  "name": "js_regex_injection",
+  "cwe": [
+   1333,
+   400,
+   625
+  ],
+  "round": 2,
+  "bad": {
+   "a.js": "const express = require('express'); const app = express();\napp.get('/find', (req, res) => { const rx = new RegExp(req.query.q, 'i'); res.json(items.filter((i) => rx.test(i.name))); });\n"
+  },
+  "good": {
+   "a.js": "const esc = (s) => String(s).replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\nconst express = require('express'); const app = express();\napp.get('/find', (req, res) => { const rx = new RegExp(esc(req.query.q), 'i'); res.json(items.filter((i) => rx.test(i.name))); });\n"
+  }
+ },
+ {
+  "name": "js_mass_assign",
+  "cwe": [
+   915
+  ],
+  "round": 2,
+  "bad": {
+   "a.js": "const express = require('express'); const app = express(); app.use(express.json());\napp.patch('/me', auth, async (req, res) => { const u = await User.findByPk(req.user.id); await u.update(req.body); res.json({ ok: true }); });\n"
+  },
+  "good": {
+   "a.js": "const express = require('express'); const app = express(); app.use(express.json());\napp.patch('/me', auth, async (req, res) => { const u = await User.findByPk(req.user.id); await u.update({ name: req.body.name, bio: req.body.bio }); res.json({ ok: true }); });\n"
+  }
+ },
+ {
+  "name": "ts_mcp_path",
+  "cwe": [
+   22,
+   73
+  ],
+  "round": 2,
+  "bad": {
+   "srv.ts": "import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';\nimport { z } from 'zod';\nimport { readFile } from 'node:fs/promises';\nimport path from 'node:path';\nconst ROOT = '/srv/notes';\nconst s = new McpServer({ name: 'n', version: '1' });\ns.tool('read_note', { file: z.string() }, async ({ file }) => {\n  const p = path.resolve(ROOT, file);\n  return { content: [{ type: 'text', text: await readFile(p, 'utf8') }] };\n});\n"
+  },
+  "good": {
+   "srv.ts": "import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';\nimport { z } from 'zod';\nimport { readFile } from 'node:fs/promises';\nimport path from 'node:path';\nconst ROOT = '/srv/notes';\nconst s = new McpServer({ name: 'n', version: '1' });\ns.tool('read_note', { file: z.string() }, async ({ file }) => {\n  const p = path.resolve(ROOT, file);\n  if (!p.startsWith(ROOT + path.sep)) throw new Error('outside');\n  return { content: [{ type: 'text', text: await readFile(p, 'utf8') }] };\n});\n"
+  }
+ },
+ {
+  "name": "java_jpql_dto",
+  "cwe": [
+   89,
+   564,
+   943
+  ],
+  "round": 2,
+  "bad": {
+   "a/PC.java": "package a; import org.springframework.web.bind.annotation.*;\n@RestController @RequestMapping(\"/p\") public class PC { private final PS s; PC(PS s) { this.s = s; }\n @GetMapping public Object f(@RequestParam(\"q\") String q) { return s.find(new Crit(q)); } }\n",
+   "a/Crit.java": "package a; public class Crit { private final String term; public Crit(String term) { this.term = term; } public String getTerm() { return term; } }\n",
+   "a/PS.java": "package a; import jakarta.persistence.*; import org.springframework.stereotype.Service;\n@Service public class PS { @PersistenceContext EntityManager em;\n public Object find(Crit c) { return em.createQuery(\"from P p where p.name = '\" + c.getTerm() + \"'\").getResultList(); } }\n"
+  },
+  "good": {
+   "a/PC.java": "package a; import org.springframework.web.bind.annotation.*;\n@RestController @RequestMapping(\"/p\") public class PC { private final PS s; PC(PS s) { this.s = s; }\n @GetMapping public Object f(@RequestParam(\"q\") String q) { return s.find(new Crit(q)); } }\n",
+   "a/Crit.java": "package a; public class Crit { private final String term; public Crit(String term) { this.term = term; } public String getTerm() { return term; } }\n",
+   "a/PS.java": "package a; import jakarta.persistence.*; import org.springframework.stereotype.Service;\n@Service public class PS { @PersistenceContext EntityManager em;\n public Object find(Crit c) { return em.createQuery(\"from P p where p.name = :t\").setParameter(\"t\", c.getTerm()).getResultList(); } }\n"
+  }
+ },
+ {
+  "name": "java_jaxrs_path",
+  "cwe": [
+   22,
+   73
+  ],
+  "round": 2,
+  "bad": {
+   "R.java": "import javax.ws.rs.*; import javax.ws.rs.core.*; import java.io.*;\n@Path(\"/r\") public class R {\n @GET @Path(\"{f}\") @Produces(\"application/pdf\") public Response g(@PathParam(\"f\") String f) throws IOException {\n  File base = new File(\"/srv/r\"); File x = new File(base, f);\n  return Response.ok(new FileInputStream(x)).build(); } }\n"
+  },
+  "good": {
+   "R.java": "import javax.ws.rs.*; import javax.ws.rs.core.*; import java.io.*;\n@Path(\"/r\") public class R {\n @GET @Path(\"{f}\") @Produces(\"application/pdf\") public Response g(@PathParam(\"f\") String f) throws IOException {\n  File base = new File(\"/srv/r\"); File x = new File(base, f);\n  if (!x.getCanonicalPath().startsWith(base.getCanonicalPath() + File.separator)) throw new NotFoundException();\n  return Response.ok(new FileInputStream(x)).build(); } }\n"
+  }
+ },
+ {
+  "name": "java_zip_slip",
+  "cwe": [
+   22,
+   73
+  ],
+  "round": 2,
+  "bad": {
+   "U.java": "import java.io.*; import java.util.zip.*; import java.nio.file.*;\npublic class U { public static void un(InputStream in, Path d) throws IOException { try (ZipInputStream z = new ZipInputStream(in)) { ZipEntry e; while ((e = z.getNextEntry()) != null) { Path o = d.resolve(e.getName()); Files.copy(z, o); } } } }\n"
+  },
+  "good": {
+   "U.java": "import java.io.*; import java.util.zip.*; import java.nio.file.*;\npublic class U { public static void un(InputStream in, Path d) throws IOException { try (ZipInputStream z = new ZipInputStream(in)) { ZipEntry e; while ((e = z.getNextEntry()) != null) { Path o = d.resolve(e.getName()).normalize(); if (!o.startsWith(d)) throw new IOException(\"bad\"); Files.copy(z, o); } } } }\n"
+  }
+ },
+ {
+  "name": "java_deser_header",
+  "cwe": [
+   502
+  ],
+  "round": 2,
+  "bad": {
+   "S.java": "import org.springframework.web.bind.annotation.*; import org.springframework.web.client.RestTemplate; import java.io.*; import java.util.Base64;\n@RestController class S { @PostMapping(\"/s\") String s(@RequestHeader(\"X-State\") String h) throws Exception { ObjectInputStream i = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(h))); return i.readObject().toString(); } }\n"
+  },
+  "good": {
+   "S.java": "import org.springframework.web.bind.annotation.*; import org.springframework.web.client.RestTemplate; import java.io.*; import java.util.Base64;\n@RestController class S { @PostMapping(\"/s\") String s(@RequestHeader(\"X-State\") String h) throws Exception { ObjectInputStream i = new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(h))); i.setObjectInputFilter(ObjectInputFilter.Config.createFilter(\"java.lang.String;!*\")); return String.valueOf(((String) i.readObject()).length()); } }\n"
+  }
+ },
+ {
+  "name": "c_multi_name_len",
+  "cwe": [
+   119,
+   120,
+   121,
+   122,
+   125,
+   787,
+   131,
+   190,
+   191,
+   680,
+   129,
+   130,
+   193,
+   195,
+   789,
+   805,
+   20,
+   126,
+   127,
+   369
+  ],
+  "round": 2,
+  "bad": {
+   "opt.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include \"buf.h\"\nstruct opt { char name[32]; };\nint opt_read(struct rd *r, struct opt *o) { uint16_t l = rd16(r); if (l > r->n - r->at) return -1; memcpy(o->name, r->p + r->at, l); r->at += l; return 0; }\n",
+   "main.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include \"buf.h\"\nstruct opt { char name[32]; };\nint opt_read(struct rd *r, struct opt *o);\nint main(void) { uint8_t b[512]; ssize_t n = read(0, b, sizeof b); if (n < 0) return 1; struct rd r = { b, (size_t)n, 0 }; struct opt o; return opt_read(&r, &o); }\n",
+   "buf.c": "#include \"buf.h\"\nuint16_t rd16(struct rd *r) { uint16_t v = 0; if (r->n - r->at >= 2) { v = (uint16_t)(r->p[r->at] << 8 | r->p[r->at + 1]); r->at += 2; } return v; }\n",
+   "buf.h": "#include <stdint.h>\n#include <stddef.h>\nstruct rd { const uint8_t *p; size_t n, at; };\nuint16_t rd16(struct rd *r);\n"
+  },
+  "good": {
+   "opt.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include \"buf.h\"\nstruct opt { char name[32]; };\nint opt_read(struct rd *r, struct opt *o) { uint16_t l = rd16(r); if (l > r->n - r->at) return -1; if (l > sizeof o->name) return -1; memcpy(o->name, r->p + r->at, l); r->at += l; return 0; }\n",
+   "main.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include \"buf.h\"\nstruct opt { char name[32]; };\nint opt_read(struct rd *r, struct opt *o);\nint main(void) { uint8_t b[512]; ssize_t n = read(0, b, sizeof b); if (n < 0) return 1; struct rd r = { b, (size_t)n, 0 }; struct opt o; return opt_read(&r, &o); }\n",
+   "buf.c": "#include \"buf.h\"\nuint16_t rd16(struct rd *r) { uint16_t v = 0; if (r->n - r->at >= 2) { v = (uint16_t)(r->p[r->at] << 8 | r->p[r->at + 1]); r->at += 2; } return v; }\n",
+   "buf.h": "#include <stdint.h>\n#include <stddef.h>\nstruct rd { const uint8_t *p; size_t n, at; };\nuint16_t rd16(struct rd *r);\n"
+  }
+ },
+ {
+  "name": "c_list_uaf_next",
+  "cwe": [
+   416,
+   415,
+   825
+  ],
+  "round": 2,
+  "bad": {
+   "l.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\nstruct node { struct node *next; int id; };\nvoid purge(struct node **h, int id) { struct node *c = *h; *h = NULL; while (c) { if (c->id == id) free(c); c = c->next; } }\n"
+  },
+  "good": {
+   "l.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\nstruct node { struct node *next; int id; };\nvoid purge(struct node **h, int id) { struct node *c = *h; *h = NULL; while (c) { struct node *n = c->next; free(c); c = n; (void)id; } }\n"
+  }
+ },
+ {
+  "name": "c_realloc_stale",
+  "cwe": [
+   416,
+   825,
+   787
+  ],
+  "round": 2,
+  "bad": {
+   "g.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\nint grow(char **buf, size_t *cap, const char *s, size_t n) { size_t old = strlen(*buf); if (old + n + 1 > *cap) { char *t = realloc(*buf, old + n + 1); if (!t) return -1;  *cap = old + n + 1; } memcpy(*buf + old, s, n); (*buf)[old + n] = 0; return 0; }\n"
+  },
+  "good": {
+   "g.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\nint grow(char **buf, size_t *cap, const char *s, size_t n) { size_t old = strlen(*buf); if (old + n + 1 > *cap) { char *t = realloc(*buf, old + n + 1); if (!t) return -1; *buf = t; *cap = old + n + 1; } memcpy(*buf + old, s, n); (*buf)[old + n] = 0; return 0; }\n"
+  }
+ },
+ {
+  "name": "c_goto_double_free",
+  "cwe": [
+   415,
+   416
+  ],
+  "round": 2,
+  "bad": {
+   "s.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\nstruct ses { char *tok; };\nint login(struct ses *s, int fd) { char b[64]; ssize_t n = read(fd, b, sizeof b); if (n <= 0) { free(s->tok);  goto out; } s->tok = malloc((size_t)n); if (s->tok) memcpy(s->tok, b, (size_t)n); return 0;\nout: free(s->tok); s->tok = NULL; return -1; }\n"
+  },
+  "good": {
+   "s.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\nstruct ses { char *tok; };\nint login(struct ses *s, int fd) { char b[64]; ssize_t n = read(fd, b, sizeof b); if (n <= 0) { free(s->tok); s->tok = NULL; goto out; } s->tok = malloc((size_t)n); if (s->tok) memcpy(s->tok, b, (size_t)n); return 0;\nout: free(s->tok); s->tok = NULL; return -1; }\n"
+  }
+ },
+ {
+  "name": "c_image_dim_overflow",
+  "cwe": [
+   119,
+   120,
+   121,
+   122,
+   125,
+   787,
+   131,
+   190,
+   191,
+   680,
+   129,
+   130,
+   193,
+   195,
+   789,
+   805,
+   20,
+   126,
+   127,
+   369
+  ],
+  "round": 2,
+  "bad": {
+   "i.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\nint img(int fd) { uint8_t h[8]; if (read(fd, h, 8) != 8) return -1; uint32_t w = h[0] | h[1] << 8 | h[2] << 16 | (uint32_t)h[3] << 24, y = h[4] | h[5] << 8 | h[6] << 16 | (uint32_t)h[7] << 24;  uint8_t *p = malloc(w * y); if (!p) return -1; for (uint32_t k = 0; k < y; k++) memset(p + (size_t)k * w, 0, w); free(p); return 0; }\n"
+  },
+  "good": {
+   "i.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\nint img(int fd) { uint8_t h[8]; if (read(fd, h, 8) != 8) return -1; uint32_t w = h[0] | h[1] << 8 | h[2] << 16 | (uint32_t)h[3] << 24, y = h[4] | h[5] << 8 | h[6] << 16 | (uint32_t)h[7] << 24; if (w == 0 || y == 0 || w > 4096 || y > 4096) return -1; uint8_t *p = malloc((size_t)w * y); if (!p) return -1; for (uint32_t k = 0; k < y; k++) memset(p + (size_t)k * w, 0, w); free(p); return 0; }\n"
+  }
+ },
+ {
+  "name": "go_sprintf_sql",
+  "cwe": [
+   89
+  ],
+  "round": 3,
+  "bad": {
+   "h.go": "package main\nimport (\n\t\"database/sql\"\n\t\"fmt\"\n\t\"net/http\"\n)\nvar db *sql.DB\nfunc list(w http.ResponseWriter, r *http.Request) {\n\tq := fmt.Sprintf(\"SELECT id FROM t WHERE owner = '%s'\", r.URL.Query().Get(\"o\"))\n\trows, err := db.Query(q)\n\tif err != nil { http.Error(w, \"x\", 500); return }\n\tdefer rows.Close()\n}\n"
+  },
+  "good": {
+   "h.go": "package main\nimport (\n\t\"database/sql\"\n\t\"net/http\"\n)\nvar db *sql.DB\nfunc list(w http.ResponseWriter, r *http.Request) {\n\trows, err := db.Query(\"SELECT id FROM t WHERE owner = $1\", r.URL.Query().Get(\"o\"))\n\tif err != nil { http.Error(w, \"x\", 500); return }\n\tdefer rows.Close()\n}\n"
+  }
+ },
+ {
+  "name": "go_path_join",
+  "cwe": [
+   22,
+   73
+  ],
+  "round": 3,
+  "bad": {
+   "h.go": "package main\nimport (\n\t\"net/http\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"strings\"\n)\nfunc dl(w http.ResponseWriter, r *http.Request) {\n\tp := filepath.Join(\"/srv/f\", r.FormValue(\"name\"))\n\tb, err := os.ReadFile(p)\n\tif err != nil { http.NotFound(w, r); return }\n\tw.Write(b)\n}\nvar _ = strings.HasPrefix\n"
+  },
+  "good": {
+   "h.go": "package main\nimport (\n\t\"net/http\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"strings\"\n)\nfunc dl(w http.ResponseWriter, r *http.Request) {\n\tp := filepath.Join(\"/srv/f\", r.FormValue(\"name\"))\n\tif !strings.HasPrefix(p, \"/srv/f/\") { http.NotFound(w, r); return }\n\tb, err := os.ReadFile(p)\n\tif err != nil { http.NotFound(w, r); return }\n\tw.Write(b)\n}\nvar _ = strings.HasPrefix\n"
+  }
+ },
+ {
+  "name": "go_map_race",
+  "cwe": [
+   362,
+   366,
+   820,
+   667
+  ],
+  "round": 3,
+  "bad": {
+   "m.go": "package main\nimport (\n\t\"net/http\"\n\t\"sync\"\n)\nvar mu sync.Mutex\nvar hits = map[string]int{}\nfunc hit(w http.ResponseWriter, r *http.Request) {\n\thits[r.RemoteAddr]++\n}\nfunc main() { http.HandleFunc(\"/\", hit); http.ListenAndServe(\"127.0.0.1:1\", nil) }\n"
+  },
+  "good": {
+   "m.go": "package main\nimport (\n\t\"net/http\"\n\t\"sync\"\n)\nvar mu sync.Mutex\nvar hits = map[string]int{}\nfunc hit(w http.ResponseWriter, r *http.Request) {\n\tmu.Lock()\n\thits[r.RemoteAddr]++\n\tmu.Unlock()\n}\nfunc main() { http.HandleFunc(\"/\", hit); http.ListenAndServe(\"127.0.0.1:1\", nil) }\n"
+  }
+ },
+ {
+  "name": "go_math_rand_token",
+  "cwe": [
+   330,
+   338
+  ],
+  "round": 3,
+  "bad": {
+   "t.go": "package main\nimport (\n\t\"math/rand\"\n\t\"fmt\"\n)\nfunc ResetToken() string { b := make([]byte, 16); rand.Read(b); return fmt.Sprintf(\"%x\", b) }\n"
+  },
+  "good": {
+   "t.go": "package main\nimport (\n\t\"crypto/rand\"\n\t\"fmt\"\n)\nfunc ResetToken() string { b := make([]byte, 16); rand.Read(b); return fmt.Sprintf(\"%x\", b) }\n"
+  }
+ },
+ {
+  "name": "php_include_lfi",
+  "cwe": [
+   98,
+   22,
+   73,
+   829
+  ],
+  "round": 3,
+  "bad": {
+   "i.php": "<?php\n$page = $_GET['page'] ?? 'home';\ninclude __DIR__ . '/pages/' . $page . '.php';\n"
+  },
+  "good": {
+   "i.php": "<?php\n$ok = ['home', 'about'];\n$page = $_GET['page'] ?? 'home';\nif (!in_array($page, $ok, true)) { $page = 'home'; }\ninclude __DIR__ . '/pages/' . $page . '.php';\n"
+  }
+ },
+ {
+  "name": "php_pdo_concat",
+  "cwe": [
+   89
+  ],
+  "round": 3,
+  "bad": {
+   "u.php": "<?php\nfunction find(PDO $db) {\n  $id = $_POST['id'];\n  return $db->query(\"SELECT * FROM u WHERE id = $id\")->fetchAll();\n}\n"
+  },
+  "good": {
+   "u.php": "<?php\nfunction find(PDO $db) {\n  $s = $db->prepare('SELECT * FROM u WHERE id = ?');\n  $s->execute([$_POST['id']]);\n  return $s->fetchAll();\n}\n"
+  }
+ },
+ {
+  "name": "php_echo_xss",
+  "cwe": [
+   79
+  ],
+  "round": 3,
+  "bad": {
+   "x.php": "<?php $n = $_GET['n']; ?>\n<p>Hello <?= $n ?></p>\n"
+  },
+  "good": {
+   "x.php": "<?php $n = $_GET['n']; ?>\n<p>Hello <?= htmlspecialchars($n, ENT_QUOTES) ?></p>\n"
+  }
+ },
+ {
+  "name": "rust_get_unchecked",
+  "cwe": [
+   119,
+   125,
+   787,
+   119,
+   824,
+   129,
+   416,
+   20,
+   823
+  ],
+  "round": 3,
+  "bad": {
+   "l.rs": "pub fn field(buf: &[u8], idx: usize) -> u8 {\n    unsafe { *buf.get_unchecked(idx) }\n}\n"
+  },
+  "good": {
+   "l.rs": "pub fn field(buf: &[u8], idx: usize) -> Option<u8> {\n    buf.get(idx).copied()\n}\n"
+  }
+ },
+ {
+  "name": "rust_from_raw_len",
+  "cwe": [
+   119,
+   125,
+   787,
+   119,
+   824,
+   129,
+   416,
+   20,
+   823,
+   131,
+   130,
+   681
+  ],
+  "round": 3,
+  "bad": {
+   "p.rs": "use std::slice;\n#[no_mangle]\npub unsafe extern \"C\" fn sum(p: *const u8, n: i32) -> u32 {\n    let s = slice::from_raw_parts(p, n as usize);\n    s.iter().map(|b| *b as u32).sum()\n}\n"
+  },
+  "good": {
+   "p.rs": "use std::slice;\n#[no_mangle]\npub unsafe extern \"C\" fn sum(p: *const u8, n: i32) -> u32 {\n    if p.is_null() || n <= 0 { return 0; }\n    let s = slice::from_raw_parts(p, n as usize);\n    s.iter().map(|b| *b as u32).sum()\n}\n"
+  }
+ },
+ {
+  "name": "cs_process_cmd",
+  "cwe": [
+   78,
+   77,
+   88
+  ],
+  "round": 3,
+  "bad": {
+   "P.cs": "using System.Diagnostics; using Microsoft.AspNetCore.Mvc;\n[ApiController] public class P : ControllerBase {\n  [HttpGet(\"ping\")] public IActionResult Ping([FromQuery] string host) {\n    Process.Start(\"cmd.exe\", \"/c ping \" + host);\n    return Ok();\n  }\n}\n"
+  },
+  "good": {
+   "P.cs": "using System.Diagnostics; using Microsoft.AspNetCore.Mvc;\n[ApiController] public class P : ControllerBase {\n  [HttpGet(\"ping\")] public IActionResult Ping([FromQuery] string host) {\n    if (!System.Net.IPAddress.TryParse(host, out var ip)) return BadRequest();\n    var i = new ProcessStartInfo(\"ping\"); i.ArgumentList.Add(ip.ToString()); Process.Start(i);\n    return Ok();\n  }\n}\n"
+  }
+ },
+ {
+  "name": "kt_template_sql",
+  "cwe": [
+   89
+  ],
+  "round": 3,
+  "bad": {
+   "U.kt": "import org.springframework.web.bind.annotation.*\nimport org.springframework.jdbc.core.JdbcTemplate\n@RestController\nclass U(private val jdbc: JdbcTemplate) {\n  @GetMapping(\"/u\") fun u(@RequestParam name: String) = jdbc.queryForList(\"select * from u where n = '$name'\")\n}\n"
+  },
+  "good": {
+   "U.kt": "import org.springframework.web.bind.annotation.*\nimport org.springframework.jdbc.core.JdbcTemplate\n@RestController\nclass U(private val jdbc: JdbcTemplate) {\n  @GetMapping(\"/u\") fun u(@RequestParam name: String) = jdbc.queryForList(\"select * from u where n = ?\", name)\n}\n"
+  }
+ },
+ {
+  "name": "js_graphql_sql",
+  "cwe": [
+   89
+  ],
+  "round": 3,
+  "bad": {
+   "g.js": "const { ApolloServer } = require('@apollo/server');\nconst typeDefs = `type Query { invoice(id: ID!): Invoice } type Invoice { id: ID total: Int }`;\nconst resolvers = { Query: { invoice: async (_, { id }, { db, user }) => (await db.query('select * from invoice where id = ' + id)).rows[0] } };\nmodule.exports = new ApolloServer({ typeDefs, resolvers });\n"
+  },
+  "good": {
+   "g.js": "const { ApolloServer } = require('@apollo/server');\nconst typeDefs = `type Query { invoice(id: ID!): Invoice } type Invoice { id: ID total: Int }`;\nconst resolvers = { Query: { invoice: async (_, { id }, { db, user }) => (await db.query('select * from invoice where id = $1 and owner = $2', [id, user.id])).rows[0] } };\nmodule.exports = new ApolloServer({ typeDefs, resolvers });\n"
+  }
+ },
+ {
+  "name": "js_ws_exec",
+  "cwe": [
+   78,
+   77
+  ],
+  "round": 3,
+  "bad": {
+   "w.js": "const { WebSocketServer } = require('ws'); const { exec, execFile } = require('child_process');\nconst wss = new WebSocketServer({ port: 1, host: '127.0.0.1' });\nwss.on('connection', (s) => { s.on('message', (raw) => { const m = JSON.parse(raw.toString()); exec('tail -n ' + m.lines + ' app.log', (e, o) => s.send(o)); }); });\n"
+  },
+  "good": {
+   "w.js": "const { WebSocketServer } = require('ws'); const { exec, execFile } = require('child_process');\nconst wss = new WebSocketServer({ port: 1, host: '127.0.0.1' });\nwss.on('connection', (s) => { s.on('message', (raw) => { const m = JSON.parse(raw.toString()); const n = Number.parseInt(m.lines, 10) || 10; execFile('tail', ['-n', String(n), 'app.log'], (e, o) => s.send(o)); }); });\n"
+  }
+ },
+ {
+  "name": "js_ejs_ssti",
+  "cwe": [
+   94,
+   95,
+   1336
+  ],
+  "round": 3,
+  "bad": {
+   "e.js": "const express = require('express'); const ejs = require('ejs'); const app = express(); app.use(express.urlencoded({ extended: false }));\napp.post('/mail', (req, res) => { res.type('text').send(ejs.render('Dear ' + req.body.name + ', <%= x %>', { x: 1 })); });\n"
+  },
+  "good": {
+   "e.js": "const express = require('express'); const ejs = require('ejs'); const app = express(); app.use(express.urlencoded({ extended: false }));\napp.post('/mail', (req, res) => { res.type('text').send(ejs.render('Dear <%= name %>', { name: req.body.name })); });\n"
+  }
+ },
+ {
+  "name": "py_aes_static_nonce",
+  "cwe": [
+   323,
+   329,
+   330,
+   1204,
+   327
+  ],
+  "round": 3,
+  "bad": {
+   "s.py": "from Crypto.Cipher import AES\nfrom Crypto.Random import get_random_bytes\nKEY = get_random_bytes(32)\ndef seal(data: bytes) -> bytes:\n    c = AES.new(KEY, AES.MODE_GCM, nonce=b'000000000000')\n    ct, tag = c.encrypt_and_digest(data)\n    return tag + ct\n"
+  },
+  "good": {
+   "s.py": "from Crypto.Cipher import AES\nfrom Crypto.Random import get_random_bytes\nKEY = get_random_bytes(32)\ndef seal(data: bytes) -> bytes:\n    n = get_random_bytes(12)\n    c = AES.new(KEY, AES.MODE_GCM, nonce=n)\n    ct, tag = c.encrypt_and_digest(data)\n    return n + tag + ct\n"
+  }
+ },
+ {
+  "name": "py_coupon_toctou",
+  "cwe": [
+   362,
+   367,
+   841
+  ],
+  "round": 3,
+  "bad": {
+   "r.py": "import asyncio\nfrom fastapi import FastAPI, HTTPException\nfrom .db import pool\napp = FastAPI()\n@app.post('/redeem/{code}')\nasync def redeem(code: str, user: int):\n    async with pool.acquire() as c:\n        row = await c.fetchrow('select used from coupon where code=$1', code)\n        if row['used']:\n            raise HTTPException(409)\n        await c.execute('update coupon set used=true where code=$1', code)\n        await c.execute('update wallet set bal=bal+10 where uid=$1', user)\n    return {'ok': True}\n"
+  },
+  "good": {
+   "r.py": "import asyncio\nfrom fastapi import FastAPI, HTTPException\nfrom .db import pool\napp = FastAPI()\n@app.post('/redeem/{code}')\nasync def redeem(code: str, user: int):\n    async with pool.acquire() as c:\n        async with c.transaction():\n            done = await c.execute('update coupon set used=true where code=$1 and not used', code)\n            if done != 'UPDATE 1':\n                raise HTTPException(409)\n            await c.execute('update wallet set bal=bal+10 where uid=$1', user)\n    return {'ok': True}\n"
+  }
+ },
+ {
+  "name": "java_mac_timing",
+  "cwe": [
+   208,
+   203,
+   385
+  ],
+  "round": 3,
+  "bad": {
+   "H.java": "import java.security.*; import javax.servlet.http.*;\npublic class H extends HttpServlet { byte[] mac(byte[] b) { return b; }\n protected void doPost(HttpServletRequest q, HttpServletResponse r) throws java.io.IOException { byte[] want = mac(q.getInputStream().readAllBytes()); byte[] got = java.util.Base64.getDecoder().decode(q.getHeader(\"X-Sig\")); if (!java.util.Arrays.equals(want, got)) { r.setStatus(403); return; } r.setStatus(200); } }\n"
+  },
+  "good": {
+   "H.java": "import java.security.*; import javax.servlet.http.*;\npublic class H extends HttpServlet { byte[] mac(byte[] b) { return b; }\n protected void doPost(HttpServletRequest q, HttpServletResponse r) throws java.io.IOException { byte[] want = mac(q.getInputStream().readAllBytes()); byte[] got = java.util.Base64.getDecoder().decode(q.getHeader(\"X-Sig\")); if (!MessageDigest.isEqual(want, got)) { r.setStatus(403); return; } r.setStatus(200); } }\n"
+  }
+ },
+ {
+  "name": "c_trunc_add_wrap",
+  "cwe": [
+   119,
+   120,
+   121,
+   122,
+   125,
+   787,
+   131,
+   190,
+   191,
+   680,
+   129,
+   130,
+   193,
+   195,
+   197,
+   681,
+   789,
+   805,
+   20,
+   126,
+   127,
+   124
+  ],
+  "round": 3,
+  "bad": {
+   "p.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include <pthread.h>\nint pkt(int fd) { uint8_t h[4]; if (read(fd, h, 4) != 4) return -1; uint32_t len = (uint32_t)h[0] << 24 | h[1] << 16 | h[2] << 8 | h[3]; uint16_t need = len + 16; char *p = malloc(need); if (!p) return -1; memset(p, 0, 16); ssize_t n = read(fd, p + 16, len); free(p); return (int)n; }\n"
+  },
+  "good": {
+   "p.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include <pthread.h>\nint pkt(int fd) { uint8_t h[4]; if (read(fd, h, 4) != 4) return -1; uint32_t len = (uint32_t)h[0] << 24 | h[1] << 16 | h[2] << 8 | h[3]; size_t need = len + 16; if (len > 65536) { return -1; } char *p = malloc(need); if (!p) return -1; memset(p, 0, 16); ssize_t n = read(fd, p + 16, len); free(p); return (int)n; }\n"
+  },
+  "note": "The safe twin caps the length after the sum was made. The engine does not see that the cap also covers the sum."
+ },
+ {
+  "name": "c_return_stack",
+  "cwe": [
+   562,
+   416,
+   825
+  ],
+  "round": 3,
+  "bad": {
+   "n.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include <pthread.h>\nstatic char *cur;\nconst char *name(int fd) { char tmp[64]; ssize_t n = read(fd, tmp, 63); if (n < 0) n = 0; tmp[n] = 0; return tmp; }\nint main(void) { const char *s = name(0); puts(s); return 0; }\n"
+  },
+  "good": {
+   "n.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include <pthread.h>\nstatic char *cur;\nconst char *name(int fd) { char *tmp = malloc(64); if (!tmp) return \"\"; ssize_t n = read(fd, tmp, 63); if (n < 0) n = 0; tmp[n] = 0; return tmp; }\nint main(void) { const char *s = name(0); puts(s); return 0; }\n"
+  }
+ },
+ {
+  "name": "c_thread_arg_uaf",
+  "cwe": [
+   416,
+   362,
+   825
+  ],
+  "round": 3,
+  "bad": {
+   "j.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include <pthread.h>\nstruct job { void (*cb)(void *); void *arg; };\nstatic void work(void *a) { puts((char *)a); }\nstatic void *th(void *x) { struct job *j = x; j->cb(j->arg); return 0; }\nint start(char *m) { struct job *j = malloc(sizeof *j); if (!j) return -1; j->cb = work; j->arg = m; pthread_t t; if (pthread_create(&t, 0, th, j)) { free(j); return -1; } free(j); pthread_detach(t); return 0; }\n"
+  },
+  "good": {
+   "j.c": "#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <stdio.h>\n#include <pthread.h>\nstruct job { void (*cb)(void *); void *arg; };\nstatic void work(void *a) { puts((char *)a); }\nstatic void *th(void *x) { struct job *j = x; j->cb(j->arg); free(j); return 0; }\nint start(char *m) { struct job *j = malloc(sizeof *j); if (!j) return -1; j->cb = work; j->arg = m; pthread_t t; if (pthread_create(&t, 0, th, j)) { free(j); return -1; } pthread_detach(t); return 0; }\n"
+  }
+ },
+ {
+  "name": "r4_py_ssrf",
+  "cwe": [
+   918
+  ],
+  "round": 4,
+  "bad": {
+   "a.py": "from flask import Flask, request, redirect\nimport requests, subprocess, os, yaml\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    u = request.args['u']\n    return requests.get(u, timeout=5).text\n"
+  },
+  "good": {
+   "a.py": "from flask import Flask, request, redirect\nimport requests, subprocess, os, yaml\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    u = request.args['u']\n    if u not in ('https://a.example/s',):\n        return 'no', 400\n    return requests.get(u, timeout=5).text\n"
+  }
+ },
+ {
+  "name": "r4_py_yaml",
+  "cwe": [
+   502
+  ],
+  "round": 4,
+  "bad": {
+   "a.py": "from flask import Flask, request, redirect\nimport requests, subprocess, os, yaml\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    return str(yaml.load(request.data, Loader=yaml.Loader))\n"
+  },
+  "good": {
+   "a.py": "from flask import Flask, request, redirect\nimport requests, subprocess, os, yaml\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    return str(yaml.safe_load(request.data))\n"
+  }
+ },
+ {
+  "name": "r4_py_redirect",
+  "cwe": [
+   601
+  ],
+  "round": 4,
+  "bad": {
+   "a.py": "from flask import Flask, request, redirect\nimport requests, subprocess, os, yaml\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    return redirect(request.args.get('next', '/'))\n"
+  },
+  "good": {
+   "a.py": "from flask import Flask, request, redirect\nimport requests, subprocess, os, yaml\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    n = request.args.get('next', '/')\n    if not n.startswith('/') or n.startswith('//') or '\\\\' in n:\n        n = '/'\n    return redirect(n)\n"
+  }
+ },
+ {
+  "name": "r4_js_cmd",
+  "cwe": [
+   78,
+   77,
+   88
+  ],
+  "round": 4,
+  "bad": {
+   "a.js": "const express=require('express');const {exec,execFile}=require('child_process');const path=require('path');const fs=require('fs');const app=express();\napp.get('/p',(req,res)=>{ exec(`ping -c1 ${req.query.h}`,(e,o)=>res.send(o)); });\n"
+  },
+  "good": {
+   "a.js": "const express=require('express');const {exec,execFile}=require('child_process');const path=require('path');const fs=require('fs');const app=express();\napp.get('/p',(req,res)=>{ execFile('ping',['-c1','--',req.query.h],(e,o)=>res.send(o)); });\n"
+  }
+ },
+ {
+  "name": "r4_js_path",
+  "cwe": [
+   22,
+   23,
+   73
+  ],
+  "round": 4,
+  "bad": {
+   "a.js": "const express=require('express');const {exec,execFile}=require('child_process');const path=require('path');const fs=require('fs');const app=express();\napp.get('/f',(req,res)=>{ res.send(fs.readFileSync(path.join('/srv/pub', req.query.n))); });\n"
+  },
+  "good": {
+   "a.js": "const express=require('express');const {exec,execFile}=require('child_process');const path=require('path');const fs=require('fs');const app=express();\napp.get('/f',(req,res)=>{ res.send(fs.readFileSync(path.join('/srv/pub', path.basename(req.query.n)))); });\n"
+  }
+ },
+ {
+  "name": "r4_js_proto",
+  "cwe": [
+   1321,
+   915
+  ],
+  "round": 4,
+  "bad": {
+   "a.js": "const express=require('express');const {exec,execFile}=require('child_process');const path=require('path');const fs=require('fs');const app=express();\nfunction merge(t,s){ for (const k in s){ if (typeof s[k]==='object') merge(t[k]=t[k]||{}, s[k]); else t[k]=s[k]; } return t; }\napp.post('/c',(req,res)=>{ merge({}, req.body); res.end(); });\n"
+  },
+  "good": {
+   "a.js": "const express=require('express');const {exec,execFile}=require('child_process');const path=require('path');const fs=require('fs');const app=express();\nfunction merge(t,s){ for (const k of Object.keys(s)){ if (k==='__proto__'||k==='constructor'||k==='prototype') continue; if (typeof s[k]==='object') merge(t[k]=t[k]||{}, s[k]); else t[k]=s[k]; } return t; }\napp.post('/c',(req,res)=>{ merge({}, req.body); res.end(); });\n"
+  }
+ },
+ {
+  "name": "r4_java_sqli",
+  "cwe": [
+   89
+  ],
+  "round": 4,
+  "bad": {
+   "A.java": "import java.sql.*; import javax.servlet.http.*; import java.io.*; import javax.xml.parsers.*;\npublic class A extends HttpServlet { Connection c;\n protected void doGet(HttpServletRequest req, HttpServletResponse res) throws Exception {\n  c.createStatement().executeQuery(\"select * from u where n='\" + req.getParameter(\"n\") + \"'\");\n }}\n"
+  },
+  "good": {
+   "A.java": "import java.sql.*; import javax.servlet.http.*; import java.io.*; import javax.xml.parsers.*;\npublic class A extends HttpServlet { Connection c;\n protected void doGet(HttpServletRequest req, HttpServletResponse res) throws Exception {\n  PreparedStatement p = c.prepareStatement(\"select * from u where n=?\"); p.setString(1, req.getParameter(\"n\")); p.executeQuery();\n }}\n"
+  }
+ },
+ {
+  "name": "r4_java_xxe",
+  "cwe": [
+   611,
+   827
+  ],
+  "round": 4,
+  "bad": {
+   "A.java": "import java.sql.*; import javax.servlet.http.*; import java.io.*; import javax.xml.parsers.*;\npublic class A extends HttpServlet { Connection c;\n protected void doGet(HttpServletRequest req, HttpServletResponse res) throws Exception {\n  DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();\n  f.newDocumentBuilder().parse(req.getInputStream());\n }}\n"
+  },
+  "good": {
+   "A.java": "import java.sql.*; import javax.servlet.http.*; import java.io.*; import javax.xml.parsers.*;\npublic class A extends HttpServlet { Connection c;\n protected void doGet(HttpServletRequest req, HttpServletResponse res) throws Exception {\n  DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();\n  f.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n  f.newDocumentBuilder().parse(req.getInputStream());\n }}\n"
+  }
+ },
+ {
+  "name": "r4_c_strcpy",
+  "cwe": [
+   120,
+   121,
+   787,
+   119
+  ],
+  "round": 4,
+  "bad": {
+   "a.c": "#include <string.h>\n#include <stdio.h>\nint main(int c,char**v){ char b[16]; if(c>1){ strcpy(b,v[1]); puts(b);} return 0; }\n"
+  },
+  "good": {
+   "a.c": "#include <string.h>\n#include <stdio.h>\nint main(int c,char**v){ char b[16]; if(c>1){ snprintf(b,sizeof b,\"%s\",v[1]); puts(b);} return 0; }\n"
+  }
+ },
+ {
+  "name": "r4_c_uaf",
+  "cwe": [
+   416,
+   415
+  ],
+  "round": 4,
+  "bad": {
+   "a.c": "#include <stdlib.h>\nstruct n{struct n*next;};\nvoid drop(struct n*p){ for(;p;p=p->next) free(p); }\n"
+  },
+  "good": {
+   "a.c": "#include <stdlib.h>\nstruct n{struct n*next;};\nvoid drop(struct n*p){ struct n*q; for(;p;p=q){ q=p->next; free(p);} }\n"
+  }
+ },
+ {
+  "name": "r4_c_fmt",
+  "cwe": [
+   134
+  ],
+  "round": 4,
+  "bad": {
+   "a.c": "#include <stdio.h>\nint main(int c,char**v){ if(c>1) printf(v[1]); return 0; }\n"
+  },
+  "good": {
+   "a.c": "#include <stdio.h>\nint main(int c,char**v){ if(c>1) printf(\"%s\", v[1]); return 0; }\n"
+  }
+ },
+ {
+  "name": "r4_go_cmd",
+  "cwe": [
+   78,
+   77
+  ],
+  "round": 4,
+  "bad": {
+   "a.go": "package main\nimport (\n\t\"net/http\"\n\t\"os/exec\"\n)\nfunc h(w http.ResponseWriter, r *http.Request) {\n\tout, _ := exec.Command(\"sh\", \"-c\", \"ping -c1 \"+r.FormValue(\"h\")).Output()\n\tw.Write(out)\n}\n"
+  },
+  "good": {
+   "a.go": "package main\nimport (\n\t\"net/http\"\n\t\"os/exec\"\n)\nfunc h(w http.ResponseWriter, r *http.Request) {\n\tout, _ := exec.Command(\"ping\", \"-c1\", \"--\", r.FormValue(\"h\")).Output()\n\tw.Write(out)\n}\n"
+  }
+ },
+ {
+  "name": "r4_c_param_uaf",
+  "cwe": [
+   416
+  ],
+  "round": 4,
+  "bad": {
+   "a.c": "#include <stdlib.h>\nvoid drop(char*p){ free(p); p[0]=1; }\n"
+  },
+  "good": {
+   "a.c": "#include <stdlib.h>\nvoid drop(char*p){ p[0]=1; free(p); }\n"
+  }
+ },
+ {
+  "name": "r4_c_argv_fmt",
+  "cwe": [
+   134
+  ],
+  "round": 4,
+  "bad": {
+   "a.c": "#include <stdio.h>\nint main(int argc,char**argv){ printf(argv[1]); return 0; }\n"
+  },
+  "good": {
+   "a.c": "#include <stdio.h>\nstatic const char*M[]={\"a\\n\",\"b\\n\"};\nint main(int argc,char**argv){ printf(M[argc&1]); return 0; }\n"
+  }
+ },
+ {
+  "name": "r5_go_wrapper_after_dashes",
+  "cwe": [
+   78
+  ],
+  "round": 5,
+  "bad": {
+   "m.go": "package main\nimport (\n\t\"net/http\"\n\t\"os/exec\"\n)\nfunc h(w http.ResponseWriter, r *http.Request) {\n\tv := r.FormValue(\"c\")\n\texec.Command(\"kubectl\", \"exec\", \"pod\", \"--\", \"sh\", \"-c\", v).Run()\n}\n"
+  },
+  "good": {
+   "m.go": "package main\nimport (\n\t\"net/http\"\n\t\"os/exec\"\n)\nfunc h(w http.ResponseWriter, r *http.Request) {\n\tv := r.FormValue(\"c\")\n\texec.Command(\"git\", \"log\", \"--\", v).Run()\n}\n"
+  }
+ },
+ {
+  "name": "r5_c_fmt_other_table",
+  "cwe": [
+   134
+  ],
+  "round": 5,
+  "bad": {
+   "a.c": "#include <stdio.h>\nvoid o(void){ char *argv[] = {\"ls\",0}; run(argv); }\nint main(int argc,char**argv){ printf(argv[1]); return 0; }\n"
+  },
+  "good": {
+   "a.c": "#include <stdio.h>\nstatic const char*M[]={\"a\\n\"};\nint main(void){ printf(M[0]); return 0; }\n"
+  }
+ }
+]

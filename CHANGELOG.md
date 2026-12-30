@@ -6,6 +6,39 @@ versions follow Semantic Versioning. Each skill carries the same version as its
 
 ## [Unreleased]
 
+## [2.43.0] - 2026-12-30
+
+### Added
+
+- **Discovery engine** in `skills/dance-of-dragons/hunt/`. `dragon.py REPO` runs every method and resumes where it stopped:
+  value analysis across files for Python, Java, JavaScript, TypeScript, C and C++ (`sem.py`); 22 shapes of disagreement (`shapes.py`);
+  sibling gaps, past fixes and round-trip relations; 27 checks for agents, MCP servers and skills, toxic tool combinations and tools changed
+  after approval; a path from an entry point for each lead; and a skeptic that argues against it.
+- **From lead to report:** `claim.py` (nine questions, CVSS 3.1 computed), `proof.py` (typed oracles, sealed run, control input, tied to
+  the line), `export.py` (HackerOne, SARIF, difference between two hunts, root causes).
+- **Coverage as debt:** `cells.py` lists what was looked at for what, and what is owed. `assume.py` attacks the reasons for "safe".
+- **Learning loop with brakes:** `evolve.py` proposes rules from confirmed defects, tries them, promotes, demotes and rolls back.
+- **Measurement:** `extbench.py` scores on OWASP Benchmark and NIST Juliet with a held-out half; `inject.py` estimates what a hunt misses.
+- `advisor.py` (defense), `campaign.py` (forge), `fuse.py` (toolchain), 50 more table rules and 29 more tools (237).
+
+### Fixed
+
+- `vuln-finder.py prove` stopped with a NameError on every real proof; `scan` stopped on trees with shell, SQL, Solidity or protobuf.
+- The hunt did not start on Python 3.10 and 3.11 in the release candidate; tested on 3.9, 3.10, 3.12 and 3.13.
+- Configuration in a scanned repository (`core.fsmonitor`, text converters, filters) can no longer run a program.
+- Gate tokens and ledger seals are keyed per machine and can no longer be recomputed by their holder.
+
+### Changed
+
+- Target code runs with a read-only system, no network, and empty home, temporary and run folders.
+- A hunt folder that was not made on this machine is refused until `dragon.py adopt DIR`.
+
+### Measured
+
+- Held-out halves, run once: OWASP Benchmark Java 100 % found with 2.9 % false alarms, Python 100 % with 0.8 %, NIST Juliet C and C++
+  (up to 12 cases of each class) 80.0 % with 7.2 %. OWASP is built from templates and overstates what real projects give.
+- Precision on large real projects was not measured. Go, Rust, PHP and the other rules-only languages are weak.
+
 ### Added
 
 - `skills/dance-of-dragons/scripts/selftest.sh`: one entry point that runs the

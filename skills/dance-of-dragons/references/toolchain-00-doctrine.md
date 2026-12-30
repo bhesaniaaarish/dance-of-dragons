@@ -9,8 +9,8 @@ whether the engagement is defensible.
 Four artefacts, all four required, none substitutable:
 
 1. **A signed rules-of-engagement document** naming the client, the assets, the windows, the
-   impact ceiling and the signatory. The RoE template is in the defense skill
-   (`assets/roe-template.md`).
+   impact ceiling and the signatory. The RoE template is bundled
+   (`assets/defense/roe-template.md`).
 2. **A scope file** that encodes those assets machine-readably and validates clean.
 3. **A named operator** who is accountable for every run, recorded per run in the ledger.
 4. **A gate** open for the class of tool being used (see §3).
@@ -45,13 +45,13 @@ were not given. The two checks are independent and both run.
 | **G2** | G1 + `lab.sh snapshot` / `restore` with the container id changed | anything that touches a live system, a binary, or a session: testing frameworks, RE, directory analysis, ARTEX |
 | **G3** | G2 + telemetry running + an evidence checkpoint | sustained or scheduled work where the client's SOC must see you arrive |
 
-The gate for each tool is fixed in `assets/capability-matrix.csv` and read by `tool-run.sh`. An
+The gate for each tool is fixed in `assets/toolchain/capability-matrix.csv` and read by `tool-run.sh`. An
 override in `toolchain.yaml` may only lower a gate with a recorded reason, and lowering is itself
 a finding in the report.
 
 ## 4. Waivers
 
-All 208 tools are mandatory. Real engagements do not always have all 208: a client will not fund an
+All 237 tools are mandatory. Real engagements do not always have all 237: a client will not fund an
 IDA licence, an upstream will disappear, a tool will fail on the engagement's platform. The
 waiver is the designed answer, and it is deliberately inconvenient:
 
@@ -84,7 +84,7 @@ Three consequences worth stating plainly:
 - Exfiltration, staging, bulk collection, or copying client data to a third party.
 - Any run against a target the scope file does not allow.
 
-Each tool's `REFERENCE.md` narrows this list further for that tool. The intersection applies.
+Each tool's section in `assets/toolchain/tools/<module>.md` narrows this list further for that tool. The intersection applies.
 
 ## 7. How this module sits beside the other two
 

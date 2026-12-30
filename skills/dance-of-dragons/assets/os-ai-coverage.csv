@@ -1,0 +1,17 @@
+surface,platform_or_component,review_class,preferred_input,allowed_default_method,existing_reference,status
+os,iOS,device-app-and-OS-boundary,authorized-app-and-MDM-artifacts,offline-static-review,toolchain-01-security-testing.md,not-assessed
+os,Android,OS-app-IPC-storage-update,APK-manifest-and-supplied-device-export,offline-static-review,toolchain-01-security-testing.md,not-assessed
+os,Windows,services-drivers-registry-ACL-and-update,authorized-config-and-policy-export,offline-artifact-review,toolchain-10-detection-standards.md,not-assessed
+os,Linux,package-service-privilege-and-kernel-policy,package-list-and-config-export,offline-artifact-review,tool-inventory.md,not-assessed
+os,Unix-BSD,service-firewall-filesystem-and-update,owner-supplied-config-and-package-records,offline-format-specific-review,tool-inventory.md,not-assessed
+os,macOS,launchd-TCC-signing-entitlements-and-update,authorized-profile-and-signed-app,offline-static-review,toolchain-01-security-testing.md,not-assessed
+os,Firmware-or-other,boot-update-signature-rollback-recovery,owner-supplied-image-and-vendor-record,offline-image-review,tool-inventory.md,not-assessed
+binary,APK-IPA-PE-EXE-DLL-ELF-Mach-O,format-signature-dependencies-permissions-and-code-path,authorized-original-bytes-and-build-record,offline-static-analysis-only,toolchain-03-reverse-engineering.md,not-assessed
+ai,LLM-agent,prompt-injection-disclosure-poisoning-output,synthetic-prompts-and-local-mocks,offline-fixture-review,toolchain-05-ai-mcp-security.md,not-assessed
+ai,LLM-agent,excessive-agency-vector-and-resource-bounds,tool-manifests-config-and-synthetic-index,static-and-local-budgeted-tests,toolchain-05-ai-mcp-security.md,not-assessed
+ai,MCP,JSON-RPC-schema-version-capability-session,source-config-and-local-protocol-fixtures,offline-parser-and-state-machine-tests,toolchain-05-ai-mcp-security.md,not-assessed
+ai,MCP,identity-consent-token-audience-confused-deputy,authorization-config-and-mock-IdP,offline-flow-review,toolchain-05-ai-mcp-security.md,not-assessed
+ai,MCP,tool-description-URI-roots-transport-output,versioned-tool-schema-and-mock-server,static-diff-and-safe-local-tests,toolchain-05-ai-mcp-security.md,not-assessed
+supply-chain,all,package-model-prompt-tool-server-provenance,pinned-manifests-SBOM-signatures-and-advisories,offline-verify-and-record-gaps,toolchain-09-secrets-sbom.md,not-assessed
+fuzzing,owned-code,parser-state-machine-memory-and-correctness,source-harness-and-synthetic-seeds,isolated-time-bounded-fuzzing-with-sanitizers,tool-inventory.md,not-assessed
+toolchain,ARTEX-Kali-Metasploit,authorized-lab-only-class-reference,validated-scope-and-lab-snapshot,existing-G1-G3-gates-only,toolchain-06-engine.md,not-assessed

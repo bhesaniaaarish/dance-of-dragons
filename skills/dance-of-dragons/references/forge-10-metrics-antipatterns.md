@@ -15,7 +15,7 @@ Purpose: know whether the harness is working, in numbers you can defend.
 ## 2. Benchmarks that mean something
 
 ```bash
-scripts/bench.sh --runs 10 -- ./build/fuzz_parse -runs=100000
+scripts/forge/bench.sh --runs 10 -- ./build/fuzz_parse -runs=100000
 ```
 
 Reports: median exec/s, p95, variance, and whether the crash set differed between runs. A

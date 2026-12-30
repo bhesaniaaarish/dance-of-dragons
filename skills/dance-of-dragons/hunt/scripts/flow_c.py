@@ -212,7 +212,7 @@ class Tracker:
         if key in self.seen or self.steps > 4_000_000: return None
         self.seen.add(key)
         st = {}
-        for _i, p in enumerate(self.params(f)):
+        for i, p in enumerate(self.params(f)):
             st[p[0]] = V(ptr=p[1], elem=p[2], narrow=p[3])
             if facts and p[0] in facts: st[p[0]].update(facts[p[0]])
         for x, v in (facts or {}).items():

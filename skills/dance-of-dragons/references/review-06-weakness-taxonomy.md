@@ -231,20 +231,59 @@ Useful framework mappings: CWE for weakness classes, CAPEC for attack patterns, 
 
 ## 11. Business logic
 
-- **Negative quantity / price manipulation**
-- **Currency and rounding abuse**
-- **Coupon and discount stacking**
-- **Race in balance or inventory** — double-spend (CWE-362)
-- **Workflow step skipping / out-of-order execution** (CWE-841)
-- **Missing limits on frequency or volume** (CWE-799)
-- **Trial/subscription abuse and reset loops**
-- **Refund and chargeback logic flaws**
-- **Referral and points farming**
-- **Quota enforced only client-side**
-- **Time-of-check on state machine transitions**
-- **Trusting client-supplied totals**
-- **Missing idempotency on payments**
-- **Approval bypass via concurrent edits**
+Where the bug is a *valid* code path that does the wrong business thing. No crash, no sanitizer
+trace — a lead here is proven by a worked example: request, state before, state after, expected.
+
+**Money and value**
+
+- **Negative quantity / price manipulation** — quantity `-1`, price `0`, amount `-0.01`
+- **Trusting client-supplied totals** — `amount`, `price`, `total` read from the request (CWE-602)
+- **Float money** — `0.1 + 0.2`, cents stored as float, rounding drift (CWE-681)
+- **Currency confusion** — minor units vs major, mixed-currency sum, missing conversion
+- **Rounding abuse** — round-down on credit, round-up on debit, repeated small refunds
+- **Coupon / discount stacking** — reuse, expired code, discount > total, negative price
+- **Proration and partial-period errors** — mid-cycle upgrade, cancellation credit
+
+**State and workflow**
+
+- **Step skipping / out-of-order execution** — jump to step 4 without steps 1–3 (CWE-841)
+- **Workflow transition TOCTOU** — check state, then act, on a state that changed (CWE-362)
+- **Approval bypass via concurrent edit** — two approvers, one edit, both accepted
+- **Terminal bypass** — refund a cancelled order, re-verify a verified account
+- **Resume / replay** — a flow resumes from a stored step without verifying it ran
+- **Missing idempotency on payments** — a network retry double-charges (CWE-841)
+- **Webhook replay** — same event delivered twice, side effect twice
+- **Cancellation after use** — refund after delivery, cancel after dispatch
+
+**Limits and abuse**
+
+- **Missing rate limit on a business action** — reset, invite, redeem, transfer (CWE-799)
+- **Trial / subscription reset loops** — re-signup, new email, free tier again
+- **Referral and points farming** — self-referral, looped reward
+- **Quota enforced only client-side** — the server trusts the counter
+- **Seat / licence counting off-by-one** — one extra seat, one shared key
+- **Volume limits** — bulk import, export, or transfer with no cap (CWE-770)
+
+**Time and ordering**
+
+- **Timezone / date boundary** — end-of-day expiry, UTC vs local, DST
+- **Expiry checked after use** — token, coupon, licence valid when used but expired when checked
+- **Clock skew** — signed timestamp accepted far in the future
+- **Order-of-checks** — charge before validate, ship before authorise
+
+**Access at the object level**
+
+- **IDOR / BOLA** — direct object reference without an ownership check (CWE-639)
+- **Mass assignment** — `role`, `is_admin`, `price` bound from the request body (CWE-915)
+- **Multi-tenant bleed** — a query without the tenant filter
+
+**How to sweep it**
+
+`scripts/review/vuln-finder.py --dracarys` includes a `business` family table (client-supplied
+amounts, float money, missing idempotency key, negative quantity, missing rate limit, workflow
+transition, refund/chargeback, expiry comparison). The expert is `logic` in
+`references/review-07-expert-panel.md`. A business-logic lead is proven by a worked example, not a
+sanitizer trace — state the request, the before/after state, and the expected behaviour.
 
 ## 12. Concurrency and state
 

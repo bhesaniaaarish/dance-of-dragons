@@ -2,8 +2,9 @@
 """predict.py REPO [--top 25] [--backtest] [--out DIR]
 
 Rank files by how likely they are to hold an undiscovered defect, name the likely class, and put
-their functions at the front of the reading queue. Signals: churn, recent change, number of
-authors, past fixes, code complexity, exposure to input, missing tests.
+their functions at the front of the reading queue. Signals: churn, churn x complexity, recent
+change, number of authors, past fixes, code complexity, exposure to input, missing tests,
+error-handling density, unsafe-API density and TODO density.
 
 --backtest hides the most recent 30 percent of the history, ranks on the rest, and reports how many
 files that were later fixed sit in the top 10 and 20 percent. Trust the ranking only as far as that
@@ -48,10 +49,14 @@ def signals(rows, now):
 
 def score(sig, static):
     """Weighted sum of ranks, so that no signal dominates through its scale."""
-    [x for x in static if x in sig] or list(static)
     out = collections.Counter()
     cols = dict(churn=(2.0, lambda x: sig[x]["churn"] if x in sig else 0), fixes=(3.0, lambda x: sig[x]["fixes"] if x in sig else 0), authors=(1.0, lambda x: len(sig[x]["authors"]) if x in sig else 0),
-                size=(2.0, lambda x: static[x]["branches"]), inputs=(1.5, lambda x: static[x]["inputs"]), untested=(0.5, lambda x: static[x]["untested"]))
+                size=(2.0, lambda x: static[x]["branches"]), inputs=(1.5, lambda x: static[x]["inputs"]), untested=(0.5, lambda x: static[x]["untested"]),
+                churn_x_complexity=(3.0, lambda x: (sig[x]["churn"] if x in sig else 0) * static[x]["branches"]),
+                recent=(2.0, lambda x: sig[x]["last"] if x in sig else 0),
+                errd=(2.0, lambda x: static[x].get("errs", 0) / max(1, static[x].get("lines", 1))),
+                unsafed=(2.0, lambda x: static[x].get("unsafe", 0) / max(1, static[x].get("lines", 1))),
+                todod=(1.0, lambda x: static[x].get("todos", 0) / max(1, static[x].get("lines", 1))))
     for w, fn in cols.values():
         vals = sorted({fn(x) for x in static}); pos = {v: i / max(1, len(vals) - 1) for i, v in enumerate(vals)}
         for x in static: out[x] += w * pos[fn(x)]
@@ -66,6 +71,10 @@ def static(repo):
         if s.lang == "config" or not s.funcs: continue
         stem = os.path.splitext(os.path.basename(s.rel))[0].lower()
         st[s.rel] = dict(branches=len(re.findall(r"\b(?:if|for|while|case|catch|except|match)\b|&&|\|\|", s.code)), inputs=len(E.INPUT.findall(s.nc)), untested=stem not in tests,
+                         unsafe=sum(len(rx.findall(s.code)) for rx in E.SINK.values()),
+                         errs=len(re.findall(r"\b(?:try|catch|except|rescue|finally|panic|throw)\b|\bif\s+err\b|errors\.Is|err\s*!=\s*nil", s.code)),
+                         todos=len(re.findall(r"\b(?:TODO|FIXME|XXX|HACK)\b", s.code)),
+                         lines=max(1, s.code.count("\n")),
                          kinds=collections.Counter({k: len(rx.findall(s.code)) for k, rx in E.SINK.items()}))
     return st
 
@@ -74,7 +83,7 @@ def run(repo, top=25, backtest=False, quiet=False):
     rows, st = history(repo), static(repo)
     now = max([r[0] for r in rows], default=0)
     res = dict(files=[], backtest=None, commits=len(rows))
-    if len(rows) >= 80:
+    if backtest and len(rows) >= 80:
         ts = sorted(r[0] for r in rows); cut = ts[int(len(ts) * 0.7)]
         old = signals([r for r in rows if r[0] <= cut], cut)
         later = {x for t, _, s, fs in rows if t > cut and FIX.search(s) and len(fs) <= 8 for x in fs} & set(st)
@@ -90,7 +99,10 @@ def run(repo, top=25, backtest=False, quiet=False):
                                  predict=[dict(CLASS)[c] for c in k[:2]] or ["a logic error in branch handling"]))
     if not quiet:
         b = res["backtest"]
-        print(f"back-test: of {b['later_fixed']} files fixed later, {b['in_top10']:.0%} were in the predicted top 10% and {b['in_top20']:.0%} in the top 20% ({b['lift20']}x chance)" if b else f"no back-test: {len(rows)} commits available, 80 needed (git fetch --unshallow)")
+        status = (f"back-test: of {b['later_fixed']} files fixed later, {b['in_top10']:.0%} were in the predicted top 10% and {b['in_top20']:.0%} in the top 20% ({b['lift20']}x chance)" if b
+                  else "no back-test: opt-in; pass --backtest to run" if not backtest
+                  else f"no back-test: {len(rows)} commits available; 80 plus later-fixed files are needed")
+        print(status)
         for r in res["files"]: print(f"{r['score']:5.2f} {r['file']}  past fixes {r['fixes']}, churn {r['churn']}: {'; '.join(r['predict'])}")
     return res
 
@@ -99,8 +111,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("repo"); p.add_argument("--top", type=int, default=25); p.add_argument("--backtest", action="store_true"); p.add_argument("--out")
     a = p.parse_args()
-    r = run(a.repo, a.top)
-    d = a.out or os.path.abspath(a.repo.rstrip("/")) + "-hunt"; os.makedirs(d, exist_ok=True)
+    r = run(a.repo, a.top, a.backtest)
+    d = a.out or os.path.abspath(a.repo.rstrip("/")) + "-hunt"; d = E.own(d)
     E.jsave(os.path.join(d, "prediction.json"), r)
     q = os.path.join(d, "reading.json"); rows = E.jload(q, [])
     if rows:

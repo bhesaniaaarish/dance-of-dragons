@@ -1,0 +1,268 @@
+[
+ {
+  "name": "py-sql-bad",
+  "kind": "sql",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    c = sqlite3.connect('d').cursor()\n    c.execute(f\"select * from t where a='{q}'\")\n    return ''\n",
+  "report": true
+ },
+ {
+  "name": "py-sql-good",
+  "kind": "sql",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    c = sqlite3.connect('d').cursor()\n    c.execute('select * from t where a=?', (q,))\n    return ''\n",
+  "report": false
+ },
+ {
+  "name": "py-command-list-bad",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    subprocess.run('ls ' + q, shell=True)\n    return ''\n",
+  "report": true
+ },
+ {
+  "name": "py-command-list-good",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    subprocess.run(['ls', '--', q])\n    return ''\n",
+  "report": false
+ },
+ {
+  "name": "py-branch-bad",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    v = 'a' if 1 + 1 == 3 else q\n    os.system('ls ' + v)\n    return ''\n",
+  "report": true
+ },
+ {
+  "name": "py-branch-good",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    v = 'a' if 1 + 1 == 2 else q\n    os.system('ls ' + v)\n    return ''\n",
+  "report": false
+ },
+ {
+  "name": "py-element-bad",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    l = ['a', q]\n    os.system('ls ' + l[1])\n    return ''\n",
+  "report": true
+ },
+ {
+  "name": "py-element-good",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    l = ['a', q]\n    os.system('ls ' + l[0])\n    return ''\n",
+  "report": false
+ },
+ {
+  "name": "py-path-guard-bad",
+  "kind": "path",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    return open('/data/' + q).read()\n",
+  "report": true
+ },
+ {
+  "name": "py-path-guard-good",
+  "kind": "path",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    import os.path\n    p = os.path.realpath('/data/' + q)\n    if not p.startswith('/data/'):\n        return 'no'\n    return html.escape(open(p).read())\n",
+  "report": false
+ },
+ {
+  "name": "py-allow-bad",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    if len(q) > 3:\n        return ''\n    os.system('ls ' + q)\n    return ''\n",
+  "report": true
+ },
+ {
+  "name": "py-allow-good",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    if q not in ('a', 'b'):\n        return ''\n    os.system('ls ' + q)\n    return ''\n",
+  "report": false
+ },
+ {
+  "name": "py-xss-bad",
+  "kind": "xss",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    return '<p>' + q + '</p>'\n",
+  "report": true
+ },
+ {
+  "name": "py-xss-good",
+  "kind": "xss",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    return '<p>' + html.escape(q) + '</p>'\n",
+  "report": false
+ },
+ {
+  "name": "py-ssrf-bad",
+  "kind": "url",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    requests.get(q)\n    return ''\n",
+  "report": true
+ },
+ {
+  "name": "py-ssrf-good",
+  "kind": "url",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    requests.get('https://api.example.test/v1/' + str(int(q)))\n    return ''\n",
+  "report": false
+ },
+ {
+  "name": "py-pickle-bad",
+  "kind": "deserialise",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    pickle.loads(request.data)\n    return ''\n",
+  "report": true
+ },
+ {
+  "name": "py-pickle-good",
+  "kind": "deserialise",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    yaml.safe_load(request.data)\n    return ''\n",
+  "report": false
+ },
+ {
+  "name": "py-helper-bad",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    run(q)\n    return ''\ndef run(v):\n    os.system('ls ' + v)\n",
+  "report": true
+ },
+ {
+  "name": "py-helper-good",
+  "kind": "command",
+  "file": "a.py",
+  "code": "from flask import Flask, request\nimport os, subprocess, sqlite3, shlex, pickle, yaml, hashlib, random, secrets, requests, re, html\napp = Flask(__name__)\n@app.route('/x')\ndef x():\n    q = request.args.get('q')\n    run(shlex.quote(q))\n    return ''\ndef run(v):\n    os.system('ls ' + v)\n",
+  "report": false
+ },
+ {
+  "name": "java-sql-bad",
+  "kind": "sql",
+  "file": "A.java",
+  "code": "import javax.servlet.http.*;\nimport java.sql.*;\npublic class A extends HttpServlet {\n  Connection c;\n  protected void doGet(HttpServletRequest request, HttpServletResponse response) throws Exception {\n    String q = request.getParameter(\"q\");\n    Statement s = c.createStatement();\n    s.executeQuery(\"select * from t where a='\" + q + \"'\");\n  }\n}\n",
+  "report": true
+ },
+ {
+  "name": "java-sql-good",
+  "kind": "sql",
+  "file": "A.java",
+  "code": "import javax.servlet.http.*;\nimport java.sql.*;\npublic class A extends HttpServlet {\n  Connection c;\n  protected void doGet(HttpServletRequest request, HttpServletResponse response) throws Exception {\n    String q = request.getParameter(\"q\");\n    PreparedStatement s = c.prepareStatement(\"select * from t where a=?\");\n    s.setString(1, q);\n    s.executeQuery();\n  }\n}\n",
+  "report": false
+ },
+ {
+  "name": "java-command-bad",
+  "kind": "command",
+  "file": "A.java",
+  "code": "import javax.servlet.http.*;\nimport java.sql.*;\npublic class A extends HttpServlet {\n  Connection c;\n  protected void doGet(HttpServletRequest request, HttpServletResponse response) throws Exception {\n    String q = request.getParameter(\"q\");\n    Runtime.getRuntime().exec(\"ls \" + q);\n  }\n}\n",
+  "report": true
+ },
+ {
+  "name": "java-command-good",
+  "kind": "command",
+  "file": "A.java",
+  "code": "import javax.servlet.http.*;\nimport java.sql.*;\npublic class A extends HttpServlet {\n  Connection c;\n  protected void doGet(HttpServletRequest request, HttpServletResponse response) throws Exception {\n    String q = request.getParameter(\"q\");\n    Runtime.getRuntime().exec(new String[]{\"ls\", \"--\", String.valueOf(Integer.parseInt(q))});\n  }\n}\n",
+  "report": false
+ },
+ {
+  "name": "js-command-bad",
+  "kind": "command",
+  "file": "a.js",
+  "code": "const express = require('express'); const { exec, execFile } = require('child_process'); const fs = require('fs'); const path = require('path');\nconst app = express();\napp.get('/x', (req, res) => { exec('ls ' + req.query.q); res.end(); });\n",
+  "report": true
+ },
+ {
+  "name": "js-command-good",
+  "kind": "command",
+  "file": "a.js",
+  "code": "const express = require('express'); const { exec, execFile } = require('child_process'); const fs = require('fs'); const path = require('path');\nconst app = express();\napp.get('/x', (req, res) => { execFile('ls', ['--', req.query.q]); res.end(); });\n",
+  "report": false
+ },
+ {
+  "name": "js-regexp-exec-bad",
+  "kind": "command",
+  "file": "a.js",
+  "code": "const express = require('express'); const { exec, execFile } = require('child_process'); const fs = require('fs'); const path = require('path');\nconst app = express();\napp.get('/x', (req, res) => { const { q } = req.query; exec(`ls ${q}`); res.end(); });\n",
+  "report": true
+ },
+ {
+  "name": "js-regexp-exec-good",
+  "kind": "command",
+  "file": "a.js",
+  "code": "const express = require('express'); const { exec, execFile } = require('child_process'); const fs = require('fs'); const path = require('path');\nconst app = express();\napp.get('/x', (req, res) => { const m = /a(b)/.exec(req.query.q); res.end(String(m && m.index)); });\n",
+  "report": false
+ },
+ {
+  "name": "ts-path-bad",
+  "kind": "path",
+  "file": "a.ts",
+  "code": "const express = require('express'); const { exec, execFile } = require('child_process'); const fs = require('fs'); const path = require('path');\nconst app = express();\napp.get('/x', async (req: Request, res: Response) => { const n: string = req.query.n as string; res.end(await fs.promises.readFile('/d/' + n)); });\n",
+  "report": true
+ },
+ {
+  "name": "ts-path-good",
+  "kind": "path",
+  "file": "a.ts",
+  "code": "const express = require('express'); const { exec, execFile } = require('child_process'); const fs = require('fs'); const path = require('path');\nconst app = express();\napp.get('/x', async (req: Request, res: Response) => { const n: string = path.basename(req.query.n as string); res.end(await fs.promises.readFile('/d/' + n)); });\n",
+  "report": false
+ },
+ {
+  "name": "js-promise-all-bad",
+  "kind": "sql",
+  "file": "a.js",
+  "code": "const express = require('express'); const { exec, execFile } = require('child_process'); const fs = require('fs'); const path = require('path');\nconst app = express();\napp.get('/x', async (req, res) => { const rows = await db.query('select * from t where a=' + req.query.q); res.json(rows); });\n",
+  "report": true
+ },
+ {
+  "name": "js-promise-all-good",
+  "kind": "sql",
+  "file": "a.js",
+  "code": "const express = require('express'); const { exec, execFile } = require('child_process'); const fs = require('fs'); const path = require('path');\nconst app = express();\napp.get('/x', async (req, res) => { const rows = await Promise.all([load(req.query.q)]); res.json(rows); });\n",
+  "report": false
+ },
+ {
+  "name": "c-overflow-bad",
+  "kind": "overflow",
+  "file": "a.c",
+  "code": "#include <stdlib.h>\n#include <string.h>\n#include <sys/socket.h>\nvoid f(void) {\n  char d[10];\n  char s[50];\n  memset(s, 'A', 49);\n  s[49] = 0;\n  memcpy(d, s, 50);\n}\n",
+  "report": true
+ },
+ {
+  "name": "c-overflow-good",
+  "kind": "overflow",
+  "file": "a.c",
+  "code": "#include <stdlib.h>\n#include <string.h>\n#include <sys/socket.h>\nvoid f(void) {\n  char d[50];\n  char s[50];\n  memset(s, 'A', 49);\n  s[49] = 0;\n  memcpy(d, s, 50);\n}\n",
+  "report": false
+ },
+ {
+  "name": "c-double-free-bad",
+  "kind": "doublefree",
+  "file": "a.c",
+  "code": "#include <stdlib.h>\n#include <string.h>\n#include <sys/socket.h>\nvoid f(int k) {\n  char *p = malloc(9);\n  if (!p) return;\n  free(p);\n  if (k) free(p);\n}\n",
+  "report": true
+ },
+ {
+  "name": "c-double-free-good",
+  "kind": "doublefree",
+  "file": "a.c",
+  "code": "#include <stdlib.h>\n#include <string.h>\n#include <sys/socket.h>\nvoid f(int k) {\n  char *p = malloc(9);\n  if (!p) return;\n  free(p);\n  p = NULL;\n  if (k) free(p);\n}\n",
+  "report": false
+ },
+ {
+  "name": "c-uaf-bad",
+  "kind": "useafterfree",
+  "file": "a.c",
+  "code": "#include <stdlib.h>\n#include <string.h>\n#include <sys/socket.h>\nint f(void) {\n  char *p = malloc(9);\n  if (!p) return 0;\n  p[0] = 1;\n  free(p);\n  return p[0];\n}\n",
+  "report": true
+ },
+ {
+  "name": "c-uaf-good",
+  "kind": "useafterfree",
+  "file": "a.c",
+  "code": "#include <stdlib.h>\n#include <string.h>\n#include <sys/socket.h>\nint f(void) {\n  char *p = malloc(9);\n  int r;\n  if (!p) return 0;\n  p[0] = 1;\n  r = p[0];\n  free(p);\n  return r;\n}\n",
+  "report": false
+ }
+]

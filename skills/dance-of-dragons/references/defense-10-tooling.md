@@ -24,7 +24,7 @@ Purpose: one table of what the scripts expect, how it is pinned, and how it is i
 
 ## 3. Install groups
 
-`scripts/install.sh --profile <group>` installs a group. Groups are additive and idempotent.
+`scripts/defense/install.sh --profile <group>` installs a group. Groups are additive and idempotent.
 
 | Group | Contents |
 |---|---|
@@ -35,13 +35,13 @@ Purpose: one table of what the scripts expect, how it is pinned, and how it is i
 | `container` | docker cli, trivy, syft, grype, cosign |
 | `docs` | pandoc, graphviz |
 
-Pinned versions live in the group files under `scripts/install/groups/`. A floating version is
+Pinned versions live in the group files under `scripts/defense/install/groups/`. A floating version is
 a reproducibility bug: the engagement must be repeatable in six months.
 
 ## 4. Version recording
 
 ```bash
-scripts/evidence.sh record tools "$(python3 -c 'import platform;print(platform.python_version())')"
+scripts/defense/evidence.sh record tools "$(python3 -c 'import platform;print(platform.python_version())')"
 ```
 
 `doctor.sh --record` writes the full tool matrix into `inventory/tools.json`. The report's
@@ -54,7 +54,7 @@ appendix cites it, so a reader knows exactly what produced the evidence.
    version; every binary download carries a checksum.
 3. **No tool run as a human identity.** Cloud CLIs run under the engagement role.
 4. **Licence check.** Commercial tools need a licence record before use. The table in
-   `scripts/install/groups/` marks licence class per tool.
+   `scripts/defense/install/groups/` marks licence class per tool.
 5. **No auto-update during an engagement.** Version drift mid-engagement invalidates
    reproducibility. Update between engagements, then re-run `selftest.sh`.
 

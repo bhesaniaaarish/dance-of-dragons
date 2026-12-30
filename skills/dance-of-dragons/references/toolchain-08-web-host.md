@@ -3,23 +3,23 @@
 Active web, TLS and service testing inside the declared scope and windows.
 
 Every tool below is mandatory for this skill. A missing tool is a hard failure in
-`scripts/tool-doctor.sh` unless a signed waiver is recorded in `toolchain.yaml`.
+`scripts/toolchain/tool-doctor.sh` unless a signed waiver is recorded in `toolchain.yaml`.
 
 | # | Tool | Transport | Tier | Gate | Licence |
 |---|---|---|---|---|---|
-| 59 | [OWASP ZAP](../assets/toolchain/tools/zap/REFERENCE.md) | `cli` | `core` | `G1` | `Apache-2.0` |
-| 62 | [testssl.sh](../assets/toolchain/tools/testssl/REFERENCE.md) | `cli` | `core` | `G1` | `GPL-2.0` |
-| 63 | [Schemathesis](../assets/toolchain/tools/schemathesis/REFERENCE.md) | `cli` | `core` | `G2` | `MIT` |
-| 65 | [checkdmarc](../assets/toolchain/tools/checkdmarc/REFERENCE.md) | `cli` | `core` | `G1` | `Apache-2.0` |
-| 66 | [Vuls](../assets/toolchain/tools/vuls/REFERENCE.md) | `cli` | `core` | `G1` | `GPL-3.0` |
-| 67 | [Ansible Hardening](../assets/toolchain/tools/ansible-hardening/REFERENCE.md) | `cli` | `core` | `G2` | `Apache-2.0` |
-| 68 | [zlint](../assets/toolchain/tools/zlint/REFERENCE.md) | `cli` | `core` | `G1` | `Apache-2.0` |
-| 69 | [Zonemaster](../assets/toolchain/tools/zonemaster/REFERENCE.md) | `cli` | `core` | `G1` | `NOASSERTION` |
-| 70 | [PayloadsAllTheThings](../assets/toolchain/tools/payloads-all-the-things/REFERENCE.md) | `skills` | `core` | `G1` | `MIT` |
-| 71 | [Nuclei Templates](../assets/toolchain/tools/nuclei-templates/REFERENCE.md) | `skills` | `core` | `G1` | `MIT` |
-| 72 | [GraphQL Cop](../assets/toolchain/tools/graphql-cop/REFERENCE.md) | `cli` | `core` | `G1` | `MIT` |
-| 73 | [websocat](../assets/toolchain/tools/websocat/REFERENCE.md) | `cli` | `core` | `G1` | `MIT` |
-| 74 | [Subdominator](../assets/toolchain/tools/subdominator/REFERENCE.md) | `cli` | `core` | `G1` | `MIT` |
+| 59 | [OWASP ZAP](../assets/toolchain/tools/web-host.md#zap) | `cli` | `core` | `G1` | `Apache-2.0` |
+| 62 | [testssl.sh](../assets/toolchain/tools/web-host.md#testssl) | `cli` | `core` | `G1` | `GPL-2.0` |
+| 63 | [Schemathesis](../assets/toolchain/tools/web-host.md#schemathesis) | `cli` | `core` | `G2` | `MIT` |
+| 65 | [checkdmarc](../assets/toolchain/tools/web-host.md#checkdmarc) | `cli` | `core` | `G1` | `Apache-2.0` |
+| 66 | [Vuls](../assets/toolchain/tools/web-host.md#vuls) | `cli` | `core` | `G1` | `GPL-3.0` |
+| 67 | [Ansible Hardening](../assets/toolchain/tools/web-host.md#ansible-hardening) | `cli` | `core` | `G2` | `Apache-2.0` |
+| 68 | [zlint](../assets/toolchain/tools/web-host.md#zlint) | `cli` | `core` | `G1` | `Apache-2.0` |
+| 69 | [Zonemaster](../assets/toolchain/tools/web-host.md#zonemaster) | `cli` | `core` | `G1` | `NOASSERTION` |
+| 70 | [PayloadsAllTheThings](../assets/toolchain/tools/web-host.md#payloads-all-the-things) | `skills` | `core` | `G1` | `MIT` |
+| 71 | [Nuclei Templates](../assets/toolchain/tools/web-host.md#nuclei-templates) | `skills` | `core` | `G1` | `MIT` |
+| 72 | [GraphQL Cop](../assets/toolchain/tools/web-host.md#graphql-cop) | `cli` | `core` | `G1` | `MIT` |
+| 73 | [websocat](../assets/toolchain/tools/web-host.md#websocat) | `cli` | `core` | `G1` | `MIT` |
+| 74 | [Subdominator](../assets/toolchain/tools/web-host.md#subdominator) | `cli` | `core` | `G1` | `MIT` |
 
 ## 59 — OWASP ZAP
 
@@ -29,7 +29,7 @@ OWASP Zed Attack Proxy: proxy, spider and active scanner for web applications.
 - **Not when:** The application is out of scope, or load limits forbid active scanning.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `Apache-2.0`
 - **Forbidden:** No DoS payloads, no authentication bypass attempts beyond the agreed test accounts.
-- **Detail:** [../assets/toolchain/tools/zap/REFERENCE.md](../assets/toolchain/tools/zap/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#zap](../assets/toolchain/tools/web-host.md#zap)
 
 ## 62 — testssl.sh
 
@@ -39,7 +39,7 @@ TLS and cipher configuration assessment for a host and port.
 - **Not when:** The endpoint is a third-party CDN the client does not control.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `GPL-2.0`
 - **Forbidden:** No protocol downgrade attacks, no certificate forging.
-- **Detail:** [../assets/toolchain/tools/testssl/REFERENCE.md](../assets/toolchain/tools/testssl/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#testssl](../assets/toolchain/tools/web-host.md#testssl)
 
 ## 63 — Schemathesis
 
@@ -49,7 +49,7 @@ Property-based API testing generated from OpenAPI and GraphQL schemas.
 - **Not when:** Rate limits are tight, or the API has no schema and guessing would be noise.
 - **Gate:** `G2` · **Tier:** `core` · **Licence:** `MIT`
 - **Forbidden:** No destructive request sequences, no load beyond the agreed rate.
-- **Detail:** [../assets/toolchain/tools/schemathesis/REFERENCE.md](../assets/toolchain/tools/schemathesis/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#schemathesis](../assets/toolchain/tools/web-host.md#schemathesis)
 
 ## 65 — checkdmarc
 
@@ -59,7 +59,7 @@ Validates SPF, DKIM, DMARC, MTA-STS and BIMI records for a domain.
 - **Not when:** The domain belongs to a third party who has not authorised the check.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `Apache-2.0`
 - **Forbidden:** No sending of mail and no spoofing test; this reads DNS records only.
-- **Detail:** [../assets/toolchain/tools/checkdmarc/REFERENCE.md](../assets/toolchain/tools/checkdmarc/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#checkdmarc](../assets/toolchain/tools/web-host.md#checkdmarc)
 
 ## 66 — Vuls
 
@@ -69,7 +69,7 @@ Agentless scanner reporting missing OS and middleware patches per host.
 - **Not when:** The hosts cannot be reached without a scanning account that was not agreed.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `GPL-3.0`
 - **Forbidden:** No package installation or patching by the tool; findings only.
-- **Detail:** [../assets/toolchain/tools/vuls/REFERENCE.md](../assets/toolchain/tools/vuls/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#vuls](../assets/toolchain/tools/web-host.md#vuls)
 
 ## 67 — Ansible Hardening
 
@@ -79,7 +79,7 @@ Remediation-grade hardening roles for Linux, SSH, nginx and MySQL.
 - **Not when:** Applying a role has no approved change window or rollback plan.
 - **Gate:** `G2` · **Tier:** `core` · **Licence:** `Apache-2.0`
 - **Forbidden:** No applying roles in production without change approval and a tested rollback.
-- **Detail:** [../assets/toolchain/tools/ansible-hardening/REFERENCE.md](../assets/toolchain/tools/ansible-hardening/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#ansible-hardening](../assets/toolchain/tools/web-host.md#ansible-hardening)
 
 ## 68 — zlint
 
@@ -89,7 +89,7 @@ X.509 certificate linter enforcing CA/Browser Forum and RFC rules.
 - **Not when:** Only a live endpoint is available and no certificate can be retrieved.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `Apache-2.0`
 - **Forbidden:** No certificate issuance, no key material handling.
-- **Detail:** [../assets/toolchain/tools/zlint/REFERENCE.md](../assets/toolchain/tools/zlint/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#zlint](../assets/toolchain/tools/web-host.md#zlint)
 
 ## 69 — Zonemaster
 
@@ -99,7 +99,7 @@ DNS delegation, DNSSEC and resolver validation engine.
 - **Not when:** The zone is not the client's to test.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `NOASSERTION`
 - **Forbidden:** No zone changes, no AXFR against servers outside scope.
-- **Detail:** [../assets/toolchain/tools/zonemaster/REFERENCE.md](../assets/toolchain/tools/zonemaster/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#zonemaster](../assets/toolchain/tools/web-host.md#zonemaster)
 
 ## 70 — PayloadsAllTheThings
 
@@ -109,7 +109,7 @@ Index of web, API and cloud payloads and technique notes for test design.
 - **Not when:** A payload would be fired blindly; every entry needs review before use.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `MIT`
 - **Forbidden:** Index only. Never auto-executed, never a scanner input without per-entry review. No webshell deployment.
-- **Detail:** [../assets/toolchain/tools/payloads-all-the-things/REFERENCE.md](../assets/toolchain/tools/payloads-all-the-things/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#payloads-all-the-things](../assets/toolchain/tools/web-host.md#payloads-all-the-things)
 
 ## 71 — Nuclei Templates
 
@@ -119,7 +119,7 @@ Community detection and CVE template corpus for Nuclei.
 - **Not when:** Templates include exploit or intrusive categories that were not reviewed.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `MIT`
 - **Forbidden:** Index only. No template that writes files, executes commands or takes a service down.
-- **Detail:** [../assets/toolchain/tools/nuclei-templates/REFERENCE.md](../assets/toolchain/tools/nuclei-templates/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#nuclei-templates](../assets/toolchain/tools/web-host.md#nuclei-templates)
 
 ## 72 — GraphQL Cop
 
@@ -129,7 +129,7 @@ GraphQL misconfiguration and authorisation scanner.
 - **Not when:** Only REST is in scope, or introspection is disabled by policy.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `MIT`
 - **Forbidden:** No introspection against endpoints outside scope, no query-cost DoS.
-- **Detail:** [../assets/toolchain/tools/graphql-cop/REFERENCE.md](../assets/toolchain/tools/graphql-cop/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#graphql-cop](../assets/toolchain/tools/web-host.md#graphql-cop)
 
 ## 73 — websocat
 
@@ -139,7 +139,7 @@ Scriptable WebSocket client for frame-level testing.
 - **Not when:** The socket carries production traffic that cannot be captured.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `MIT`
 - **Forbidden:** No flooding, no connection exhaustion, no message replay against real users.
-- **Detail:** [../assets/toolchain/tools/websocat/REFERENCE.md](../assets/toolchain/tools/websocat/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#websocat](../assets/toolchain/tools/web-host.md#websocat)
 
 ## 74 — Subdominator
 
@@ -149,4 +149,4 @@ Subdomain takeover detection across hosting providers.
 - **Not when:** The domains belong to a third party.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `MIT`
 - **Forbidden:** No claiming a subdomain, no proof-of-concept takeover beyond evidence.
-- **Detail:** [../assets/toolchain/tools/subdominator/REFERENCE.md](../assets/toolchain/tools/subdominator/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/web-host.md#subdominator](../assets/toolchain/tools/web-host.md#subdominator)

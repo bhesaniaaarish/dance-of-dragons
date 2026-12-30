@@ -8,7 +8,7 @@ Every Kali tool that matters for an assessment: **120 entries across 16 categori
 | `assess-poc` | 27 | proves something, so its use is usually one validated demonstration per finding rather than a campaign |
 | `usage-restricted` | 25 | capability that most engagements restrict by contract or law — credential cracking or capture, MITM, DoS, persistence, evasion, or exploitation beyond a PoC. Listed in full, with the note that applies |
 
-Machine-readable: [`assets/kali/catalogue.csv`](../assets/toolchain/kali/catalogue.csv) — category, tool, kali_package, purpose, label, reason, verification.
+Machine-readable: the `kali` rows of [`assets/toolchain/capability-matrix.csv`](../assets/toolchain/capability-matrix.csv).
 
 **Verification.** The `verification` column records whether the package name was confirmed on the Kali package tracker, matched in Kali's tool index, or is unverified. Four names are unverified (`libnfc-bin`, `aflplusplus`, and two upstream-only repos) — confirm with `apt-cache policy` on the release you target.
 

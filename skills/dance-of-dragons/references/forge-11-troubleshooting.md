@@ -48,13 +48,13 @@ Purpose: the failures you will actually hit.
 |---|---|---|
 | `triage.py` groups everything as one | stacks lack symbols | build with `-g`, `symbolize=1` |
 | Groups too granular | line numbers differ between builds | normalise with `--strip-lines` |
-| Crash does not reproduce | flaky harness | `bench.sh`, then `09-reproducibility.md` |
+| Crash does not reproduce | flaky harness | `bench.sh`, then `forge-09-reproducibility.md` |
 | Minimised input no longer crashes | minimiser dropped a required field | use `-minimize_crash=1` from libFuzzer, not a generic reducer |
 
 ## When a script fails
 
-1. `scripts/doctor.sh` — most failures are a missing compiler or sanitizer runtime.
-2. `scripts/harness-lint.py <harness>` — many "fuzzer bugs" are harness bugs.
-3. `scripts/bench.sh --runs 5 -- ./fuzzer -runs=10000` — proves whether it is the harness or
+1. `scripts/forge/doctor.sh` — most failures are a missing compiler or sanitizer runtime.
+2. `scripts/forge/harness-lint.py <harness>` — many "fuzzer bugs" are harness bugs.
+3. `scripts/forge/bench.sh --runs 5 -- ./fuzzer -runs=10000` — proves whether it is the harness or
    the target.
-4. `scripts/selftest.sh` — proves whether the skill is intact.
+4. `scripts/forge/selftest.sh` — proves whether the skill is intact.

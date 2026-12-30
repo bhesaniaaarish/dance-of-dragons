@@ -359,6 +359,10 @@ def _rule_tuple(r):
     return (r[0], r[1], r[2], r[3], r[4] if len(r) > 4 else NO_CWE, r[5] if len(r) > 5 else "general")
 
 
+# git reads the target's own configuration, which can name programs to run: switch every one of them off
+GIT = ["git"] + [x for c in ("core.fsmonitor=false", "core.hooksPath=/dev/null", "core.pager=cat", "log.showSignature=false", "gpg.program=false", "diff.external=", "protocol.allow=never", "safe.bareRepository=explicit") for x in ("-c", c)]
+
+
 def run(cmd, cwd=None):
     try:
         p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=600)
@@ -431,7 +435,7 @@ def main():
     if dracarys:
         maxn = 10 ** 6
     os.makedirs(out, exist_ok=True)
-    rc, sha = run(["git", "-C", repo, "rev-parse", "HEAD"])
+    rc, sha = run([*GIT, "-C", repo, "rev-parse", "HEAD"])
     sha = sha.strip()
 
     report = {"repo": repo, "sha": sha, "surface": {}, "leads": [], "semgrep": None,
@@ -482,8 +486,8 @@ def main():
 
     # 5. forensic pass — git history and residue
     if forensic:
-        rc, log = run(["git", "-C", repo, "log", "--oneline", "-n", "60"])
-        rc2, fixes = run(["git", "-C", repo, "log", "--oneline", "--grep=fix\\|overflow\\|underflow\\|bounds\\|uaf\\|oob\\|leak",
+        rc, log = run([*GIT, "-C", repo, "log", "--oneline", "-n", "60"])
+        rc2, fixes = run([*GIT, "-C", repo, "log", "--oneline", "--grep=fix\\|overflow\\|underflow\\|bounds\\|uaf\\|oob\\|leak",
                           "-i", "-n", "40"])
         report["forensic"] = {
             "recent_commits": log.splitlines()[:60],

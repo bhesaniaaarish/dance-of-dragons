@@ -5,7 +5,7 @@ lab, telemetry — plus the checkpoint that records them.
 
 ## 1. The scope file
 
-`assets/scope.yaml.example` is the schema. Minimum viable:
+`assets/defense/scope.yaml.example` is the schema. Minimum viable:
 
 ```yaml
 engagement: acme-2026-q1
@@ -50,9 +50,9 @@ Rules the validator enforces:
 Three modes:
 
 ```bash
-scripts/scope-guard.sh check api.acme.test 10.20.0.5:443 https://api.acme.test/v1
-scripts/scope-guard.sh filter < hosts.txt > in-scope.txt
-SCOPE_TARGETS="api.acme.test" scripts/scope-guard.sh exec -- nmap -p443 api.acme.test
+scripts/defense/scope-guard.sh check api.acme.test 10.20.0.5:443 https://api.acme.test/v1
+scripts/defense/scope-guard.sh filter < hosts.txt > in-scope.txt
+SCOPE_TARGETS="api.acme.test" scripts/defense/scope-guard.sh exec -- nmap -p443 api.acme.test
 ```
 
 Properties that matter:
@@ -71,11 +71,11 @@ Properties that matter:
 `lab.sh` manages one container per asset, labelled `dod.engagement` and `dod.asset`.
 
 ```bash
-scripts/lab.sh snapshot web     # records image digest + config into lab/state/web.json
-scripts/lab.sh restore  web     # removes the container, recreates it from the recorded
+scripts/defense/lab.sh snapshot web     # records image digest + config into lab/state/web.json
+scripts/defense/lab.sh restore  web     # removes the container, recreates it from the recorded
                                 # image, asserts new container id, prints the digest
-scripts/lab.sh list
-scripts/lab.sh drop web
+scripts/defense/lab.sh list
+scripts/defense/lab.sh drop web
 ```
 
 Why recreate instead of restart: a container that was mutated in place keeps its mutations in
@@ -89,14 +89,14 @@ image digest, then verifies:
 VM mode (`lab.conf` with `driver: libvirt`) is deliberately a documented stub: this skill does
 not ship hypervisor automation, and pretending it works is worse than saying so. For VMs, take
 the snapshot with your platform tooling and record its identifier with
-`scripts/evidence.sh record lab.snapshot vm=<name> id=<snapshot-id>`.
+`scripts/defense/evidence.sh record lab.snapshot vm=<name> id=<snapshot-id>`.
 
 ## 4. Telemetry
 
 ```bash
-scripts/telemetry.sh start     # pcap (if permitted), journal slice, action log tail
-scripts/telemetry.sh status
-scripts/telemetry.sh stop      # closes files, prints paths and sizes
+scripts/defense/telemetry.sh start     # pcap (if permitted), journal slice, action log tail
+scripts/defense/telemetry.sh status
+scripts/defense/telemetry.sh stop      # closes files, prints paths and sizes
 ```
 
 What is captured:
@@ -109,15 +109,15 @@ What is captured:
 | HTTP flows | `telemetry/http/<ts>.jsonl` | when `evidence.sh record http.*` is used by a proxy |
 
 Timestamps are UTC ISO 8601 everywhere. The pcap is the highest-class data you will hold —
-see `00-doctrine.md` §6.
+see `defense-00-doctrine.md` §6.
 
 ## 5. Checkpoints and burn-down
 
 ```bash
-scripts/checkpoint.sh init --window 5d
-scripts/checkpoint.sh phase baseline
-scripts/checkpoint.sh require baseline   # exit 1 unless the phase is recorded
-scripts/checkpoint.sh status             # elapsed, remaining, phases, gates
+scripts/defense/checkpoint.sh init --window 5d
+scripts/defense/checkpoint.sh phase baseline
+scripts/defense/checkpoint.sh require baseline   # exit 1 unless the phase is recorded
+scripts/defense/checkpoint.sh status             # elapsed, remaining, phases, gates
 ```
 
 `checkpoint.json` is the engagement's clock and audit trail:

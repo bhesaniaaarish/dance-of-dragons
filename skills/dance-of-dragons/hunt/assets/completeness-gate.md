@@ -47,7 +47,8 @@ Source file: `{{matrix.csv}}`. Taxonomy version: {{reference and date}}.
 Gate command and output, pasted verbatim:
 
 ```text
-python3 super-army-gate.py {{matrix.csv}} --entrypoints {{entrypoints.csv}} --min-entrypoint-coverage {{pct}}
+python3 super-army-gate.py {{matrix.csv}} --entrypoints {{entrypoints.csv}} --min-entrypoint-coverage {{pct}} \
+  --supplement {{os-ai-coverage-filled.csv}}   # or: --no-supplement "{{reason}}"
 {{gate output}}
 ```
 
@@ -131,9 +132,15 @@ concept rerun, entry-point inventory compared against routes/handlers in source}
       verdict recorded as INCOMPLETE.
 - [ ] Every finding has a local proof of concept, impact, fix, and evidence ref.
 - [ ] Every rejected lead has a recorded reason and evidence ref.
-- [ ] Every finding and rejected row in both CSV files has a non-empty evidence_ref.
+- [ ] Every finding, rejected, checked and not-applicable row in both CSV files has a non-empty evidence_ref.
 - [ ] Areas not covered and residual risk stated in sections 6 and 7, with risk owners.
 - [ ] Evidence chain hashes and commands recorded; reproduction steps rerun once.
 - [ ] Forensics summary completed, or marked not applicable with reason.
 - [ ] Sceptic sign-off recorded; disagreements resolved or verdict disputed in writing.
 - [ ] Gate script output pasted verbatim in section 3 and verdict matches its exit code.
+
+The supplement is `assets/os-ai-coverage.csv` with its `status` and `evidence_ref`
+columns filled in. Without `--supplement FILE` or `--no-supplement REASON` the gate
+returns INCOMPLETE: a not-assessed row blocks completion, `unavailable` and
+`unsupported` pass only with a reason in `evidence_ref` and are printed as named
+gaps, and a bundled supplement row missing from the file blocks completion.

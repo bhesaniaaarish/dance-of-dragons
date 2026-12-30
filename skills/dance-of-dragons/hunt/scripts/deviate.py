@@ -60,7 +60,7 @@ def returns(group, ratio, support):
                     stmt = not b[ln:m.start()].strip() and eol > 0 and not b[e + 1:eol].strip()
                 else:
                     stmt = b[i] in ";{}" and tail.startswith(";")
-                if stmt:
+                if stmt and s.lang != "rust":      # rustc already warns about an unused Result
                     bare[n].append((s, f.start + m.start()))
                 else:
                     used[n] += 1

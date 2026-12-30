@@ -71,7 +71,7 @@ evidence/findings/F-0001/repro/
   replay.sh           # curl one-liner, scope-guarded
 ```
 
-`replay.sh` must start with `scripts/scope-guard.sh exec --` so it cannot be run out of scope
+`replay.sh` must start with `scripts/defense/scope-guard.sh exec --` so it cannot be run out of scope
 later by someone who found the file.
 
 ## 6. Rate and load discipline
@@ -92,4 +92,4 @@ limit and a single expensive request, not by exhausting the service.
 - Testing with a real customer's account "because it was available".
 - CORS wildcard reported without the credentialed-request distinction.
 - Reporting a missing header as high. It is low or info unless you can show the exploit path.
-- Leaving a test account behind. Teardown covers accounts explicitly (`09-cleanup.md`).
+- Leaving a test account behind. Teardown covers accounts explicitly (`defense-09-cleanup.md`).

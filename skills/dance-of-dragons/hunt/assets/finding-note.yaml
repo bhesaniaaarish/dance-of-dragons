@@ -6,7 +6,7 @@
 # VALIDATION RULES (reject the note if any rule fails):
 #   R1 Required, non-empty: id, repo, sha, lens, file, line, function, flow,
 #      breaks_at, what_goes_wrong, impact, test, reachability, enabling,
-#      siblings, evidence_refs, status. No null, empty, or placeholder values.
+#      siblings, evidence_refs, status. No null, "", "~", TODO, TBD, or "?".
 #   R2 sha: full pinned commit SHA of the reviewed tree (40 hex for SHA-1,
 #      64 hex for SHA-256). Reject branch names, tags alone, "HEAD", short SHA.
 #   R3 lens: exactly one of A | B | C | D | E | H | front.

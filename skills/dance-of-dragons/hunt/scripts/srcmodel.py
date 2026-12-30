@@ -4,15 +4,16 @@ every view, so a match in one view can be read in another."""
 from __future__ import annotations
 
 import bisect
+import functools
 import re
 
 C_TOK = re.compile(
-    r'//[^\n]*|/\*.*?\*/|R"(?P<d>[^()\\\s]{0,16})\(.*?\)(?P=d)"|"(?:\\.|[^"\\\n])*"'
+    r'//[^\n]*|/\*.*?(?:\*/|\Z)|R"(?P<d>[^()\\\s]{0,16})\(.*?\)(?P=d)"|"(?:\\.|[^"\\\n])*"'
     r"|(?<![0-9A-Za-z_])L?'(?:\\.|[^'\\\n])+'", re.S)
-GO_TOK = re.compile(r"//[^\n]*|/\*.*?\*/|`[^`]*`|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])+'", re.S)
-RS_TOK = re.compile(r'//[^\n]*|/\*.*?\*/|r(?P<h>#*)".*?"(?P=h)|"(?:\\.|[^"\\])*"' r"|'(?:\\.[^']*|[^'\\\n])'", re.S)
-JAVA_TOK = re.compile(r'//[^\n]*|/\*.*?\*/|""".*?"""|"(?:\\.|[^"\\\n])*"' r"|'(?:\\.|[^'\\\n])+'", re.S)
-JS_TOK = re.compile(r"//[^\n]*|/\*.*?\*/|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'", re.S)
+GO_TOK = re.compile(r"//[^\n]*|/\*.*?(?:\*/|\Z)|`[^`]*`|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])+'", re.S)
+RS_TOK = re.compile(r'//[^\n]*|/\*.*?(?:\*/|\Z)|r(?P<h>#*)".*?"(?P=h)|"(?:\\.|[^"\\])*"' r"|'(?:\\.[^']*|[^'\\\n])'", re.S)
+JAVA_TOK = re.compile(r'//[^\n]*|/\*.*?(?:\*/|\Z)|""".*?"""|"(?:\\.|[^"\\\n])*"' r"|'(?:\\.|[^'\\\n])+'", re.S)
+JS_TOK = re.compile(r"(?<!:)//[^\n]*|/\*.*?(?:\*/|\Z)|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'", re.S)
 PY_TOK = re.compile(
     r'[rbuRBUfF]{0,3}"""(?:\\.|[^"\\]|"(?!""))*"""'
     r"|[rbuRBUfF]{0,3}'''(?:\\.|[^'\\]|'(?!''))*'''"
@@ -21,7 +22,10 @@ PY_TOK = re.compile(
     r"|#[^\n]*", re.S)
 PHP_TOK = re.compile(JS_TOK.pattern + r"|#(?!\[)[^\n]*", re.S)
 CFG_TOK = re.compile(r"(?:(?<=\s)|^)#[^\n]*", re.M)
-TOK = {"c": C_TOK, "go": GO_TOK, "rust": RS_TOK, "java": JAVA_TOK, "js": JS_TOK, "python": PY_TOK, "config": CFG_TOK, "php": PHP_TOK}
+SQL_TOK = re.compile(r"--[^\n]*|/\*.*?(?:\*/|\Z)|'(?:''|[^'])*'|\"(?:[^\"\n])*\"", re.S)
+SH_TOK = re.compile(r"(?:(?<=\s)|^)#[^\n]*|'[^']*'|\"(?:\\.|[^\"\\])*\"", re.M | re.S)
+RB_TOK = re.compile(r"(?:(?<=\s)|^)#[^\n{]*|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'", re.M)
+TOK = {"csharp": JAVA_TOK, "swift": JAVA_TOK, "ruby": RB_TOK, "solidity": JS_TOK, "protobuf": C_TOK, "sql": SQL_TOK, "shell": CFG_TOK, "c": C_TOK, "go": GO_TOK, "rust": RS_TOK, "java": JAVA_TOK, "js": JS_TOK, "python": PY_TOK, "config": CFG_TOK, "php": PHP_TOK}
 FLAGS_NOTE = "all table patterns compile with re.M; add inline (?i) or (?s) when needed"
 KEYWORDS = {"if", "for", "while", "switch", "return", "sizeof", "do", "else", "catch", "defined",
             "typeof", "alignof", "synchronized", "match", "loop", "func", "function"}
@@ -32,13 +36,23 @@ def _sp(s):
     return NL_KEEP.sub(" ", s)
 
 
+@functools.lru_cache(None)
+def tolerant(p, flags):
+    """The same tokens, but a string that is never closed ends with its line. Otherwise each quote starts a new search."""
+    p = re.sub(r"\)([*+])(\\?[\"'])(?=\||$|\))", lambda m: f"){m.group(1)}(?:{m.group(2)}|(?=\\n)|\\\\?\\Z)", p)
+    return re.compile(p, flags)
+
+
+def token_rx(rx, src): return tolerant(rx.pattern, rx.flags & ~re.U) if src.count('"\\') + src.count("'\\") > 400 else rx
+
+
 def blank(src, lang):
     """Return (code, nocomment). code has comments and string contents spaced out."""
     a, b, pos = [], [], 0
-    for m in TOK[lang].finditer(src):
+    for m in token_rx(TOK[lang], src).finditer(src):
         t = m.group(0)
         a.append(src[pos:m.start()]); b.append(src[pos:m.start()])
-        if t.startswith(("//", "/*", "#")):
+        if t.startswith(("//", "/*", "#", "--")):
             a.append(_sp(t)); b.append(_sp(t))
         else:
             q = re.search(r"[\"'`]", t).start()
@@ -128,7 +142,11 @@ class Source:
     @property
     def funcs(self):
         if self._funcs is None:
-            self._funcs = list(self._split())
+            F = list(self._split())
+            if sum(f.end - f.sig_start for f in F) > 25 * len(self.raw) + 20000:      # broken brackets make every function reach to the end of the file: each one ends where the next begins
+                F.sort(key=lambda f: f.sig_start)
+                for f, g in zip(F, F[1:]): f.end = max(f.sig_start, min(f.end, g.sig_start - 1)); f.start = min(f.start, f.end)
+            self._funcs = F
         return self._funcs
 
     def func_at(self, off):
@@ -146,7 +164,8 @@ class Source:
             if not m:
                 continue
             ind, close = len(m.group(1)), close_paren(self.flow, o + m.end() - 1)
-            body = self.flow.find(":", close if close > 0 else o)
+            body = self.flow.find(":", close if close > 0 else o, (close if close > 0 else o) + 4000)
+            if body < 0: continue
             end = len(self.flow)
             for o2, l2 in rows[i + 1:]:
                 if o2 > body and l2.strip() and len(l2) - len(l2.lstrip()) <= ind:
@@ -210,7 +229,7 @@ class Source:
             if re.search(r"\b(?:class|interface|enum|record|trait|namespace|object)\s+\w", h) or re.search(r"->\s*$|=>\s*$", h):
                 return None
         d = 0
-        for _i, c in enumerate(h):
+        for i, c in enumerate(h):
             if c == "=" and d == 0:
                 return None
             d += (c == "(") - (c == ")")
@@ -220,7 +239,19 @@ class Source:
         return None
 
 
+@functools.lru_cache(maxsize=256)
+def _pairs(s):
+    """Partner of every opening bracket, in one pass over the text."""
+    st, out = [], {}
+    for m in re.finditer(r"[()\[\]{}]", s):
+        if m.group(0) in "([{": st.append(m.start())
+        elif st: out[st.pop()] = m.start()
+    return out
+
+
 def close_paren(s, i):
+    if 0 <= i < len(s) and s[i] in "([{" and len(s) > 300:
+        j = _pairs(s).get(i, -1); return j if j - i < 20000 else -1
     d = 0
     for j in range(i, min(len(s), i + 20000)):
         c = s[j]

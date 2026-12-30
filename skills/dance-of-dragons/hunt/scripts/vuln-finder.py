@@ -7,7 +7,7 @@
   read REPO KEY --note TEXT           record a function as read (use --clean or --lead TEXT)
   recheck REPO                        second, independent automatic pass over every lead
   verdict REPO ID --by NAME --status not-a-defect|bug|vulnerability|unsure --reason TEXT
-  prove REPO ID [--timeout 60] [--logic TEXT] [--after-fix] -- COMMAND ...    local, no network
+  prove REPO ID [--timeout 60] [--logic TEXT] [--oracle KIND] [--after-fix] -- COMMAND ...    local, no network
   gate REPO                           exit 0 only when every tier A and B lead is settled twice
   report REPO                         report.md with vulnerabilities, bugs, open leads, coverage
   history REPO                        past fixes, variants, leaked secrets, odd binaries
@@ -31,7 +31,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine as E  # noqa: E402
-from local import classify, isolated, refuse_remote  # noqa: E402
+from local import classify, is_crash_rc, isolated, oracle_ok, provenance, refuse_remote  # noqa: E402
 
 STATUS = ("not-a-defect", "bug", "vulnerability", "unsure")
 SUB = "scan show explain rules next read recheck verdict prove gate report history learn".split()
@@ -39,7 +39,7 @@ SUB = "scan show explain rules next read recheck verdict prove gate report histo
 
 def state(repo, out=None):
     d = out or os.path.abspath(repo.rstrip("/")) + "-hunt"
-    os.makedirs(os.path.join(d, "evidence"), exist_ok=True)
+    d = E.own(d); os.makedirs(os.path.join(d, "evidence"), exist_ok=True)
     return d
 
 
@@ -55,8 +55,8 @@ def imported(paths, repo):
                 t = r.get("tool", {}).get("driver", {}).get("name", "sarif")
                 for x in r.get("results", []):
                     try:
-                        loc = x["locations"][0]["physicalLocation"]
-                        rows.append((t, x.get("ruleId", "?"), loc["artifactLocation"]["uri"], loc.get("region", {}).get("startLine", 1), x["message"].get("text", "")))
+                        l = x["locations"][0]["physicalLocation"]
+                        rows.append((t, x.get("ruleId", "?"), l["artifactLocation"]["uri"], l.get("region", {}).get("startLine", 1), x["message"].get("text", "")))
                     except (KeyError, IndexError):
                         continue
         else:
@@ -207,7 +207,7 @@ def cmd_prove(a, cmd):
     refuse_remote(cmd)
     env = dict(os.environ, ASAN_OPTIONS="detect_leaks=1:abort_on_error=0", UBSAN_OPTIONS="print_stacktrace=1")
     try:
-        r = subprocess.run(isolated(cmd), capture_output=True, timeout=a.timeout, env=env)
+        r = subprocess.run(isolated(cmd), capture_output=True, timeout=a.timeout, env=env, start_new_session=True)
         rc, out, err = r.returncode, r.stdout, r.stderr
     except subprocess.TimeoutExpired as e:
         rc, out, err = "timeout", e.stdout or b"", e.stderr or b""
@@ -215,23 +215,31 @@ def cmd_prove(a, cmd):
         print(f"cannot run: {e}"); return 2
     text = (err + b"\n" + out).decode("utf-8", "replace")
     kind, fr = classify(rc, text)
-    if not kind and a.logic and a.logic in text:
+    oracle = (getattr(a, "oracle", None) or "auto").lower()
+    if kind == "timeout" and oracle not in ("hang", "exhaustion"):
+        print("the run timed out: a timeout is not a proven hang. Name the oracle that applies (--oracle hang, --oracle exhaustion)."); return 1
+    if kind is None and a.logic and a.logic in text:
         kind, fr = "logic: output contains the stated wrong result", ""
     p = os.path.join(d, "evidence", x["id"])
     if a.after_fix:
         if not os.path.exists(p + ".json"):
             print("no earlier proof to compare with"); return 2
-        ok = kind is None and rc != "timeout"
+        # clean means: no recognised failure kind, no timeout, and no crash signal
+        ok = kind is None and rc != "timeout" and not is_crash_rc(rc)
         o = E.jload(p + ".json", {}); o["after_fix"] = dict(clean=ok, rc=str(rc), command=cmd, at=int(time.time())); E.jsave(p + ".json", o)
-        print("fixed: the same input is handled cleanly" if ok else f"still failing: {kind}"); return 0 if ok else 1
+        print("fixed: the same input is handled cleanly" if ok else f"still failing: {kind or ('crash signal exit ' + str(rc))}"); return 0 if ok else 1
     if not kind:
         print(f"not reproduced (exit {rc}). The lead stays a lead."); return 1
+    if not oracle_ok(kind, oracle, text, a.logic):
+        print(f"not recorded: kind {kind!r} does not satisfy oracle {oracle!r}. Name the oracle that applies (--oracle ...)."); return 1
     base = os.path.basename(x["file"])
     hit = base in text
+    if not hit and not kind.startswith("logic"):
+        print(f"not recorded: the trace does not name {base}. A proof must match the reported source file."); return 1
     with open(p + ".txt", "w", encoding="utf-8") as f:
         f.write(text[:200000])
-    E.jsave(p + ".json", dict(id=x["id"], rule=x["rule"], kind=kind, frame=fr, in_reported_file=hit, command=cmd, rc=str(rc), network="none", sha256=hashlib.sha256(text.encode()).hexdigest(), at=int(time.time())))
-    print(f"reproduced: {kind} at {fr or 'unknown frame'}" + ("" if hit or kind.startswith("logic") else f"\nnote: the trace does not name {base}. Check that this is the same defect."))
+    E.jsave(p + ".json", dict(id=x["id"], rule=x["rule"], kind=kind, frame=fr, in_reported_file=hit, oracle=oracle, command=cmd, rc=str(rc), network="none", sha256=hashlib.sha256(text.encode()).hexdigest(), provenance=provenance(cmd), commit=(E.git(a.repo, "rev-parse", "HEAD") or "").strip(), at=int(time.time())))
+    print(f"reproduced: {kind} at {fr or 'unknown frame'}")
     return 0
 
 
@@ -460,7 +468,7 @@ def main():
     q = sp("read", "repo", "key"); q.add_argument("--note", required=True); q.add_argument("--lead"); q.add_argument("--line", type=int); q.add_argument("--cwe"); q.add_argument("--fix"); q.add_argument("--clean", action="store_true")
     sp("recheck", "repo")
     q = sp("verdict", "repo", "id"); q.add_argument("--by", required=True); q.add_argument("--status", choices=STATUS, required=True); q.add_argument("--reason", required=True)
-    q = sp("prove", "repo", "id"); q.add_argument("--timeout", type=float, default=60); q.add_argument("--logic"); q.add_argument("--after-fix", action="store_true")
+    q = sp("prove", "repo", "id"); q.add_argument("--timeout", type=float, default=60); q.add_argument("--logic"); q.add_argument("--oracle", default="auto"); q.add_argument("--after-fix", action="store_true")
     sp("gate", "repo"); sp("report", "repo"); sp("history", "repo")
     q = sp("learn"); q.add_argument("--file"); q.add_argument("--export"); q.add_argument("--import", dest="imp"); q.add_argument("--stats", action="store_true")
     a = p.parse_args(argv)

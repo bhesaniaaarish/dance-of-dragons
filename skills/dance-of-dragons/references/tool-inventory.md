@@ -99,7 +99,7 @@ Presence: `tool-doctor.sh` output decides, not this file. A tool listed external
 ## Authorised pentest tool catalog by class
 
 Local, lab or explicitly authorised targets only, inside scope gates G1-G3.
-Catalogue of classes; the 208-tool registry and `tool-doctor.sh` remain the
+Catalogue of classes; the 237-tool registry and `tool-doctor.sh` remain the
 source of truth for presence, pins and waivers. Every run: input recorded,
 output evidence filed raw, false positives verdicted with the exact guard,
 fallback named before the run starts.

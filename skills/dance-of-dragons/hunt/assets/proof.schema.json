@@ -1,0 +1,201 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Dance of Dragons proof record",
+ "description": "Written by hunt/scripts/proof.py build, checked by verify. Another tool that writes this shape can be verified the same way.",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "cwe",
+  "oracle",
+  "property",
+  "input",
+  "input_sha256",
+  "control",
+  "logic",
+  "command",
+  "recipe",
+  "wall",
+  "limits",
+  "commit",
+  "source_sha256",
+  "tools",
+  "created",
+  "signature",
+  "runs",
+  "exe_sha256",
+  "trace",
+  "control_out",
+  "sha256",
+  "at",
+  "reached",
+  "isolation",
+  "control_rc"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "dod.proof.v1"
+  },
+  "id": {
+   "type": "string"
+  },
+  "cwe": {
+   "type": "string",
+   "pattern": "^CWE-[0-9]+$"
+  },
+  "oracle": {
+   "enum": [
+    "memory",
+    "oob",
+    "uaf",
+    "race",
+    "uninit",
+    "arithmetic",
+    "panic",
+    "leak",
+    "auth",
+    "state",
+    "crypto",
+    "logic",
+    "disclosure",
+    "hang",
+    "exhaustion"
+   ]
+  },
+  "property": {
+   "type": "string",
+   "description": "What must hold, in one sentence"
+  },
+  "input": {
+   "type": "string",
+   "contentEncoding": "base64"
+  },
+  "input_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "control": {
+   "type": "string",
+   "contentEncoding": "base64",
+   "description": "An ordinary input on which nothing is wrong"
+  },
+  "logic": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "The exact wrong result that the output shows. Required by the oracles about meaning"
+  },
+  "command": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1,
+   "description": "@@ stands for the input file; without it the input goes to standard input"
+  },
+  "recipe": {
+   "type": "string",
+   "description": "Build command, run in a private copy of the source"
+  },
+  "wall": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "limits": {
+   "type": "object"
+  },
+  "commit": {
+   "type": "string"
+  },
+  "source_sha256": {
+   "type": "string",
+   "description": "Digest of the source tree the proof was made on"
+  },
+  "tools": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "created": {
+   "type": "integer"
+  },
+  "signature": {
+   "type": "string",
+   "description": "Must repeat on every run"
+  },
+  "runs": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "exe_sha256": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "trace": {
+   "type": "string",
+   "maxLength": 6000
+  },
+  "control_out": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "Digest of all other fields, keys sorted, no spaces"
+  },
+  "at": {
+   "type": "string",
+   "description": "FILE:LINE of the lead that this proof is about"
+  },
+  "reached": {
+   "type": [
+    "boolean",
+    "null"
+   ],
+   "description": "A marker before that line was reached by the input. null: no marker could be placed"
+  },
+  "isolation": {
+   "type": "string"
+  },
+  "control_rc": {
+   "type": [
+    "integer",
+    "string",
+    "null"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "oracle": {
+      "enum": [
+       "auth",
+       "state",
+       "crypto",
+       "logic",
+       "disclosure"
+      ]
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "logic": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ ]
+}

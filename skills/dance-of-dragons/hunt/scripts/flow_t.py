@@ -2,7 +2,8 @@
 
 Follows outside input through assignments, collections, builders and calls to functions in the same
 tree, and reports when it reaches a sensitive operation without the fix for that operation. Statement
-order is respected; branches are merged. A numeric conversion ends the flow."""
+order is respected; branches are merged. A numeric conversion does not end the flow:
+the argument stays tainted, because an int from input can still be a size, an index or an amount."""
 from __future__ import annotations
 
 import re
@@ -19,15 +20,18 @@ SRC = {
 }
 PARAM_SRC = {"java": r"@(?:RequestParam|PathVariable|RequestBody|RequestHeader|CookieValue|QueryParam|PathParam|FormParam|HeaderParam|KafkaListener|Payload)\b",
              "rust": r"\b(?:web::)?(?:Query|Path|Json|Form|Multipart|Bytes|RawQuery|TypedHeader)\s*[<(]|\bHeaderMap\b"}
+WEB_RUST = re.compile(r"\b(?:actix_web|actix|rocket|axum|warp|hyper|poem|tide)::|web::(?:Query|Path|Json|Form)")
 NUM = re.compile(r"\b(?:Integer|Long|Short|Double|Float|Boolean)\.(?:parse\w+|valueOf)\s*\(|\bnew\s+BigDecimal\s*\(|\bUUID\.fromString\s*\(|(?<![\w.])(?:int|float|bool|Decimal|len|Number|parseInt|parseFloat|intval|floatval|uuid\.UUID)\s*\(|\bstrconv\.(?:Atoi|Parse\w+)\s*\(|\.parse::<\s*(?:[ui](?:8|16|32|64|128|size)|f\d+|bool|Uuid)|\.(?:length|size|hashCode|equals|isEmpty|matches|contains|startsWith|endsWith|indexOf|len|is_empty)\s*\(\s*[^()]*\)\s*$")
 CLEAN = {
     "sql": r"encodeForSQL|quote_ident|sql\.Identifier|escape_string|escapeId|mysql_real_escape|quote_literal|\bmogrify\b",
     "command": r"shlex\.quote|escapeshellarg|encodeForOS|shell_escape",
-    "path": r"FilenameUtils\.getName|\bbasename\b|secure_filename|filepath\.Base|\.file_name\s*\(|path\.basename|safe_join|getCanonicalPath|toRealPath|realpath|canonicalize|EvalSymlinks|os\.OpenInRoot|is_relative_to",
+    "path": r"FilenameUtils\.getName|\bbasename\b|secure_filename|filepath\.Base|\.file_name\s*\(|path\.basename|safe_join|getCanonicalPath|toRealPath|realpath|canonicalize|EvalSymlinks|os\.OpenInRoot|is_relative_to|filepath\.IsLocal|(?P<joined>\w+)\s*(?:,\s*\w+\s*)?:?=\s*filepath\.(?:Join|Clean|Abs)\s*\([\s\S]{0,400}?!\s*strings\.HasPrefix\s*\(\s*(?:filepath\.\w+\(\s*)?(?P=joined)\b",
     "xss": r"encodeForHTML\w*|escapeHtml\w*|htmlEscape|html\.escape|HTMLEscapeString|htmlspecialchars|htmlentities|DOMPurify|sanitizeHtml|encodeURIComponent|Encode\.for\w+|\bescape\s*\(|URLEncoder|bleach\.clean|encode_text",
     "ldap": r"encodeForLDAP|encodeForDN|escape_filter_chars|EscapeFilter|LdapEncoder", "xpath": r"encodeForXPath", "url": r"(?i)allow(?:ed|list)|whitelist|isSafeUrl|url_has_allowed|is_private|isSiteLocal", "redirect": r"(?i)allow(?:ed|list)|url_has_allowed|url_for|isLocalUrl|isSafe",
     "code": r"literal_eval", "header": r"encodeURI|URLEncoder|replaceAll\([^)]*\\r|quote\(", "trust": r"$^", "deserialise": r"weights_only|SafeLoader|ObjectInputFilter|setObjectInputFilter", "size": r"\bmin\s*\(|\.min\s*\(|checked_|try_from|clamp|\bget\s*\(", "xxe": r"defused",
 }
+# only programs for which "--" really ends the options; wrappers (kubectl exec, docker exec, timeout, nohup) take a command there
+ENDOPTS = re.compile(r'exec\.Command(?:Context)?\s*\(\s*(?:[\w.]+(?:\(\s*\))?\s*,\s*)?"(?:/(?:usr/)?s?bin/)?(?:git|ping6?|grep|rm|rmdir|cp|mv|ls|cat|mkdir|touch|chmod|chown|ln|stat|wc|head|tail|du|sha(?:1|256|512)sum|md5sum)"(?![^)]*"(?:foreach|run|exec|bisect|rebase|-c|-x|--exec)")[^)]*"--"\s*,')
 J = "java"; P = "python"; N = "js"; G = "go"; R = "rust"; H = "php"
 SINK = [  # kind, languages, call pattern (ends at the bracket), argument index or None for any
     ("sql", J, r"\.\s*(?:execute(?:Query|Update|LargeUpdate|Batch)?|addBatch|prepareStatement|prepareCall|createQuery|createNativeQuery|createSQLQuery|queryFor\w+|query|update|batchUpdate|nativeQuery)\s*\(", 0),
@@ -68,7 +72,7 @@ class Taint:
             if s.lang in SRC:
                 for f in s.funcs: self.fn.setdefault((s.lang, f.name), []).append((s, f))
         self.sources = [s for s in sources if s.lang in SRC]
-        self.srx = {k: re.compile(v) for k, v in SRC.items()}
+        self.srx = {k: re.compile(v) for k, v in SRC.items()}; self.rust = re.compile(SRC["rust"].replace(r"|\.into_inner\s*\(\s*\)", "").replace(r"|\.payload\s*\(\s*\)", "").replace(r"|\.headers\s*\(\s*\)\s*\.get\s*\(", "")); self.web = {s.rel for s in sources if s.lang == "rust" and WEB_RUST.search(s.code)}
         self.snk = {}
         for kind, lg, rx, i in SINK: self.snk.setdefault(lg, []).append((kind, re.compile(rx), i))
         self.crx = {k: re.compile(v) for k, v in CLEAN.items()}
@@ -102,15 +106,17 @@ class Taint:
         """Taint of an expression, or None."""
         t = e.strip()
         if not t: return None
-        if NUM.match(t) and close_paren(t, t.find("(")) >= len(t) - 2: return None
+        if NUM.match(t) and close_paren(t, t.find("(")) >= len(t) - 2:   # unwrap, do not drop: the argument stays tainted
+            p = t.find("("); z = close_paren(t, p)
+            if z > 0: t = t[p + 1:z].strip() or t
         if re.search(r"\.(?:length|size|len|hashCode|equals|equalsIgnoreCase|isEmpty|is_empty|matches|contains|startsWith|endsWith|indexOf|exists|isdigit|isalnum)\s*\([^()]*\)\s*$|\.length\s*$", t) and not re.search(r"\+|\?", t): return None
         best = None
-        m = self.srx[s.lang].search(t)
+        m = (self.srx[s.lang] if s.lang != "rust" or s.rel in self.web else self.rust).search(t)
         if m and not NUM.search(t[:m.start()]): best = ("input `" + re.sub(r"\s+", "", m.group(0)).rstrip("(")[:40] + "`", frozenset())
         cut = t
-        for q in reversed(list(NUM.finditer(t))):             # drop whole numeric conversions
+        for q in reversed(list(NUM.finditer(t))):             # unwrap numeric conversions: the argument stays tainted
             p = t.find("(", q.start()); z = close_paren(t, p) if p >= 0 else -1
-            if z > 0 and not q.group(0).startswith("."): cut = cut[:q.start()] + " " * (z + 1 - q.start()) + cut[z + 1:]
+            if z > 0 and not q.group(0).startswith("."): cut = cut[:q.start()] + cut[p + 1:z] + cut[z + 1:]
         # keyed reads of a map whose key is known
         k = re.match(r"(?:\(\s*[\w.<>\[\]]+\s*\)\s*)?(\w+)\s*(?:\.\s*get\s*\(\s*|\[\s*)([\"'][^\"']*[\"'])\s*[\)\]]", t)
         if k and (k.group(1), k.group(2)) in env: return env[(k.group(1), k.group(2))]
@@ -213,7 +219,7 @@ class Taint:
                 if v: env[n] = v
             elif k == 5:
                 z = close_paren(s.code, m.end() - 1)
-                if z > 0 and any(x in env for x in IDENT.findall(s.code[m.end():z])) or z > 0 and self.srx[s.lang].search(T[m.end():z]):
+                if z > 0 and any(x in env for x in IDENT.findall(s.code[m.end():z])) or z > 0 and (self.srx[s.lang] if s.lang != "rust" or s.rel in self.web else self.rust).search(T[m.end():z]):
                     if collect is None: self.value(s, T[m.start():z + 1], env, depth, o if top else None)
                     else:
                         sp, _ = args_at(s.code, m.end() - 1)
@@ -235,6 +241,7 @@ class Taint:
                 for x, y in use:
                     v = self.value(s, T[x:y], env, depth, None)
                     if v is None or kind in v[1]: continue
+                    if kind == "command" and s.lang == G and ENDOPTS.search(T[q.start():x]): continue          # a fixed program, and the value stands after "--"
                     if kind == "command" and s.lang == R and q.group(0).lstrip().startswith(".") and not re.search(r"Command::new\s*\(\s*\"(?:sh|bash|/bin/sh|cmd)", T[a:o]): continue
                     if kind == "size" and re.search(r"\b(?:if|assert\w*!?|ensure!|require)\b[^;{]*(?:<|>)", T[max(a, o - 500):o]) : continue
                     if kind in ("url", "redirect", "path") and self.crx[kind].search(T[max(a, o - 700):o]): continue

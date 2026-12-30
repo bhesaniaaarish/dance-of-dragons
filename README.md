@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="https://github.com/bhesaniaaarish/dance-of-dragons/actions/workflows/validate.yml"><img src="https://github.com/bhesaniaaarish/dance-of-dragons/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
-<img src="https://img.shields.io/badge/version-2.22.0-E8B436" alt="version 2.22.0">
+<img src="https://img.shields.io/badge/version-2.43.0-E8B436" alt="version 2.43.0">
 <img src="https://img.shields.io/badge/licence-MIT-0F1B3D" alt="MIT licence">
 <img src="https://img.shields.io/badge/scope-defensive%20only-C99319" alt="defensive only">
 </p>
@@ -28,14 +28,18 @@ What it does:
   in code, rollback proven before change, hashed evidence, clean teardown.
 - Forge: deterministic, sanitizer-instrumented fuzzing harnesses for your own code,
   with corpus, dictionary, triage and CI.
-- Toolchain: 208 governed security tools, MCP servers and skill libraries, each
-  behind a gate, licence check, scope check and evidence ledger. 24 bundled
-  digest-verified.
+- Toolchain: 237 governed security tools, MCP servers and skill libraries, each
+  behind a gate, licence check, scope check and evidence ledger, plus one list from
+  many scanners (`fuse.py`).
 - Review: upstream-review role army. Coordinator, reviewers A to E, Historian,
   Skeptic, Reproducer, Chair, Scribe, Reporter. Pinned commit, local build,
   sanitizer trace, reduced input, patch and regression test.
-- Hunt engine: rules, taint tracking, forensic mining, deviation, fuzzing, proof,
-  review board.
+- Hunt engine: one command, `hunt/scripts/dragon.py REPO`. Follows outside values across
+  files in Python, Java, JavaScript, TypeScript, C and C++; looks for pairs that should agree
+  and do not, twins that lost a check, past mistakes that are still there and codecs that do not
+  round-trip; checks AI agents, MCP servers and skills; argues against every lead; proves
+  it in a sealed local run; and learns from outcomes. Rules cover more languages, containers,
+  cloud and CI.
 - Super-army protocol: 10 fronts by attack surface, 39-class taxonomy matrix,
   completeness gate, prediction intelligence ranking likely weakness first,
   all languages, all devices and platforms.
@@ -113,20 +117,32 @@ anti-forensics, and neither will help you build them.
 ### The full package
 
 [`skills/dance-of-dragons`](skills/dance-of-dragons/SKILL.md) is the full package at version
-2.22.0: defense and forge plus the tool layer, review pipeline, hunt engine, prediction
+2.43.0: defense and forge plus the tool layer, review pipeline, hunt engine, prediction
 engine and MCP server, in one package.
 
 | Part | What it is | Use it when |
 |---|---|---|
-| **toolchain** | The governed tool layer — 208 security tools, MCP servers and skill libraries, each behind a gate, a licence check, a scope check and an evidence ledger | You want an agent to run real tooling without losing control of it |
+| **toolchain** | The governed tool layer — 237 security tools, MCP servers and skill libraries, each behind a gate, a licence check, a scope check and an evidence ledger | You want an agent to run real tooling without losing control of it |
 | **review** | The upstream-review pipeline — twelve roles across five review lenses plus a historian, a skeptic, a reproducer, a chair and an append-only ledger; clone at a pinned commit, build locally, confirm with a sanitizer trace and a reduced input, report upstream with a patch | You want a finding that stands on a trace and an input |
-| **hunt** | The deep-pass engine — rules, flow and taint tracking, forensic mining, deviation, fuzzing, proof and a review board | You are past the fast pass and want the leads proven |
+| **hunt** | The discovery engine: value analysis across files, 22 shapes, sibling and history mining, relations, agent and MCP checks, a skeptic, sealed proofs, a claim gate, HackerOne and SARIF reports, a learning loop with rollback, plus the rules, fuzzing and review board | You want defects found, proven and reported, and a list of what was not looked at |
 
 It adds `references/toolchain-*.md`, `references/review-*.md`, `scripts/toolchain/`,
-`scripts/review/`, `hunt/` and the vendored tool catalogue in `assets/toolchain/` (208 ×
+`scripts/review/`, `hunt/` and the tool catalogue in `assets/toolchain/` (237 ×
 `REFERENCE.md` + `mcp.json`, capability matrix, pins). The non-goals are unchanged: no exploit
 weaponisation, no command and control, no evasion, no persistence, no exfiltration, no
 anti-forensics.
+
+### Hunt in one command
+
+```bash
+cd skills/dance-of-dragons
+python3 hunt/scripts/dragon.py PATH/TO/REPO        # writes PATH/TO/REPO-hunt/dragon.md, resumable
+```
+
+The result is a ranked list of work: leads to settle, cells to hunt, chains to test. It never says "clean". Then
+`claim.py`, `proof.py` and `export.py h1` take a lead to a report, and `evolve.py` learns from the outcome. Target code only
+runs in a sealed process: no network, read-only system, empty home folder. What was measured, on which suites, and what was
+not: [`benchmark.md`](skills/dance-of-dragons/hunt/references/benchmark.md).
 
 ## Build the upload packages
 
@@ -137,6 +153,7 @@ tools/pack.sh --check      # builds dist/ and verifies every archive
 | Artefact | Use |
 |---|---|
 | `dist/dance-of-dragons.zip` | **one zip, all parts**, single `SKILL.md` at the archive root — the upload for Indus and any one-skill-per-archive host |
+| `dist/dance-of-dragons-lite.zip` | defense and forge only, one `SKILL.md` |
 | `dist/dance-of-dragons-defense.zip` | the defense skill alone, `SKILL.md` at the archive root |
 | `dist/dance-of-dragons-forge.zip` | same, for the forge skill |
 | `dist/dance-of-dragons-<version>.zip` | the whole repository, for `git init` or a fresh clone |
@@ -213,8 +230,8 @@ skills/dance-of-dragons/
   SKILL.md                 router + doctrine for all parts and modes
   references/              defense-*, forge-*, toolchain-*, review-* references
   scripts/                 defense, forge, toolchain and review scripts
-  assets/                  the 208 tool references (assets/toolchain/tools/<slug>/), matrix, pins
-  hunt/                    the deep-pass engine: rules, flow, taint, forensics, fuzz, board
+  assets/                  the 237 tool references (assets/toolchain/tools/<slug>/), matrix, pins
+  hunt/                    the discovery engine: dragon.py, sem.py, shapes.py, aimcp.py, proof.py, claim.py, evolve.py ...
 tests/                     structure, shell, python, unit and end-to-end script tests
 tools/bundle.sh            flatten a skill to a single Markdown file
 docs/                      install guide, architecture notes

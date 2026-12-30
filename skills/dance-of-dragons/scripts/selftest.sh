@@ -50,6 +50,7 @@ run_half toolchain bash "$HERE/toolchain/selftest.sh"
 run_half review bash "$HERE/review/selftest.sh"
 if [ -f "$SKILL/hunt/scripts/selftest.py" ]; then
   run_half hunt python3 "$SKILL/hunt/scripts/selftest.py"
+  run_half discovery bash -c 'python3 "$1" | tail -n1 | sed "s/ in .*//"; exit "${PIPESTATUS[0]}"' _ "$SKILL/hunt/scripts/acceptance.py"
 fi
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"

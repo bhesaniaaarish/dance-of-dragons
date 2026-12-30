@@ -14,7 +14,7 @@ usage() {
 usage: forge-init.sh LANG NAME TARGET [--out DIR] [--force]
 
 Creates:
-  DIR/NAME_fuzz.<ext>     harness from assets/templates/
+  DIR/NAME_fuzz.<ext>     harness from assets/forge/templates/
   DIR/NAME.dict           dictionary (seeded when TARGET is a file)
   DIR/ANALYSIS.md         target analysis skeleton to fill in
   DIR/README.md           build and run commands
@@ -50,7 +50,7 @@ case "$LANG_ARG" in
   rust) EXT="rs"; TEMPLATE="rust-cargo-fuzz.rs"; BUILD="cargo +nightly fuzz run $NAME" ;;
   go) EXT="go"; TEMPLATE="go-fuzz_test.go"; BUILD="go test -fuzz=Fuzz$NAME -fuzztime=10m" ;;
   python) EXT="py"; TEMPLATE="python-atheris.py"; BUILD="python3 -m atheris ${NAME}_fuzz.py" ;;
-  java) EXT="java"; TEMPLATE="java-jazzer.java"; BUILD="jazzer --cp=target/classes --target_class=${NAME}Fuzzer" ;;
+  java) EXT="java"; TEMPLATE="java-jazzer.java"; BUILD="jazzer --cp=target/classes --target_class=${NAME}_fuzz" ;;
   js) EXT="js"; TEMPLATE="js-jazzer.js"; BUILD="npx jazzer ${NAME}_fuzz.js" ;;
   *) die "unknown language: $LANG_ARG (c|cpp|rust|go|python|java|js)" 2 ;;
 esac
@@ -99,7 +99,7 @@ chmod +x "$OUT/env.sh" 2>/dev/null || true
   printf 'Build:\n\n```bash\n%s\n```\n\n' "$BUILD"
   printf 'Run:\n\n```bash\nsource env.sh\n./%s corpus/ -max_len=65536 -timeout=10 -dict=%s.dict -artifact_prefix=crashes/\n```\n\n' "$NAME" "$NAME"
   printf 'Lint the harness:\n\n```bash\n%s/harness-lint.py %s_fuzz.%s\n```\n' "$SCRIPTS_DIR" "$NAME" "$EXT"
-  printf '\nRead references/02-harness-patterns.md before changing the entry point.\n'
+  printf '\nRead references/forge-02-harness-patterns.md before changing the entry point.\n'
 } >"$OUT/README.md"
 
 printf 'seed placeholder: delete me\n' >"$OUT/corpus/.gitkeep"

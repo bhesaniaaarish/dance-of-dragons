@@ -1,0 +1,11 @@
+{
+  "_tool": "cppcheck",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "GPL-3.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/toolchain/tool-run.sh cppcheck -- <command>.",
+  "_install_hint": "See assets/toolchain/tools/cppcheck/REFERENCE.md and the upstream README.",
+  "_forbidden": "Authorised scope only; no use outside the agreed impact ceiling."
+}

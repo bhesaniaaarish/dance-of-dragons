@@ -44,8 +44,8 @@ case "${1:-}" in
   --clean) rm -rf "$DIST"; echo "removed $DIST"; exit 0 ;;
   --list)
     for name in "${SKILLS[@]}"; do printf 'dist/%s.zip\n' "$name"; done
-    printf 'dist/dance-of-dragons.zip\n'
-    printf 'dist/dance-of-dragons.md\n'
+    printf 'dist/dance-of-dragons-lite.zip\n'
+    printf 'dist/dance-of-dragons-lite.md\n'
     printf 'dist/dance-of-dragons-%s.zip\n' "$VERSION"
     for name in "${SKILLS[@]}"; do printf 'dist/%s.md\n' "$name"; done
     printf 'dist/SHA256SUMS\n'
@@ -72,11 +72,12 @@ for name in "${SKILLS[@]}"; do
 done
 
 # 1b. one combined skill: a single SKILL.md at the root, both halves inside
-SINGLE="$DIST/dance-of-dragons.zip"
+SINGLE="$DIST/dance-of-dragons-lite.zip"
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/dod-single.XXXXXX")"
 mkdir -p "$STAGE/references" "$STAGE/scripts" "$STAGE/assets"
 cp "$ROOT/tools/single-skill/SKILL.md" "$STAGE/SKILL.md"
 for name in "${SKILLS[@]}"; do
+  [ "$name" = "dance-of-dragons" ] && continue   # the full package is its own zip
   half="${name#dance-of-dragons-}"          # defense | forge
   # references: flat, namespaced by prefix so two 00-doctrine.md cannot collide
   for ref in "$ROOT/skills/$name/references"/*.md; do
@@ -93,13 +94,13 @@ for name in "${SKILLS[@]}"; do
 done
 find "$STAGE" \( -name '__pycache__' -o -name '*.pyc' \) -prune -exec rm -rf {} + 2>/dev/null
 find "$STAGE" -name '*.sh' -exec chmod +x {} +
-"$ROOT/tools/bundle.sh" --dir "$STAGE" -o "$DIST/dance-of-dragons.md" 2>/dev/null
+"$ROOT/tools/bundle.sh" --dir "$STAGE" -o "$DIST/dance-of-dragons-lite.md" 2>/dev/null
 ( cd "$STAGE" && zip -qr "$SINGLE" . )
 rm -rf "$STAGE"
-printf '%-42s %4s files, SKILL.md at root (combined)\n' "dist/dance-of-dragons.zip" \
+printf '%-42s %4s files, SKILL.md at root (combined)\n' "dist/dance-of-dragons-lite.zip" \
   "$(unzip -l "$SINGLE" | tail -n1 | awk '{print $2}')"
-printf '%-42s %4s lines\n' "dist/dance-of-dragons.md" \
-  "$(wc -l <"$DIST/dance-of-dragons.md" | tr -d ' ')"
+printf '%-42s %4s lines\n' "dist/dance-of-dragons-lite.md" \
+  "$(wc -l <"$DIST/dance-of-dragons-lite.md" | tr -d ' ')"
 if [ "$(unzip -Z1 "$SINGLE" | grep -cx 'SKILL.md')" != "1" ]; then
   echo "FAIL: the combined zip has no SKILL.md at the archive root" >&2
   exit 1

@@ -1,0 +1,11 @@
+{
+  "_tool": "darkmoon",
+  "_transport": "cli",
+  "_gate": "G1",
+  "_tier": "core",
+  "_licence": "AGPL-3.0",
+  "_mcp": false,
+  "_note": "Not an MCP server. Run it through scripts/toolchain/tool-run.sh darkmoon -- <command>.",
+  "_install_hint": "See assets/toolchain/tools/darkmoon/REFERENCE.md and the upstream README.",
+  "_forbidden": "Authorised scope only; no use outside the agreed impact ceiling."
+}

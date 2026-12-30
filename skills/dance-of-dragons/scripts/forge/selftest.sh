@@ -140,6 +140,33 @@ expect_rc 0 $? "coverage above threshold passes"
 bash "$SCRIPTS_DIR/cov-report.sh" --lcov "$TMP/cov.info" --threshold 80 >/dev/null 2>&1
 expect_rc 1 $? "coverage below threshold fails"
 
+step "10. reference names"
+short=$(grep -rnoE '(^|[^A-Za-z0-9_-])[0-9]{2}-[a-z0-9-]+\.md' "$SKILL_DIR/references" "$SKILL_DIR/assets/defense/asset-selector.md" 2>/dev/null | grep -vE 'defense-[0-9]|forge-[0-9]|toolchain-[0-9]|review-[0-9]' | wc -l | tr -d ' ')
+[ "$short" = "0" ] && ok "no short reference name is left" || bad "$short short reference name(s) left"
+missing=0
+for f in $(grep -rhoE '(defense|forge|toolchain)-[0-9]{2}-[a-z0-9-]+\.md' "$SKILL_DIR/references" "$SKILL_DIR/assets/defense/asset-selector.md" 2>/dev/null | sort -u); do
+  [ -f "$SKILL_DIR/references/$f" ] || missing=$((missing + 1))
+done
+[ "$missing" = "0" ] && ok "every reference name resolves to a file" || bad "$missing reference name(s) do not resolve"
+
+step "description"
+desc=$(sed -n 's/^description: "\(.*\)"$/\1/p' "$SKILL_DIR/SKILL.md" | head -1)
+[ "${#desc}" -le 1024 ] && ok "description is within 1024 characters (${#desc})" || bad "description is ${#desc} characters (limit 1024)"
+miss=""
+for t in iOS Android Windows Linux macOS firmware APK IPA EXE MCP; do
+  case "$desc" in *"$t"*) ;; *) miss="$miss $t" ;; esac
+done
+[ -z "$miss" ] && ok "description names all ten new targets" || bad "description misses:$miss"
+
+printf '\ncampaign\n'
+printf '#2\tINITED cov: 10 ft: 11 corp: 1/1b exec/s: 0 rss: 26Mb\n#1000\tNEW    cov: 40 ft: 60 corp: 5/20b lim: 4 exec/s: 500 rss: 27Mb\n#2000000\tpulse  cov: 40 ft: 60 corp: 5/20b lim: 4096 exec/s: 5000 rss: 30Mb\n' > "$TMP/parse.log"
+python3 "$SCRIPTS_DIR/campaign.py" add "$TMP/parse.log" --db "$TMP/c.json" | grep "1 targets known" >/dev/null && ok "campaign reads a libFuzzer log" || bad "campaign add"
+out="$(python3 "$SCRIPTS_DIR/campaign.py" advise --db "$TMP/c.json" --budget 4 2>&1)"
+case "$out" in *"stuck near the door"*"No target here is shown to be safe"*) ok "campaign sees a plateau and never calls it safe" ;; *) bad "campaign advise" ;; esac
+printf 'SF:a.c\nFN:3,used\nFN:9,unused\nFNDA:4,used\nFNDA:0,unused\nend_of_record\n' > "$TMP/m.info"
+out="$(python3 "$SCRIPTS_DIR/campaign.py" missing --lcov "$TMP/m.info")"
+case "$out" in *"a.c:9 unused"*) ok "campaign lists functions that no input reached" ;; *) bad "campaign missing" ;; esac
+
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$VERBOSE" = "1" ] && printf 'workdir was %s\n' "$TMP"
 [ "$FAIL" -eq 0 ]

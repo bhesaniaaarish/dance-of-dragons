@@ -50,7 +50,7 @@ Every crash gets a header file next to it:
 }
 ```
 
-`scripts/triage.py --record` writes this.
+`scripts/forge/triage.py --record` writes this.
 
 ## 4. The replay command
 

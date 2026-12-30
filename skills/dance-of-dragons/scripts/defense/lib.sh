@@ -140,7 +140,7 @@ PY
 # require_phase PHASE -> exits 1 unless checkpoint.json records it
 require_phase() {
   local phase="$1" cp="$EVIDENCE_DIR/checkpoint.json"
-  [ -f "$cp" ] || die "no checkpoint.json; run scripts/checkpoint.sh init first"
+  [ -f "$cp" ] || die "no checkpoint.json; run scripts/defense/checkpoint.sh init first"
   python3 - "$cp" "$phase" <<'PY'
 import json, sys
 data = json.load(open(sys.argv[1], encoding="utf-8"))

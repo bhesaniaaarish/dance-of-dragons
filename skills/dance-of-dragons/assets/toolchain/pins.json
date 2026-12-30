@@ -88,11 +88,11 @@
   "vendored": false
  },
  "artex": {
-  "branch": "main",
+  "branch": "",
   "license": "AGPL-3.0",
-  "sha": "e9d4217e677842ec3cf1fd36e8b981659cf98bfe",
-  "size_kb": 30280,
-  "upstream": "bhesaniaaarish/ARTEX",
+  "sha": "",
+  "size_kb": 0,
+  "upstream": "local:artex",
   "vendored": false
  },
  "asvs": {
@@ -1662,5 +1662,237 @@
   "size_kb": 11149,
   "upstream": "zonemaster/zonemaster",
   "vendored": true
+ },
+ "codeql": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "6afd16cfdb1dc09ad37c1da20e5490c6b6b08f2b",
+  "size_kb": 553315,
+  "upstream": "github/codeql",
+  "vendored": false
+ },
+ "bearer": {
+  "branch": "main",
+  "license": "NOASSERTION",
+  "sha": "fe001dfa6f6a29722b7f0f6d895dda2cbf180989",
+  "size_kb": 25249,
+  "upstream": "Bearer/bearer",
+  "vendored": false
+ },
+ "bandit": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "ed5626eb6027579df2567aefb35c5f78df13ee45",
+  "size_kb": 6044,
+  "upstream": "PyCQA/bandit",
+  "vendored": false
+ },
+ "brakeman": {
+  "branch": "main",
+  "license": "NOASSERTION",
+  "sha": "fe761e58f9f9d948dc71a8ffe6592602b6a8dc0d",
+  "size_kb": 46704,
+  "upstream": "presidentbeef/brakeman",
+  "vendored": false
+ },
+ "spotbugs": {
+  "branch": "master",
+  "license": "LGPL-2.1",
+  "sha": "0105073bca63dd60f3b47ea0671354b2538a012d",
+  "size_kb": 149051,
+  "upstream": "spotbugs/spotbugs",
+  "vendored": false
+ },
+ "pmd": {
+  "branch": "main",
+  "license": "NOASSERTION",
+  "sha": "335e1ba71a30506a5db30d8464aca3be643bf34c",
+  "size_kb": 636815,
+  "upstream": "pmd/pmd",
+  "vendored": false
+ },
+ "security-code-scan": {
+  "branch": "vs2019",
+  "license": "LGPL-3.0",
+  "sha": "815046d24e49cec43469f4852d19562a916541eb",
+  "size_kb": 6471,
+  "upstream": "security-code-scan/security-code-scan",
+  "vendored": false
+ },
+ "cppcheck": {
+  "branch": "main",
+  "license": "GPL-3.0",
+  "sha": "b6c3165e4763feaedd3df09a9b45c764d341dba6",
+  "size_kb": 190862,
+  "upstream": "danmar/cppcheck",
+  "vendored": false
+ },
+ "gosec": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "c86fdfeb2a5213665d482b0debe0b44d586a8903",
+  "size_kb": 7065,
+  "upstream": "securego/gosec",
+  "vendored": false
+ },
+ "osv-scanner": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "b59d5a99e5b0ad91bb90e2be071c4b5f66d05da1",
+  "size_kb": 45813,
+  "upstream": "google/osv-scanner",
+  "vendored": false
+ },
+ "cdxgen": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "24423a4e4075d9e34bc5b7d8214469f35be99898",
+  "size_kb": 124166,
+  "upstream": "CycloneDX/cdxgen",
+  "vendored": false
+ },
+ "cyclonedx-cli": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "b3cfa4b0edc356dad07e0b6e7ab6da0a94af0246",
+  "size_kb": 834,
+  "upstream": "CycloneDX/cyclonedx-cli",
+  "vendored": false
+ },
+ "detect-secrets": {
+  "branch": "master",
+  "license": "Apache-2.0",
+  "sha": "5e141933554a0b74e7341841f318be21e895339c",
+  "size_kb": 2174,
+  "upstream": "Yelp/detect-secrets",
+  "vendored": false
+ },
+ "pre-commit": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "24c4ec94c35aacfafc003b76e63c5dedc0458894",
+  "size_kb": 4619,
+  "upstream": "pre-commit/pre-commit",
+  "vendored": false
+ },
+ "llm-guard": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "168c1034ffdb33837e7ae6fd6a16b80567c1be03",
+  "size_kb": 4342,
+  "upstream": "protectai/llm-guard",
+  "vendored": false
+ },
+ "mcp-inspector": {
+  "branch": "main",
+  "license": "NOASSERTION",
+  "sha": "71cb25b2b4a6dfe168df27c4d85f480a8e5739f4",
+  "size_kb": 44077,
+  "upstream": "modelcontextprotocol/inspector",
+  "vendored": false
+ },
+ "toolhive": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "05930741fdf45f0928a9562d2753094d8c502da4",
+  "size_kb": 137276,
+  "upstream": "stacklok/toolhive",
+  "vendored": false
+ },
+ "strix": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "0477eb6ddb73f99919953f5784063da18a910fef",
+  "size_kb": 20272,
+  "upstream": "usestrix/strix",
+  "vendored": false
+ },
+ "shannon": {
+  "branch": "main",
+  "license": "AGPL-3.0",
+  "sha": "3bee258345c4cb22fab4f74dab96a68a84b04847",
+  "size_kb": 96308,
+  "upstream": "KeygraphHQ/shannon",
+  "vendored": false
+ },
+ "pentagi": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b",
+  "size_kb": 61314,
+  "upstream": "vxcontrol/pentagi",
+  "vendored": false
+ },
+ "pentestgpt": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "d3174834b526c8a94d1bf8517380cc3daa9a45bf",
+  "size_kb": 37425,
+  "upstream": "GreyDGL/PentestGPT",
+  "vendored": false
+ },
+ "cyberstrike": {
+  "branch": "main",
+  "license": "AGPL-3.0",
+  "sha": "0a33c308d0531d9cb130db7c2ec8ff4a43d339a1",
+  "size_kb": 325361,
+  "upstream": "CyberStrikeus/CyberStrike",
+  "vendored": false
+ },
+ "xalgorix": {
+  "branch": "main",
+  "license": "Apache-2.0",
+  "sha": "cf0f9ebb0f52931428487a434d7d52c304c7c6bc",
+  "size_kb": 55967,
+  "upstream": "xalgorix/xalgorix",
+  "vendored": false
+ },
+ "raptor": {
+  "branch": "main",
+  "license": "NOASSERTION",
+  "sha": "e84d92c358184fbd25b276c0f1eb778b478eedbc",
+  "size_kb": 164995,
+  "upstream": "gadievron/raptor",
+  "vendored": false
+ },
+ "darkmoon": {
+  "branch": "master",
+  "license": "AGPL-3.0",
+  "sha": "58368b4a0d3b9a7d0f4ac4aa5d50c99c92ca9d2c",
+  "size_kb": 103500,
+  "upstream": "ASCIT31/Dark-Moon",
+  "vendored": false
+ },
+ "pentestagent": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "534b577efe27fb4cb379ed19e43926ddf486c154",
+  "size_kb": 7924,
+  "upstream": "GH05TCREW/pentestagent",
+  "vendored": false
+ },
+ "scopeweaver": {
+  "branch": "main",
+  "license": "AGPL-3.0",
+  "sha": "83a13036bee55e9b773a1497c0faebeabc100df1",
+  "size_kb": 32445,
+  "upstream": "cskwork/scopeweaver",
+  "vendored": false
+ },
+ "airecon": {
+  "branch": "main",
+  "license": "MIT",
+  "sha": "e5bb22b5089f21c73472461795abfe6b1f3f9b8f",
+  "size_kb": 10305,
+  "upstream": "pikpikcu/airecon",
+  "vendored": false
+ },
+ "pentest-swarm-ai": {
+  "branch": "main",
+  "license": "AGPL-3.0",
+  "sha": "4e78ea7c42691562c1a36c0d08f11085436205f5",
+  "size_kb": 105834,
+  "upstream": "Armur-Ai/Pentest-Swarm-AI",
+  "vendored": false
  }
 }

@@ -1,6 +1,6 @@
 # Scope file for dance-of-dragons-defense.
 # This file is the only source of truth for what may be touched. Deny wins.
-# Validate with: scripts/scope.py --scope scope.yaml validate
+# Validate with: scripts/defense/scope.py --scope scope.yaml validate
 # Gate G1: no assessment command runs until this validates.
 
 engagement: ENGAGEMENT_NAME

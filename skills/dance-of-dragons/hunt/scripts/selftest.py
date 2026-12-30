@@ -45,6 +45,63 @@ def main():
     ok(len(fam) > 100 and all(re.compile(f["regex"]) for f in fam), "families load")
     cov = open(os.path.join(here, "..", "assets", "coverage.csv"), encoding="utf-8").read().splitlines()
     ok(len(cov) > 400 and all(x.rsplit(",", 1)[-1] for x in cov), "every taxonomy item has a method")
+    import coverage as CV
+    import csv as _csvmod
+    cvrows = list(_csvmod.reader(open(os.path.join(here, "..", "assets", "coverage.csv"), encoding="utf-8")))[1:]
+    built = CV.build()[0]
+    ok([r[2] for r in cvrows] == [r[2] for r in built], "the coverage map equals coverage.build() in order")
+    _osai = open(os.path.join(here, "..", "references", "os-ai-coverage.md"), encoding="utf-8").read()
+    _root = os.path.join(here, "..", "..", "SKILL.md")
+    _skill = open(_root, encoding="utf-8").read() if os.path.isfile(_root) else open(os.path.join(here, "..", "SKILL.md"), encoding="utf-8").read()
+    ok(f"{len(built)} weakness classes" in _osai and f"{len(built)} weakness classes" in _skill,
+       "both files state the current class count")
+    import csv
+    oscov_path = os.path.join(here, "..", "assets", "os-ai-coverage.csv")
+    oscov = list(csv.DictReader(open(oscov_path, encoding="utf-8")))
+    os_platforms = {r["platform"] for r in oscov if r["surface"] == "os"}
+    ok({"iOS", "Android", "Windows", "Linux", "Unix-BSD", "macOS", "Other-or-unknown"} <= os_platforms,
+       "supplement covers named OS families and unknown targets")
+    ok(all(r["default_status"] == "not-assessed" for r in oscov) and
+       {"MCP", "LLM-or-agent"} <= {r["platform"] for r in oscov if r["surface"] == "ai"},
+       "AI/MCP matrix is explicit and never defaults to a coverage pass")
+    binary = [r for r in oscov if r["surface"] == "binary"]
+    ok(len(binary) == 1 and all(x in binary[0]["review_class"] for x in ("APK", "IPA", "EXE", "DLL", "ELF", "Mach-O")),
+       "binary matrix covers authorized mobile, desktop and native formats")
+    ok(os.path.isfile(os.path.join(here, "..", "references", "os-ai-coverage.md")),
+       "OS/AI/MCP hunt guide is routed as a resource")
+    _sm = os.path.join(here, "..", "..", "SKILL.md")
+    _sm = _sm if os.path.isfile(_sm) else os.path.join(here, "..", "SKILL.md")
+    _sd = re.search(r'^description: "?(.*?)"?$', open(_sm, encoding="utf-8").read(), re.M).group(1)
+    ok(len(_sd) <= 1024 and all(t in _sd for t in ("iOS", "Android", "Windows", "Linux", "macOS", "firmware", "APK", "IPA", "EXE", "MCP")),
+       "description names the new targets and stays within 1024 characters")
+
+    import predict
+    from collections import Counter
+    pred_rows = [(t, "reviewer@example.test", "fix regression" if t > 70 else "update", ["a.py"]) for t in range(100)]
+    old_history, old_static = predict.history, predict.static
+    predict.history = lambda _: pred_rows
+    predict.static = lambda _: {"a.py": dict(branches=2, inputs=1, untested=True, kinds=Counter())}
+    try:
+        no_backtest = predict.run("synthetic", 1, backtest=False, quiet=True)
+        with_backtest = predict.run("synthetic", 1, backtest=True, quiet=True)
+    finally:
+        predict.history, predict.static = old_history, old_static
+    _pd = os.path.join(tmp, "pred-repo"); os.makedirs(_pd, exist_ok=True)
+    open(os.path.join(_pd, "x.py"), "w").write("def f(x):\n    # TODO: check\n    try:\n        return eval(x)\n    except Exception:\n        return 0\n")
+    _st = predict.static(_pd)
+    ok(bool(_st) and all({"errs", "unsafe", "todos", "lines"} <= set(v) for v in _st.values()),
+       "predict computes the extra documented signals (error, unsafe-API, TODO density)")
+    ok(no_backtest["backtest"] is None and with_backtest["backtest"] is not None,
+       "predictor backtest is opt-in and honors its argument")
+    old_run, old_argv = predict.run, sys.argv[:]
+    seen = []
+    predict.run = lambda repo, top=25, backtest=False, quiet=False: (seen.append(backtest) or dict(files=[], backtest=None))
+    sys.argv = ["predict.py", "synthetic", "--backtest", "--out", os.path.join(tmp, "predict-cli")]
+    try:
+        cli_rc = predict.main()
+    finally:
+        predict.run, sys.argv = old_run, old_argv
+    ok(cli_rc == 0 and seen == [True], "predict CLI forwards --backtest")
 
     # value tracking on labelled pairs that no rule example covers
     import flow_c
@@ -77,6 +134,8 @@ def main():
     for lg, k, b, g in T:
         hit = [("taint-" + k) in {x[0] for x in flow_t.analyse([S("x", "x", lg, t)])} for t in (b, g)]
         ok(hit == [True, False], f"taint: {lg} {k} {hit}")
+    jb = 'class A {\n  @GetMapping("/x") public String x(@RequestParam String u) throws Exception {\n    int n = Integer.parseInt(u);\n    return read(new URL("https://a/" + n));\n  }\n}\n'
+    ok("taint-url" in {x[0] for x in flow_t.analyse([S("x", "x", "java", jb)])}, "taint survives a numeric conversion")
     import deps
     ok(deps.key("1.10.0") > deps.key("1.9.9") and deps.key("2.0.0-rc1") < deps.key("2.0") and deps.key("1.2.0") == deps.key("1.2"), "version order")
     adv = dict(id="X-1", affected=[dict(package=dict(ecosystem="PyPI", name="demo"), ranges=[dict(type="ECOSYSTEM", events=[dict(introduced="1.0"), dict(fixed="1.4")])])])
@@ -128,7 +187,7 @@ def main():
     json.dump(lr, open(tmp + "/l.json", "w")); ok(run(VF, "learn", "--file", tmp + "/l.json").returncode == 0, "a rule with working examples is learned")
     json.dump(dict(lr, id="learned-bad", good=lr["bad"]), open(tmp + "/l2.json", "w")); ok(run(VF, "learn", "--file", tmp + "/l2.json").returncode == 1, "a rule that fires on its fixed example is rejected")
     open(os.path.join(repo, "b.py"), "w").write("def f():\n    dangerous_call(1)\n"); run(VF, "scan", repo); ok(any(q["rule"] == "learned-demo" for q in E.jload(repo + "-hunt/leads.json", {}).get("leads", [])), "the learned rule fires on the next scan")
-    pg = tmp + "/page.md"; h2 = dict(os.environ, DOD_HOME=tmp + "/home2"); two = lambda *a: subprocess.run([sys.executable, VF, *a], capture_output=True, text=True, env=h2)  # noqa: E731
+    pg = tmp + "/page.md"; h2 = dict(os.environ, DOD_HOME=tmp + "/home2"); two = lambda *a: subprocess.run([sys.executable, VF, *a], capture_output=True, text=True, env=h2)
     ok(run(VF, "learn", "--export", pg).returncode == 0 and "````json" in open(pg).read(), "learning is written as a page")
     ok(two("learn", "--import", pg).returncode == 0 and E.jload(tmp + "/home2/learned-rules.json", []) == E.jload(tmp + "/home/learned-rules.json", None) and E.jload(tmp + "/home2/rule-stats.json", 1) == E.jload(tmp + "/home/rule-stats.json", {}), "a fresh machine gets the same learning back from the page")
     two("learn", "--export", tmp + "/again.md"); ok(open(tmp + "/again.md").read() == open(pg).read(), "a second round trip changes nothing")
@@ -140,7 +199,80 @@ def main():
     json.dump(dict(lr, id="learned-priv", why="seen at admin@bank.test"), open(tmp + "/l3.json", "w")); two("learn", "--file", tmp + "/l3.json"); z = two("learn", "--export", tmp + "/p.md")
     ok("held back learned-priv" in z.stdout and "bank.test" not in open(tmp + "/p.md").read(), "private text is held back from the page")
     q = run(os.path.join(here, "dracarys.py"), repo, "--force"); z = E.jload(repo + "-hunt/dracarys.json", []); ok(q.returncode == 0 and len(z) >= 12 and all(y["note"] for y in z), "dracarys runs and accounts for every method: " + q.stderr[-300:])
+    orch = E.jload(repo + "-hunt/orchestrator.json", {})
+    ok(orch.get("verdict") in ("COMPLETE", "INCOMPLETE") and orch.get("ran", 0) >= 1 and len(orch.get("methods", [])) == len(z), "dracarys writes the orchestrator verdict and gap list")
+    ok(orch.get("verdict") == ("COMPLETE" if not orch.get("unresolved") else "INCOMPLETE"), "a skipped method keeps the verdict INCOMPLETE")
+    _ar = os.path.join(tmp, "ast-repo"); os.makedirs(_ar, exist_ok=True)
+    open(os.path.join(_ar, "app.py"), "w").write("import os\ndef sink(x):\n    os.system(x)\ndef mid(x):\n    sink(x)\ndef entry(x):\n    mid(x)\n")
+    kz = run(os.path.join(here, "kernel.py"), "selftest")
+    ok(kz.returncode == 0 and '"failed": 0' in kz.stdout, "the kernel contract checks pass (gate token TTL/generation/spend, ledger hash chain, tamper)")
+    az = run(os.path.join(here, "ast_engine.py"), _ar)
+    ok(az.returncode == 0 and "engine=ast" in az.stdout and "mid -> sink" in az.stdout, "the AST engine builds a call graph and finds interprocedural sink reachability")
+    rt = run(os.path.join(here, "redteam.py"), repo + "-hunt")
+    ok(rt.returncode in (0, 1) and "red team:" in rt.stdout, "the red-team pass critiques a hunt: " + rt.stdout.strip()[:120])
+    bm = run(os.path.join(here, "benchmark.py"))
+    ok(bm.returncode == 0 and "recall 100%" in bm.stdout, "the benchmark programme passes every rule's bad/good pair: " + bm.stdout.strip()[:120])
+    au = run(os.path.join(here, "autonomous.py"), "selftest")
+    ok(au.returncode == 0 and '"passed": 3' in au.stdout, "the autonomous layer passes its own selftest (candidates, provenance, tamper)")
+    au2 = run(os.path.join(here, "autonomous.py"), "scan", repo, "--out", os.path.join(tmp, "auto-out"))
+    ok(au2.returncode == 0 and os.path.isfile(os.path.join(tmp, "auto-out", "autonomous-manifest.json")), "the autonomous layer writes its manifest for a repository")
+    z = run(os.path.join(here, "improve.py"), repo + "-hunt", "--note", "selftest run")
+    ok(z.returncode == 0 and os.path.isfile(repo + "-hunt/learning.md") and "Next actions" in open(repo + "-hunt/learning.md").read(), "the learning loop writes learning.md after a hunt: " + z.stderr[-200:])
+    ok(os.path.isfile(os.path.join(E.home(), "improvement-log.jsonl")), "the learning loop appends to the improvement log")
+    ok(run(os.path.join(here, "improve.py"), os.path.join(tmp, "no-such-dir")).returncode == 2, "the learning loop refuses a missing workspace")
     ok(run(os.path.join(here, "harden.py"), repo).returncode in (0, 1), "hardening audit runs")
+    import csv; GT = os.path.join(here, "super-army-gate.py"); AS = os.path.join(here, "..", "assets"); SV = os.path.join(here, "..", "mcp", "server.py")
+    mx = list(csv.DictReader(open(os.path.join(AS, "super-army-matrix.csv"), encoding="utf-8")))
+    def table(name, rows):
+        with open(os.path.join(tmp, name), "w", encoding="utf-8", newline="") as f: w = csv.DictWriter(f, list(rows[0])); w.writeheader(); w.writerows(rows)
+        return os.path.join(tmp, name)
+    full = [dict(q, status="checked", evidence_ref="a.c:6 read", reviewer="rev-a") for q in mx]; ep = dict(entry_point="main argv", trust_level="local", taxonomy_classes_checked="SA-07", status="checked", evidence_ref="a.c:9")
+    gate = lambda m, *a: run(GT, table("m.csv", m), *a).returncode; e1 = table("e1.csv", [ep]); e2 = table("e2.csv", [dict(ep, entry_point="example: POST /login")])
+    ok(len(mx) == 39 and gate(mx) == 1, "the blank matrix is incomplete")
+    import json as _json
+    _man = os.path.join(AS, "taxonomy-manifest.json")
+    ok(os.path.isfile(_man) and _json.load(open(_man, encoding="utf-8"))["classes"] == len(mx),
+       "the taxonomy manifest exists and names the bundled class count")
+    sx = list(csv.DictReader(open(os.path.join(AS, "os-ai-coverage.csv"), encoding="utf-8")))
+    sfull = [dict(q, status="checked", evidence_ref="a.c:1 read") for q in sx]
+    sfile = lambda rows: table("s.csv", rows)
+    nos = ("--no-supplement", "not applicable to this target")
+    ok(gate(full, "--entrypoints", e1) == 1, "a full matrix without a supplement verdict is incomplete")
+    ok(gate(full, "--entrypoints", e1, *nos) == 0, "a full matrix with evidence is complete")
+    ok(gate(full, "--entrypoints", e1, "--supplement", sfile(sx)) == 1, "an untouched supplement is incomplete")
+    ok(gate(full, "--entrypoints", e1, "--supplement", sfile([dict(q, status="checked", evidence_ref="x") for q in sx[:1]] + sx[1:])) == 1, "one not-assessed supplement row blocks completion")
+    ok(gate(full, "--entrypoints", e1, "--supplement", sfile(sfull)) == 0, "a full supplement with evidence is complete")
+    ok(gate(full, "--entrypoints", e1, "--supplement", sfile(sfull[1:])) == 1, "a removed bundled supplement row blocks completion")
+    ok(gate(full, "--entrypoints", e1, "--supplement", sfile([dict(sfull[0], status="unavailable", evidence_ref="")] + sfull[1:])) == 1 and gate(full, "--entrypoints", e1, "--supplement", sfile([dict(sfull[0], status="unavailable", evidence_ref="no device in the lab")] + sfull[1:])) == 0, "unavailable needs a reason and passes with one")
+    ok(gate(full[:1]) == 1, "a matrix with classes removed is incomplete")
+    ok(gate([dict(q, status="not-applicable", evidence_ref="") for q in mx], *nos) == 1 and gate([dict(q, evidence_ref="") for q in full], *nos) == 1, "no reason or evidence, no completion")
+    ok(gate(full, "--entrypoints", e2, *nos) == 1, "example entry points do not count")
+    ok(gate([dict(q, status="not-applicable", evidence_ref="no check needed", reviewer="") for q in mx], "--entrypoints", e1, *nos) == 1, "a not-applicable row needs a reviewer")
+    ok(gate([dict(q, evidence_ref="sha256:nothex") for q in full], "--entrypoints", e1, *nos) == 1, "a malformed sha256 evidence_ref is rejected")
+    # 2.23 proof-integrity and completeness hardening
+    ok(gate(full, *nos) == 1, "the entry point inventory is mandatory")
+    dup = [dict(q) for q in full]; dup[0] = dict(dup[0], class_id=dup[1]["class_id"])
+    ok(gate(dup, "--entrypoints", e1, *nos) == 1, "a duplicate class_id is rejected")
+    badref = table("e3.csv", [dict(ep, taxonomy_classes_checked="SA-99")])
+    ok(gate(full, "--entrypoints", badref, *nos) == 1, "an unknown taxonomy class reference is rejected")
+    from local import classify as _cl, oracle_ok, is_crash_rc
+    ok(_cl("timeout", "")[0] == "timeout", "a timeout is not classified as a hang")
+    ok(not oracle_ok("timeout", "auto", ""), "a timeout alone is not a proof")
+    ok(oracle_ok("timeout", "hang", ""), "a timeout is a proof only under a named hang oracle")
+    ok(oracle_ok("asan:SEGV", "auto", "") and not oracle_ok(None, "auto", ""), "a sanitizer kind satisfies auto; no kind does not")
+    ok(is_crash_rc(-11) and not is_crash_rc(1), "a crash signal is recognised, a normal exit is not")
+    ok(E.lang_of("a.sol") == "solidity" and E.lang_of("a.proto") == "protobuf" and E.lang_of("a.sql") == "sql" and E.lang_of("a.sh") == "shell", "solidity, protobuf, sql and shell are recognised")
+    call = lambda i, n, **a: dict(jsonrpc="2.0", id=i, method="tools/call", params=dict(name=n, arguments=a)); text = lambda n: open(os.path.join(tmp, n), encoding="utf-8").read()
+    table("m.csv", full); table("s.csv", sfull); reqs = [dict(jsonrpc="2.0", id=0, method="initialize", params={}), dict(jsonrpc="2.0", id=1, method="tools/list"), call(2, "completeness_gate", matrix_csv=text("m.csv"), entrypoints_csv=text("e1.csv"), supplement_csv=text("s.csv")), call(3, "completeness_gate", matrix_csv="class_id,attack_class,status,evidence_ref,reviewer\nX,y,checked,z,rev\n"),
+        call(4, "taxonomy", class_id=5), call(5, "prediction_queue", repo=repo), call(6, "prediction_queue", repo=7), call(7, "super_army_plan", target="x"), call(8, "dracarys_checklist"), call(9, "forensic_checklist"), call(10, "finding_note_template"), dict(jsonrpc="2.0", id=11, method="resources/read", params=dict(uri="dod://none")), dict(jsonrpc="2.0", id=12, method="ping")]
+    z = run(SV, input="[]\nnot json\n" + "\n".join(json.dumps(q) for q in reqs) + "\n"); an = {q["id"]: q for q in map(json.loads, z.stdout.splitlines())}; body = lambda i: json.loads(an[i]["result"]["content"][0]["text"])
+    ok(len(an) == len(reqs) and len(an[1]["result"]["tools"]) == 7, "the MCP server answers every request and survives bad ones: " + z.stderr[-300:])
+    ok(body(2)["verdict"] == "COMPLETE" and body(3)["verdict"] == "INCOMPLETE", "the MCP gate agrees with the script")
+    ok(body(2)["verdict"] == ("COMPLETE" if gate(full, "--entrypoints", e1, "--supplement", sfile(sfull)) == 0 else "INCOMPLETE"), "the MCP supplement gate agrees with the script")
+    ok("a.c" in body(5).get("ranking", "") and an[6]["result"]["isError"], "the MCP ranking comes from predict.py")
+    ok("error" in an[11] and len(body(7)["fronts"]) == 10 and not any(an[i]["result"]["isError"] for i in (4, 7, 8, 9, 10)), "MCP plan, checklists and template work")
+    ok([q["class_id"] for q in json.load(open(os.path.join(here, "..", "mcp", "taxonomy.json"), encoding="utf-8"))] == [q["class_id"] for q in mx], "the MCP taxonomy matches the matrix")
+    import sqlite3; db = sqlite3.connect(":memory:"); db.executescript(open(os.path.join(AS, "ledger-schema.sql"), encoding="utf-8").read()); ok(db.execute("select count(*) from sqlite_master where type='table'").fetchone()[0] == 3, "the ledger schema loads")
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"{good} passed, {bad} failed")
     return 1 if bad else 0

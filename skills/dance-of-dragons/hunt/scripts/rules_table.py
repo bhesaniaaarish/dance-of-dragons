@@ -148,7 +148,7 @@ R("default-credential", "CWE-1392", 56, "authn", ALL + " config", r"(?i)(?:user(
 # ------------------------------------------------------------------ crypto and side channels
 R("ecb-or-static-iv", "CWE-329", 66, "crypto", "python java js go", r"MODE_ECB|/ECB/|aes-\d+-ecb|IvParameterSpec\s*\(\s*(?:new byte\[|\"|\w+\.getBytes)|(?i:\b(?:iv|nonce)\s*=\s*(?:b?[\"'][^\"']{8,}[\"']|bytes\(\d+\)|b[\"']\\x00[\"']\s*\*|Buffer\.alloc\())",
   "The cipher uses ECB mode, or a fixed IV or nonce.", "Use AES-GCM with a fresh random 12-byte nonce for each message.",
-  "def f(k):\n    iv = b'0000000000000000'\n    return AES.new(k, AES.MODE_CBC, iv)", "def f(k):\n    iv = os.urandom(12)\n    return AES.new(k, AES.MODE_GCM, iv)")
+  "def f(k):\n    iv = b'0000000000000000'\n    return AES.new(k, AES.MODE_CBC, iv)", "def f(k):\n    iv = os.urandom(12)\n    return AES.new(k, AES.MODE_GCM, iv)", unless=r"(?:script|style)[^\n]*nonce\s*=|nonce=[\"'\\]*(?:\$\{|\{)", scope="line")
 R("cbc-unauthenticated", "CWE-353", 32, "crypto", "python java js", r"MODE_CBC|/CBC/|aes-\d+-cbc",
   "CBC without a MAC lets ciphertext be altered and can expose a padding oracle.", "Use an authenticated mode, or encrypt then MAC and verify first.",
   "def f(k, iv):\n    return AES.new(k, AES.MODE_CBC, iv)", "def f(k, iv):\n    return AES.new(k, AES.MODE_GCM, iv)", unless=r"(?i)hmac|\bmac\b")
@@ -172,7 +172,7 @@ R("archive-extract", "CWE-22", 58, "file", "python js java go", r"\.extractall\s
 R("upload-unrestricted", "CWE-434", 46, "file", WEB, r"\.save\s*\([^)\n]*\.filename|move_uploaded_file\s*\([^;]*\[[\"']name[\"']\]|transferTo\s*\([^)]*getOriginalFilename|originalname",
   "An upload is stored under the client's file name and type.", "Generate the name, allow a fixed list of types by content, and store outside the web root.",
   "def f(u, p):\n    u.save(p + u.filename)", "def f(u, p):\n    u.save(p + uuid4().hex)", unless=r"secure_filename|ALLOWED|allowed_ext")
-R("world-writable", "CWE-732", 54, "file", ALL + " config c", r"chmod\s*\(?[^;\n]{0,60}\b0?o?777\b|chmod\s+(?:-R\s+)?(?:0?777|a\+w|o\+w)|umask\s*\(\s*0+\s*\)|0o?777\b|MODE_WORLD_(?:READABLE|WRITEABLE)",
+R("world-writable", "CWE-732", 54, "file", ALL + " config c", r"chmod\s*\(?[^;\n]{0,60}\b0?o?777\b|chmod\s+(?:-R\s+)?(?:0?777|a\+w|o\+w)|umask\s*\(\s*0+\s*\)|(?<!& )(?<!&)0o?777\b|MODE_WORLD_(?:READABLE|WRITEABLE)",
   "Any local user can change the file.", "Grant the narrowest mode, such as 0600 or 0640.",
   "import os\ndef f(p):\n    os.chmod(p, 0o777)", "import os\ndef f(p):\n    os.chmod(p, 0o600)")
 R("predictable-temp", "CWE-377", 40, "file", "python js php java go", r"tempfile\.mktemp\s*\(|[\"']/tmp/[\w.-]+[\"']",
@@ -348,7 +348,7 @@ R("mcp-network-open", "CWE-306", 52, "mcp", "python js", r"transport\s*=\s*[\"']
   "def main(mcp):\n    mcp.run(transport='sse')", "def main(mcp):\n    mcp.run(transport='stdio')", unless=r"(?i)auth|bearer|verify_token|oauth", scope="file")
 
 # ------------------------------------------------------------------ forensic text signals
-R("hidden-unicode", "CWE-1007", 80, "forensic", ALL + " c config", "[\u202a-\u202e\u2066-\u2069\U000e0000-\U000e007f]|(?<=\\w)[\u200b-\u200d\u2060](?=\\w)",
+R("hidden-unicode", "CWE-1007", 80, "forensic", ALL + " c config", "[\u202a-\u202e\u2066-\u2069\U000e0000-\U000e007f]|(?<=[A-Za-z0-9_])[\u200b-\u200d\u2060](?=[A-Za-z0-9_])",
   "Invisible or direction-changing characters make the text read differently from what runs.", "Delete the characters, and block them in CI.",
   "def f():\n    return 'a\u202eb'", "def f():\n    return 'ab'", view="raw")
 R("homoglyph-identifier", "CWE-1007", 66, "forensic", ALL + " c", r"\b(?=\w*[A-Za-z])(?=\w*[\u0400-\u04ff\u0370-\u03ff])\w+",
@@ -391,7 +391,7 @@ R("prompt-logged", "CWE-532", 32, "ai", "python js", r"(?i)\b(?:log(?:ger|ging)?
   "def f(prompt):\n    print(prompt)", "def f(prompt):\n    print(len(prompt_id))", unless=r"(?i)redact|mask|len\(", scope="line")
 R("mcp-token-passthrough", "CWE-441", 56, "mcp", "python js", r"(?i)(?:headers\s*[=:]\s*(?:req(?:uest)?|ctx|context)\.headers|[\"']?Authorization[\"']?\s*[\]:=]+\s*(?:req(?:uest)?|ctx|context)\.headers)",
   "The caller's token is forwarded to another service, which makes the server a confused deputy.", "Exchange it for a token issued to this server with the right audience.",
-  "function f(req){ return fetch(API, { headers: req.headers }); }", "function f(req){ return fetch(API, { headers: { Authorization: serviceToken() } }); }", lang0="js")
+  "function f(req){ return fetch(API, { headers: req.headers }); }", "function f(req){ return fetch(API, { headers: { Authorization: serviceToken() } }); }", lang0="js", need=r"(?i)mcp|\bAPI\b|fetch\(|axios", scope="file")
 R("mcp-resource-path", "CWE-22", 54, "mcp", "python js", r"(?i)(?:uri|resource_?uri)[\w.]*\s*\.\s*(?:replace|removeprefix|slice|substring|split)\s*\([^)]*file:",
   "A resource URI becomes a file path with no containment check.", "Resolve the path and require that it stays inside the published root.",
   "def read_resource(uri):\n    return open(uri.replace('file://', '')).read()", "def read_resource(uri):\n    p = root_path(uri.replace('file://', ''))\n    if not p.is_relative_to(ROOT):\n        raise ValueError\n    return p.read_text()", unless=r"is_relative_to|startsWith|startswith|realpath|resolve\(\)")

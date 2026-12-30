@@ -23,7 +23,7 @@ A stack is stable when you remove everything that varies between runs:
 | thread ids | removed |
 | iteration counts, timestamps | removed |
 
-`scripts/triage.py` does exactly this, then hashes the top N frames of the project (frames
+`scripts/forge/triage.py` does exactly this, then hashes the top N frames of the project (frames
 inside `libc`, `libstdc++` and the sanitizer runtime are dropped, because they are the same for
 every crash of a class).
 

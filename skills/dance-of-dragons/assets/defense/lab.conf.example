@@ -3,7 +3,7 @@
 # driver: docker   -> lab.sh manages one container per asset (default)
 # driver: libvirt  -> documented stub; take VM snapshots with your platform
 #                     tooling and record them with:
-#                       scripts/evidence.sh record lab.snapshot vm=<name> id=<id>
+#                       scripts/defense/evidence.sh record lab.snapshot vm=<name> id=<id>
 
 driver: docker
 

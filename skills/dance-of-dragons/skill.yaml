@@ -1,0 +1,5 @@
+name: "dance-of-dragons"
+title: "Dance of Dragons"
+description: "Use to review source code for security holes or bugs, hunt a repository, assess a system you are authorised to test, build a fuzzer, or audit AI agents, MCP servers and skills. hunt: follows outside values across files in Python, Java, JavaScript, TypeScript, C and C++, mines siblings, past fixes and broken relations, argues against each lead, proves it in a sealed local run, writes HackerOne and SARIF reports and learns from outcomes. review: upstream review, twelve roles. defense: scope, rollback, telemetry, evidence, CVSS, report. forge: sanitizer fuzzing in seven languages. toolchain: 237 security tools behind gate, licence, scope and ledger. Covers Go, Rust, PHP, C#, Ruby, Swift, Solidity, SQL, shell, containers, cloud, CI, iOS, Android, Windows, Linux, macOS, firmware, APK, IPA, EXE. Authorised work only: no exploit weaponisation, command and control, evasion, persistence, exfiltration or anti-forensics."
+category: "Privacy"
+include_in_prompt: true

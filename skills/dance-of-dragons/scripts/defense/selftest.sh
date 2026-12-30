@@ -181,6 +181,35 @@ step "9. teardown"
 bash "$SCRIPTS_DIR/cleanup.sh" --check >/dev/null 2>&1
 expect_rc 0 $? "cleanup check passes on a clean tree"
 
+step "10. reference names"
+short=$(grep -rnoE '(^|[^A-Za-z0-9_-])[0-9]{2}-[a-z0-9-]+\.md' "$SKILL_DIR/references" "$SKILL_DIR/assets/defense/asset-selector.md" 2>/dev/null | grep -vE 'defense-[0-9]|forge-[0-9]|toolchain-[0-9]|review-[0-9]' | wc -l | tr -d ' ')
+[ "$short" = "0" ] && ok "no short reference name is left" || bad "$short short reference name(s) left"
+missing=0
+for f in $(grep -rhoE '(defense|forge|toolchain)-[0-9]{2}-[a-z0-9-]+\.md' "$SKILL_DIR/references" "$SKILL_DIR/assets/defense/asset-selector.md" 2>/dev/null | sort -u); do
+  [ -f "$SKILL_DIR/references/$f" ] || missing=$((missing + 1))
+done
+[ "$missing" = "0" ] && ok "every reference name resolves to a file" || bad "$missing reference name(s) do not resolve"
+
+step "description"
+desc=$(sed -n 's/^description: "\(.*\)"$/\1/p' "$SKILL_DIR/SKILL.md" | head -1)
+[ "${#desc}" -le 1024 ] && ok "description is within 1024 characters (${#desc})" || bad "description is ${#desc} characters (limit 1024)"
+miss=""
+for t in iOS Android Windows Linux macOS firmware APK IPA EXE MCP; do
+  case "$desc" in *"$t"*) ;; *) miss="$miss $t" ;; esac
+done
+[ -z "$miss" ] && ok "description names all ten new targets" || bad "description misses:$miss"
+
+printf '\nadvisor\n'
+A="$TMP/advisor"; mkdir -p "$A/findings"
+cat > "$A/findings/a.json" <<'J'
+{"id":"F-1","title":"SQL injection","asset":"a.example.test","category":"injection","severity":"high","cvss":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","remediation":"use parameters","status":"open"}
+J
+out="$(python3 "$SCRIPTS_DIR/advisor.py" check --dir "$A" 2>&1)"; rc=$?
+[ "$rc" = "1" ] && case "$out" in *"9.8 (critical)"*) ok "advisor sees a severity that does not fit its vector" ;; *) bad "advisor severity check" ;; esac || bad "advisor check exit code (rc=$rc)"
+case "$out" in *"no evidence"*) ok "advisor sees a finding without evidence" ;; *) bad "advisor evidence check" ;; esac
+out="$(python3 "$SCRIPTS_DIR/advisor.py" plan --dir "$A")"; [ "${out%1 root causes}" != "$out" ] && ok "advisor plans one fix for each root cause" || bad "advisor plan"
+python3 "$SCRIPTS_DIR/advisor.py" next --dir "$A" | grep "^scope" >/dev/null && ok "advisor starts with the scope" || bad "advisor next"
+
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$VERBOSE" = "1" ] && printf 'workdir was %s\n' "$TMP"
 [ "$FAIL" -eq 0 ]

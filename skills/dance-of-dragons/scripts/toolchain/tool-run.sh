@@ -6,7 +6,7 @@
 #   tool-run.sh --list                             # slugs, transport and gate
 #
 # Order of checks, and nothing runs until all pass:
-#   1 registry    the slug exists in assets/capability-matrix.csv
+#   1 registry    the slug exists in assets/toolchain/capability-matrix.csv
 #   2 tier        licensed/api tools need their DOD_<SLUG>_LICENCE / _KEY present
 #   3 gate        G1 scope valid · G2 rollback proven · G3 telemetry + checkpoint
 #   4 scope       every entry in $SCOPE_TARGETS must be ALLOWed by scope.py

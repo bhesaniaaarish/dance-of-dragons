@@ -68,7 +68,7 @@ Phases recorded: {{PHASES}}
 
 ## 8. Evidence and retention
 
-- Evidence manifest: `MANIFEST.sha256`, verify with `scripts/evidence.sh verify`
+- Evidence manifest: `MANIFEST.sha256`, verify with `scripts/defense/evidence.sh verify`
 - Retention: raw evidence is deleted on the date agreed in the contract
 - Test accounts and resources: see `teardown-report.md`
 

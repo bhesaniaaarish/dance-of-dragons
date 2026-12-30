@@ -15,7 +15,7 @@ Never assess a cloud estate with an administrator's personal session.
 | Policy simulation | `iam:SimulatePrincipalPolicy`, `checkAccess` APIs — these answer "would this be allowed" without acting |
 
 Create the role for the engagement, record its ARN/object id in `actions.log`, delete it at
-teardown (`09-cleanup.md`).
+teardown (`defense-09-cleanup.md`).
 
 ## 2. AWS checklist
 
@@ -76,7 +76,7 @@ Three questions this graph answers, and the findings they generate:
 
 For each control plane and data plane, record whether an audit event exists and where it
 lands. A missing source is a detection gap, not a finding by itself — feed it to
-`07-detection-validation.md` and let the validation run decide.
+`defense-07-detection-validation.md` and let the validation run decide.
 
 | Question | If no |
 |---|---|

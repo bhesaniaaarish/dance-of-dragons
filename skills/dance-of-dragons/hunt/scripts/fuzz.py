@@ -65,7 +65,7 @@ def execute(cmd, data, tmp, timeout):
     argv = [p if a == "@@" else a for a in cmd]
     env = dict(os.environ, ASAN_OPTIONS="abort_on_error=0:detect_leaks=0:allocator_may_return_null=1", UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1")
     try:
-        r = subprocess.run(isolated(argv), input=None if "@@" in cmd else data, capture_output=True, timeout=timeout, env=env)
+        r = subprocess.run(isolated(argv), input=None if "@@" in cmd else data, capture_output=True, timeout=timeout, env=env, start_new_session=True)
         return r.returncode, r.stdout, r.stderr
     except subprocess.TimeoutExpired:
         return "timeout", b"", b""
@@ -165,10 +165,9 @@ def cmd_failalloc(a, cmd):
         print("no working C compiler"); return 3
     found = {}
     for k in range(1, a.max + 1):
-        dict(os.environ, LD_PRELOAD=so, FAIL_AT=str(k))
         try:
             r = subprocess.run(["env", "LD_PRELOAD=" + so, "FAIL_AT=" + str(k)] + cmd if not isolated(["x"])[:-1] else isolated(["env", "LD_PRELOAD=" + so, "FAIL_AT=" + str(k)] + cmd),
-                               capture_output=True, timeout=a.timeout)
+                               capture_output=True, timeout=a.timeout, start_new_session=True)
         except subprocess.TimeoutExpired:
             found.setdefault(("hang", ""), k); continue
         b = bucket(r.returncode, r.stderr)

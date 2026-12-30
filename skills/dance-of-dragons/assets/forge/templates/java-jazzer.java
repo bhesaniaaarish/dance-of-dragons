@@ -1,12 +1,12 @@
 // Jazzer harness for {{NAME}}.
 //
 //   jazzer --cp=target/classes:target/dependency/* \
-//          --target_class={{NAME}}Fuzzer \
+//          --target_class={{NAME}}_fuzz \
 //          -- -max_total_time=600
 import com.code_intelligence.jazzer.api.FuzzedDataProvider;
 
-public final class {{NAME}}Fuzzer {
-    private {{NAME}}Fuzzer() {
+public final class {{NAME}}_fuzz {
+    private {{NAME}}_fuzz() {
     }
 
     public static void fuzzerTestOneInput(FuzzedDataProvider data) {

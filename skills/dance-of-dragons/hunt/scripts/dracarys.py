@@ -89,7 +89,7 @@ def main():
     note("broad families", "ran", f"{len(hits)} sites in {len(cnt)} of {len(fam)} families; silent: {', '.join(f['id'] for f in fam if not cnt[f['id']])[:200] or 'none'}")
     # 7 prediction
     import predict
-    q = predict.run(repo, 40, quiet=True); E.jsave(os.path.join(d, "prediction.json"), q); b = q["backtest"]
+    q = predict.run(repo, 40, backtest=True, quiet=True); E.jsave(os.path.join(d, "prediction.json"), q); b = q["backtest"]
     note("prediction", "ran", (f"back-test: {b['in_top20']:.0%} of later-fixed files in the top 20%; " if b else "too little history for a back-test; ") + "first: " + ", ".join(x["file"] for x in q["files"][:3]))
     # 9 compiler warnings on translation units that stand alone
     if "c" in langs:
@@ -128,7 +128,16 @@ def main():
     rows = E.jload(os.path.join(d, "reading.json"), []); c = VF.cov(d); note("reading queue", "ran", f"{len(rows)} functions queued; read so far {c['all'][0]}. Work through it with vuln-finder.py next")
     note("review board", "skipped", "a reasoning step: follow references/board.md with these results")
     E.jsave(os.path.join(d, "dracarys.json"), log)
-    print(f"\n{sum(x['status'] == 'ran' for x in log)} methods ran, {sum(x['status'] != 'ran' for x in log)} did not (reasons above). Results in {d}")
+    gaps = [x for x in log if x["status"] != "ran"]
+    orch = dict(repo=os.path.abspath(repo), sha=(E.git(repo, "rev-parse", "HEAD") or "").strip(),
+                at=int(__import__("time").time()), methods=log,
+                ran=sum(x["status"] == "ran" for x in log), gaps=len(gaps),
+                verdict="COMPLETE" if not gaps else "INCOMPLETE",
+                unresolved=[x.get("method") for x in gaps])
+    E.jsave(os.path.join(d, "orchestrator.json"), orch)
+    print(f"\n{orch['ran']} methods ran, {len(gaps)} did not (reasons above). Results in {d}")
+    print(f"orchestrator: {orch['verdict']} — a method marked skipped or unavailable is not a pass"
+          + ("" if not gaps else ": " + ", ".join(str(g) for g in orch["unresolved"][:8])))
     print("Nothing found so far means these methods found nothing. It is not proof that nothing is there.")
     return 0
 

@@ -55,10 +55,10 @@ script, the symptom, and the cause.
 
 ## When a script fails mid-engagement
 
-1. `scripts/evidence.sh record script.fail script=<name> code=<n>` — record before fixing.
+1. `scripts/defense/evidence.sh record script.fail script=<name> code=<n>` — record before fixing.
 2. Read the last JSONL line in `actions.log`; it carries the arguments.
-3. `scripts/doctor.sh` — most failures are a missing optional tool.
-4. `scripts/selftest.sh` — proves whether the skill itself is intact or the environment is not.
+3. `scripts/defense/doctor.sh` — most failures are a missing optional tool.
+4. `scripts/defense/selftest.sh` — proves whether the skill itself is intact or the environment is not.
 5. If the failure could have touched a target, note it in `checkpoint.json` and tell the
    client contact before continuing.
 

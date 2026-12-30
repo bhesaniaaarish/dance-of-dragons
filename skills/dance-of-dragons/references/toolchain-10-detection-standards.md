@@ -3,24 +3,24 @@
 Attack simulation for detection validation, detection content, and the OWASP standards.
 
 Every tool below is mandatory for this skill. A missing tool is a hard failure in
-`scripts/tool-doctor.sh` unless a signed waiver is recorded in `toolchain.yaml`.
+`scripts/toolchain/tool-doctor.sh` unless a signed waiver is recorded in `toolchain.yaml`.
 
 | # | Tool | Transport | Tier | Gate | Licence |
 |---|---|---|---|---|---|
-| 81 | [Atomic Red Team](../assets/toolchain/tools/atomic-red-team/REFERENCE.md) | `cli` | `core` | `G3` | `MIT` |
-| 82 | [Sigma](../assets/toolchain/tools/sigma/REFERENCE.md) | `skills` | `skills` | `G1` | `NOASSERTION` |
-| 83 | [OWASP WSTG](../assets/toolchain/tools/wstg/REFERENCE.md) | `skills` | `skills` | `G1` | `CC-BY-SA-4.0` |
-| 84 | [OWASP ASVS](../assets/toolchain/tools/asvs/REFERENCE.md) | `skills` | `skills` | `G1` | `CC-BY-SA-4.0` |
-| 85 | [Hayabusa](../assets/toolchain/tools/hayabusa/REFERENCE.md) | `cli` | `core` | `G1` | `NOASSERTION` |
-| 86 | [ComplianceAsCode](../assets/toolchain/tools/complianceascode/REFERENCE.md) | `cli` | `core` | `G2` | `NOASSERTION` |
-| 87 | [Elastic Detection Rules](../assets/toolchain/tools/detection-rules/REFERENCE.md) | `cli` | `core` | `G1` | `NOASSERTION` |
-| 88 | [YARA Rules](../assets/toolchain/tools/yara-rules/REFERENCE.md) | `skills` | `skills` | `G1` | `GPL-2.0` |
-| 89 | [Loki](../assets/toolchain/tools/loki/REFERENCE.md) | `cli` | `core` | `G1` | `GPL-3.0` |
-| 90 | [DMARC Report Parser](../assets/toolchain/tools/dmarcts/REFERENCE.md) | `cli` | `core` | `G1` | `GPL-3.0` |
-| 91 | [yarGen](../assets/toolchain/tools/yargen/REFERENCE.md) | `cli` | `core` | `G1` | `NOASSERTION` |
-| 92 | [LOLDrivers](../assets/toolchain/tools/loldrivers/REFERENCE.md) | `cli` | `core` | `G1` | `Apache-2.0` |
-| 93 | [Suricata](../assets/toolchain/tools/suricata/REFERENCE.md) | `cli` | `core` | `G2` | `GPL-2.0` |
-| 94 | [DeTTECT](../assets/toolchain/tools/dettect/REFERENCE.md) | `cli` | `core` | `G1` | `GPL-3.0` |
+| 81 | [Atomic Red Team](../assets/toolchain/tools/detection-standards.md#atomic-red-team) | `cli` | `core` | `G3` | `MIT` |
+| 82 | [Sigma](../assets/toolchain/tools/detection-standards.md#sigma) | `skills` | `skills` | `G1` | `NOASSERTION` |
+| 83 | [OWASP WSTG](../assets/toolchain/tools/detection-standards.md#wstg) | `skills` | `skills` | `G1` | `CC-BY-SA-4.0` |
+| 84 | [OWASP ASVS](../assets/toolchain/tools/detection-standards.md#asvs) | `skills` | `skills` | `G1` | `CC-BY-SA-4.0` |
+| 85 | [Hayabusa](../assets/toolchain/tools/detection-standards.md#hayabusa) | `cli` | `core` | `G1` | `NOASSERTION` |
+| 86 | [ComplianceAsCode](../assets/toolchain/tools/detection-standards.md#complianceascode) | `cli` | `core` | `G2` | `NOASSERTION` |
+| 87 | [Elastic Detection Rules](../assets/toolchain/tools/detection-standards.md#detection-rules) | `cli` | `core` | `G1` | `NOASSERTION` |
+| 88 | [YARA Rules](../assets/toolchain/tools/detection-standards.md#yara-rules) | `skills` | `skills` | `G1` | `GPL-2.0` |
+| 89 | [Loki](../assets/toolchain/tools/detection-standards.md#loki) | `cli` | `core` | `G1` | `GPL-3.0` |
+| 90 | [DMARC Report Parser](../assets/toolchain/tools/detection-standards.md#dmarcts) | `cli` | `core` | `G1` | `GPL-3.0` |
+| 91 | [yarGen](../assets/toolchain/tools/detection-standards.md#yargen) | `cli` | `core` | `G1` | `NOASSERTION` |
+| 92 | [LOLDrivers](../assets/toolchain/tools/detection-standards.md#loldrivers) | `cli` | `core` | `G1` | `Apache-2.0` |
+| 93 | [Suricata](../assets/toolchain/tools/detection-standards.md#suricata) | `cli` | `core` | `G2` | `GPL-2.0` |
+| 94 | [DeTTECT](../assets/toolchain/tools/detection-standards.md#dettect) | `cli` | `core` | `G1` | `GPL-3.0` |
 
 ## 81 — Atomic Red Team
 
@@ -30,7 +30,7 @@ Library of small, mapped attack simulations used to test detection coverage.
 - **Not when:** The estate is production and the client's SOC has not been briefed.
 - **Gate:** `G3` · **Tier:** `core` · **Licence:** `MIT`
 - **Forbidden:** No running of atomics outside approved hosts and windows, no destructive atomics, no C2 atomics.
-- **Detail:** [../assets/toolchain/tools/atomic-red-team/REFERENCE.md](../assets/toolchain/tools/atomic-red-team/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#atomic-red-team](../assets/toolchain/tools/detection-standards.md#atomic-red-team)
 
 ## 82 — Sigma
 
@@ -40,7 +40,7 @@ Vendor-neutral detection rule format with a large rule corpus.
 - **Not when:** A running SIEM is being tuned without the SOC's involvement.
 - **Gate:** `G1` · **Tier:** `skills` · **Licence:** `NOASSERTION`
 - **Forbidden:** No deploying rules to a client SIEM without change approval.
-- **Detail:** [../assets/toolchain/tools/sigma/REFERENCE.md](../assets/toolchain/tools/sigma/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#sigma](../assets/toolchain/tools/detection-standards.md#sigma)
 
 ## 83 — OWASP WSTG
 
@@ -50,7 +50,7 @@ OWASP Web Security Testing Guide: the reference methodology for web application 
 - **Not when:** A non-web target is being assessed.
 - **Gate:** `G1` · **Tier:** `skills` · **Licence:** `CC-BY-SA-4.0`
 - **Forbidden:** No re-licensing; CC-BY-SA-4.0 attribution stays with the material.
-- **Detail:** [../assets/toolchain/tools/wstg/REFERENCE.md](../assets/toolchain/tools/wstg/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#wstg](../assets/toolchain/tools/detection-standards.md#wstg)
 
 ## 84 — OWASP ASVS
 
@@ -60,7 +60,7 @@ OWASP Application Security Verification Standard: testable requirements by level
 - **Not when:** The client wants a vulnerability list only.
 - **Gate:** `G1` · **Tier:** `skills` · **Licence:** `CC-BY-SA-4.0`
 - **Forbidden:** No claiming an ASVS level without evidence against every requirement in it.
-- **Detail:** [../assets/toolchain/tools/asvs/REFERENCE.md](../assets/toolchain/tools/asvs/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#asvs](../assets/toolchain/tools/detection-standards.md#asvs)
 
 ## 85 — Hayabusa
 
@@ -70,7 +70,7 @@ Sigma-based Windows event log threat hunting with timelines.
 - **Not when:** The logs are not the client's, or contain personal data outside the agreement.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `NOASSERTION`
 - **Forbidden:** No log deletion or tampering; analysis is read-only.
-- **Detail:** [../assets/toolchain/tools/hayabusa/REFERENCE.md](../assets/toolchain/tools/hayabusa/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#hayabusa](../assets/toolchain/tools/detection-standards.md#hayabusa)
 
 ## 86 — ComplianceAsCode
 
@@ -80,7 +80,7 @@ SCAP, Ansible and Bash compliance benchmarks for operating-system hardening.
 - **Not when:** Applying a remediation profile has not been approved by the system owner.
 - **Gate:** `G2` · **Tier:** `core` · **Licence:** `NOASSERTION`
 - **Forbidden:** No remediation applied in production without change approval and a rollback plan.
-- **Detail:** [../assets/toolchain/tools/complianceascode/REFERENCE.md](../assets/toolchain/tools/complianceascode/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#complianceascode](../assets/toolchain/tools/detection-standards.md#complianceascode)
 
 ## 87 — Elastic Detection Rules
 
@@ -90,7 +90,7 @@ Elastic's production detection rule set: EQL, KQL and threshold rules mapped to 
 - **Not when:** The client's SIEM is not Elastic-compatible; convert or review rather than deploy.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `NOASSERTION`
 - **Forbidden:** No deploying rules to a client SIEM without change approval.
-- **Detail:** [../assets/toolchain/tools/detection-rules/REFERENCE.md](../assets/toolchain/tools/detection-rules/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#detection-rules](../assets/toolchain/tools/detection-standards.md#detection-rules)
 
 ## 88 — YARA Rules
 
@@ -100,7 +100,7 @@ Community YARA signature set for malware families and suspicious patterns.
 - **Not when:** Rules are unvetted for the client's environment and would flood the triage queue.
 - **Gate:** `G1` · **Tier:** `skills` · **Licence:** `GPL-2.0`
 - **Forbidden:** No signature that targets the client's own software; no rule deployed without a false-positive test.
-- **Detail:** [../assets/toolchain/tools/yara-rules/REFERENCE.md](../assets/toolchain/tools/yara-rules/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#yara-rules](../assets/toolchain/tools/detection-standards.md#yara-rules)
 
 ## 89 — Loki
 
@@ -110,7 +110,7 @@ Indicator-of-compromise scanner for hosts: file, process and YARA-based compromi
 - **Not when:** The host is production and the scan's I/O would breach the agreed change window.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `GPL-3.0`
 - **Forbidden:** No quarantine or deletion of files; findings are reported, not remediated by the tool.
-- **Detail:** [../assets/toolchain/tools/loki/REFERENCE.md](../assets/toolchain/tools/loki/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#loki](../assets/toolchain/tools/detection-standards.md#loki)
 
 ## 90 — DMARC Report Parser
 
@@ -120,7 +120,7 @@ Parses DMARC aggregate reports into a database for email-authentication analysis
 - **Not when:** The reports belong to another domain owner, or contain personal data outside the agreement.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `GPL-3.0`
 - **Forbidden:** No sending of mail, no spoofing tests against third-party domains.
-- **Detail:** [../assets/toolchain/tools/dmarcts/REFERENCE.md](../assets/toolchain/tools/dmarcts/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#dmarcts](../assets/toolchain/tools/detection-standards.md#dmarcts)
 
 ## 91 — yarGen
 
@@ -130,7 +130,7 @@ Generates YARA rules from goodware and malware corpora, with false-positive redu
 - **Not when:** The corpus is client-confidential and would leak into a shared rule set.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `NOASSERTION`
 - **Forbidden:** No publishing of rules derived from client samples without written consent.
-- **Detail:** [../assets/toolchain/tools/yargen/REFERENCE.md](../assets/toolchain/tools/yargen/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#yargen](../assets/toolchain/tools/detection-standards.md#yargen)
 
 ## 92 — LOLDrivers
 
@@ -140,7 +140,7 @@ Blocklist and intelligence for vulnerable and abused Windows drivers (BYOVD).
 - **Not when:** The estate is not Windows, or the driver list cannot be exported under the agreement.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `Apache-2.0`
 - **Forbidden:** No driver installation, no exploitation of a vulnerable driver.
-- **Detail:** [../assets/toolchain/tools/loldrivers/REFERENCE.md](../assets/toolchain/tools/loldrivers/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#loldrivers](../assets/toolchain/tools/detection-standards.md#loldrivers)
 
 ## 93 — Suricata
 
@@ -150,7 +150,7 @@ Network IDS/IPS and security monitoring engine driven by rule sets.
 - **Not when:** The sensor placement is not agreed, or traffic capture would include out-of-scope networks.
 - **Gate:** `G2` · **Tier:** `core` · **Licence:** `GPL-2.0`
 - **Forbidden:** No blocking of traffic outside the approved window, no capture of third-party networks.
-- **Detail:** [../assets/toolchain/tools/suricata/REFERENCE.md](../assets/toolchain/tools/suricata/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#suricata](../assets/toolchain/tools/detection-standards.md#suricata)
 
 ## 94 — DeTTECT
 
@@ -160,4 +160,4 @@ ATT&CK data-source and detection coverage scoring.
 - **Not when:** No telemetry inventory exists to score against.
 - **Gate:** `G1` · **Tier:** `core` · **Licence:** `GPL-3.0`
 - **Forbidden:** No coverage claims without the data-source evidence behind them.
-- **Detail:** [../assets/toolchain/tools/dettect/REFERENCE.md](../assets/toolchain/tools/dettect/REFERENCE.md)
+- **Detail:** [../assets/toolchain/tools/detection-standards.md#dettect](../assets/toolchain/tools/detection-standards.md#dettect)

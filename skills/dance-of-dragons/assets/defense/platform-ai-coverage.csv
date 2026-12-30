@@ -1,0 +1,14 @@
+surface,platform_or_component,review_dimension,evidence_required,default_status,notes
+os,iOS,version-support-patch-entitlements-IPC-and-data,authorized-profile-or-app-artifact,not-assessed,
+os,Android,build-patch-permissions-components-storage-and-update,authorized-device-export-or-APK,not-assessed,
+os,Windows,build-policy-services-drivers-registry-ACL-and-logs,authorized-configuration-export,not-assessed,
+os,Linux,distribution-kernel-packages-services-privilege-and-audit,supplied-image-or-config-export,not-assessed,
+os,Unix-BSD,version-packages-services-firewall-and-filesystem,supplied-image-or-config-export,not-assessed,
+os,macOS,build-SIP-FileVault-launchd-TCC-signing-and-update,authorized-profile-or-app-artifact,not-assessed,
+os,other-unknown,exact-product-support-and-vendor-specific-controls,owner-supplied-evidence,not-assessed,
+binary,APK-IPA-PE-EXE-DLL-ELF-Mach-O,format-signature-dependencies-permissions-and-code-path,authorized-original-bytes-and-build-record,not-assessed,offline-static-review-only; protected content remains unassessed
+bug,cross-platform,path-permission-lock-atomic-replace-and-lifecycle,owned-source-and-synthetic-fixtures,not-assessed,
+ai,LLM-agent,prompt-data-supply-chain-output-agency-and-resource-bounds,synthetic-data-local-model-or-mock,not-assessed,
+ai,MCP,identity-consent-schema-session-tool-and-resource-boundaries,source-config-and-local-protocol-fixtures,not-assessed,
+ai,MCP,token-audience-origin-replay-and-audit,auth-mock-and-versioned-configuration,not-assessed,
+forensics,all,acquisition-provenance-hash-clock-custody-transformations,authorized-original-and-working-copy,not-assessed,

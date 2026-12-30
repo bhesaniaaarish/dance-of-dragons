@@ -27,7 +27,7 @@ wrong tool.
 | Bounded | unbounded read, unbounded recursion, huge alloc | `harness-lint.py`, timeout |
 | Observable | crash without stack or input | `triage.py` |
 | Seeded | empty corpus, no dictionary | `doctor.sh` |
-| Repeatable | build not pinned, env not captured | `09-reproducibility.md` |
+| Repeatable | build not pinned, env not captured | `forge-09-reproducibility.md` |
 
 ## 3. When fuzzing is the wrong tool
 

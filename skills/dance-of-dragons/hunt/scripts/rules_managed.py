@@ -86,6 +86,8 @@ def _cmd(src, f, ctx):
 def _eval(src, f, ctx):
     s = src.nc
     for m in re.finditer(r"(?<![\w.])(eval|exec|Function)\s*\(|\bnew\s+Function\s*\(|\bsetTimeout\s*\(\s*[\"'`]", s[f.start:f.end]):
+        if m.group(1) == "exec" and src.lang == "js":
+            continue
         o = f.start + m.start()
         br = s.find("(", o)
         e = close_paren(src.code, br)
@@ -462,7 +464,6 @@ def _mcppin(src, f, ctx):
         return
     if re.search(r"mcpServers|\"command\"", src.raw):
         for m in re.finditer(r"[\"']([\w@/.-]+@latest|[\w@/.-]+@main|[\w@/.-]+@master)[\"']|\"(?:npx|uvx)\"[^]]*?[\"']-y[\"']", src.raw):
-            src.raw[m.start():m.start() + 120]
             if "@latest" in m.group(0) or "@main" in m.group(0) or "@master" in m.group(0):
                 yield m.start(), f"unpinned reference: `{m.group(0)[:40]}`"
 

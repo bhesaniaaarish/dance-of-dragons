@@ -48,7 +48,7 @@ llvm-profdata merge -sparse maps/*.profraw -o maps/all.profdata
 llvm-cov export ./fuzzer_cov -instr-profile=maps/all.profdata -format=lcov > cov.info
 ```
 
-`scripts/corpus-min.py --coverage cov.info` keeps one seed per edge set.
+`scripts/forge/corpus-min.py --coverage cov.info` keeps one seed per edge set.
 
 ## 5. A gate that does not rot
 
@@ -57,7 +57,7 @@ Set the threshold on the **target module**, not the project:
 ```yaml
 # .github/workflows/fuzz.yml
 - name: coverage gate
-  run: scripts/cov-report.sh --threshold 70 --sources src/parse
+  run: scripts/forge/cov-report.sh --threshold 70 --sources src/parse
 ```
 
 Rules:
