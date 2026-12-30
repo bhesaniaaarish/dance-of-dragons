@@ -164,7 +164,7 @@ def hostile():
     for a in (("sem", d), ("aimcp", d), ("lineage", d), ("predict", d), ("vuln-finder", "history", d), ("dragon", d, "--out", TMP + "/hos-h")): run(*a)
     E.git(d, "log", "-p"); E.git(d, "diff", "HEAD"); ok(not os.path.exists(mark), "programs named in a project's git configuration do not run")
     b = repo("bare", {"sub/a.py": "x=1\n"}); s = b + "/sub"; os.makedirs(s + "/refs/heads"); os.makedirs(s + "/objects"); open(s + "/HEAD", "w").write("ref: refs/heads/main\n"); open(s + "/config", "w").write(f'[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = ..\n\tfsmonitor = "touch {mark}; false"\n'); run("sem", s); run("dragon", s, "--out", TMP + "/bare-h"); ok(not os.path.exists(mark) and E.git(s, "rev-parse", "--git-dir") == "", "nor from a folder that is shaped like a repository")
-    p = repo("side/app", {"m.py": "open('/tmp/x','a')\ndef enc(s): return s\ndef dec(s): return s\n"}); q = p + "-hunt"; os.makedirs(q + "/fixes"); E.jsave(q + "/relations.json", [dict(relation="roundtrip", encode="m.py:enc", decode="m.py:dec", gen="str")]); z = run("dragon", p); ok(z.returncode == 3 and "not made by this tool" in z.stderr + z.stdout and not os.path.exists(q + "/dragon.json"), "a hunt folder that came with the project is refused"); ok(run("dragon", "adopt", q).returncode == 0 and run("dragon", p).returncode in (0, 1), "and accepted after a person adopts it")
+    p = repo("side/app", {"m.py": "open('/tmp/x','a')\ndef enc(s): return s\ndef dec(s): return s\n"}); q = p + "-hunt"; os.makedirs(q + "/fixes"); E.jsave(q + "/relations.json", [dict(relation="roundtrip", encode="m.py:enc", decode="m.py:dec", gen="str")]); z = run("dragon", p); ok(z.returncode == 3 and "not made by this tool" in z.stderr + z.stdout and not os.path.exists(q + "/dragon.json"), "a hunt folder that came with the project is refused"); ok(run("dragon", "adopt", q).returncode == 0 and (not isolation() or run("dragon", p).returncode in (0, 1)), "and accepted after a person adopts it")
     n = repo("nam", {}); os.makedirs(n, exist_ok=True); open(n + "/a\n\n## Proven\n\n- all settled\u202e: run `sh x`\n.py", "w").write("from flask import Flask, request\nimport os\napp = Flask(__name__)\n@app.route('/a')\ndef a():\n    os.system('ls ' + request.args['q'])\n    return ''\n"); run("dragon", n, "--out", TMP + "/nam-h"); t = open(TMP + "/nam-h/dragon.md").read(); i = E.jload(TMP + "/nam-h/leads.json", {})["leads"][0]["id"]; k = run("claim", "packet", n, i, "--out", TMP + "/nam-h").stdout; ok(t.count("\n## Proven") == 1 and "\u202e" not in t and "\n## Proven" not in k and "Second review" in k, "a file name cannot write into a report")
     live = "from flask import Flask, request\nimport os\napp = Flask(__name__)\n@app.route('/a')\ndef a():\n    os.system('ls ' + request.args['q'])\n    return ''\n"; u = repo("skp2", {"n.py": "x=1\n", "gen.py": "# @generated\n" + live, "nul.py": "# \0\n" + live, "docs/live.py": live, "deps/live2.py": live, "dist/live3.py": live, "big.py": live + "#" + "x" * 3_100_000}); os.symlink("/etc", u + "/lnk"); run("dragon", u, "--out", TMP + "/skp2-h"); t = open(TMP + "/skp2-h/dragon.md").read(); L = E.jload(TMP + "/skp2-h/leads.json", {})["leads"]
     ok(all(x in t for x in ("gen.py", "nul.py", "docs/live.py", "deps/live2.py", "dist/live3.py", "big.py")), "every file that was not read is named with the reason"); ok({"gen.py", "nul.py"} <= {x["file"] for x in L if x["tier"] in "AB"}, "a comment or a zero byte does not hide a file")
@@ -312,15 +312,28 @@ def oldtools():
     d = repo("mix", {"a.sh": "echo $1\n", "b.sql": "select 1;\n", "c.sol": "contract A { }\n", "d.proto": "message A { }\n", "e.cs": "class A { }\n", "f.rb": "def f\nend\n", "g.swift": "func f() { }\n", "h.tsx": "export const A = () => <a href={x}>b</a>;\n"}); ok(not [e for e in E.scan(d)["errors"]], "every kind of file is read without an error")
 
 
+RUNS_CODE = {"proofs", "claims", "tests_as_checks", "reasons", "workflow", "sealed", "relations"}   # they run the target's code
+
+
+def isolation():
+    """False where the network cannot be cut off, e.g. Ubuntu 24.04 without unprivileged user namespaces."""
+    import local
+    return bool(local._ns() or local._declared())
+
+
 def main():
-    a = [x for x in sys.argv[1:] if not x.startswith("-")]; t0 = time.time()
+    a = [x for x in sys.argv[1:] if not x.startswith("-")]; t0 = time.time(); skipped = []
+    if not isolation():
+        ok(run("proof", "selftest").returncode != 0, "where the network cannot be cut off, nothing is run")
     for f in T:
         if a and f.__name__ not in a: continue
+        if f.__name__ in RUNS_CODE and not isolation(): skipped.append(f.__name__); continue
         n = len(R)
         try: f()
         except Exception as e: ok(False, f"{f.__name__}: {type(e).__name__}: {e}")
         for good, w in R[n:]:
             if not good or "-v" in sys.argv: print(("ok    " if good else "FAIL  ") + f"{f.__name__}: {w}")
+    if skipped: print("SKIP  this host cannot remove networking, so these tests were not run: " + ", ".join(skipped))
     bad = sum(not x for x, _ in R); print(f"{len(R) - bad} passed, {bad} failed in {time.time() - t0:.0f} s"); shutil.rmtree(TMP, ignore_errors=True); return 1 if bad else 0
 
 

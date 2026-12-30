@@ -54,3 +54,9 @@ A second model attacked the release candidate, failed it five times and passed i
 ## What cannot be claimed
 
 No number of 99.999 % exists for finding unknown defects, for this or any other tool. `benchmark.md` has what was measured.
+
+## Hosts
+
+Proof and fuzz runs need unprivileged user namespaces (`unshare -rn`). Where a host blocks them, as Ubuntu 24.04 does by default,
+the run is refused and `acceptance.py` reports the tests that run target code as skipped. Run inside a container started with `--network none` and
+set `DOD_NO_NET=1`.
